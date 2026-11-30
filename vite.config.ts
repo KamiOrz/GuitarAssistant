@@ -1,0 +1,23 @@
+import { fileURLToPath } from 'node:url';
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
+
+const pages = [
+  'index.html',
+  'tuner/index.html',
+  'metronome/index.html',
+  'chords/index.html',
+  'sequence/index.html',
+  'fretboard/index.html',
+  'capo/index.html',
+];
+
+export default defineConfig({
+  base: './',
+  plugins: [react()],
+  build: {
+    rolldownOptions: {
+      input: pages.map((page) => fileURLToPath(new URL(page, import.meta.url))),
+    },
+  },
+});

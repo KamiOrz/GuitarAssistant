@@ -1,0 +1,259 @@
+.fretboard-page {
+  padding-block: clamp(26px, 4.5vw, 64px) clamp(38px, 5vw, 76px);
+}
+
+.fretboard-heading h1 {
+  font-size: clamp(2.1rem, 5.15vw, 4.25rem);
+  line-height: 1.06;
+}
+
+.fretboard-heading p {
+  margin: 12px 0 24px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.fretboard-tool, .fretboard-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.fretboard-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  padding: clamp(12px, 2vw, 24px);
+}
+
+.fretboard-page label {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.fretboard-page select, .fretboard-panel button {
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+}
+
+.fretboard-page select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.fretboard-page label.fretboard-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.fretboard-toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--gold);
+}
+
+.fretboard-scroller {
+  overflow: auto;
+  scroll-padding-inline-start: 78px;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.interactive-neck {
+  width: 100%;
+  border-spacing: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.interactive-neck thead th {
+  position: relative;
+  padding-block: 9px;
+  background: var(--raised);
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 400;
+}
+
+.interactive-neck thead th[data-marked='true'] { color: var(--gold); }
+
+.interactive-neck tr > th:first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 2;
+  min-width: 72px;
+  padding-inline: 7px;
+  border-inline-end: 1px solid var(--border);
+  background: var(--raised);
+}
+
+.interactive-neck tbody th {
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 400;
+}
+
+.interactive-neck tbody th strong {
+  margin-inline-start: 6px;
+  color: var(--text);
+  font-weight: var(--weight-action);
+}
+
+.interactive-neck td {
+  position: relative;
+  min-width: 48px;
+  padding: 0;
+  border-inline-end: 1px solid var(--border);
+  background:
+    linear-gradient(var(--border), var(--border)) center / 100% 1px no-repeat,
+    var(--surface);
+}
+
+.interactive-neck td[data-nut='true'] { border-inline-end: 3px solid var(--muted); }
+.interactive-neck[data-left-handed='true'] td[data-nut='true'] { border-inline-start: 3px solid var(--muted); border-inline-end: 0; }
+.interactive-neck [data-capo='true'] { background-color: #29251e; }
+.interactive-neck td[data-capo='true'] { border-inline-end: 3px solid var(--gold); }
+.interactive-neck[data-left-handed='true'] td[data-capo='true'] { border-inline-start: 3px solid var(--gold); border-inline-end: 0; }
+
+.capo-caption {
+  display: block;
+  color: var(--gold);
+  font-size: .68rem;
+}
+
+.interactive-neck td[data-covered='true'] { background: var(--background); }
+.fretboard-covered { color: var(--muted); }
+
+.interactive-neck td button {
+  display: grid;
+  width: 100%;
+  min-height: 45px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.interactive-neck td button:focus-visible { outline-offset: -3px; }
+.interactive-neck td button:hover { background: rgb(219 195 154 / 9%); }
+
+.interactive-neck td button span {
+  display: grid;
+  place-items: center;
+  inline-size: 36px;
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  font-size: .75rem;
+}
+
+.interactive-neck td button span:not(:empty) { background: var(--surface); }
+
+.interactive-neck td button[data-match='true'] span {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.interactive-neck td button[aria-pressed='true'] span {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--gold-ink);
+  font-weight: var(--weight-action);
+}
+
+.fretboard-results {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.fretboard-panel { padding: clamp(12px, 2vw, 24px); }
+.fretboard-panel h2 { margin: 0; font-size: 1.2rem; font-weight: var(--weight-title); }
+.fretboard-panel p { margin: 8px 0; line-height: 1.5; }
+.fretboard-panel .fretboard-pitch { color: var(--gold); font-size: 2.55rem; line-height: 1.1; }
+.fretboard-muted { color: var(--muted); }
+
+.fretboard-search {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.fretboard-search fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.fretboard-search legend { margin-bottom: 8px; padding: 0; }
+
+.fretboard-query, .fretboard-match-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+}
+
+.fretboard-query button {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--gold-ink);
+}
+
+.fretboard-panel button { cursor: pointer; }
+.fretboard-panel button:hover { border-color: var(--gold); }
+.fretboard-match-heading { justify-content: space-between; align-items: center; }
+.fretboard-match-heading h2 span { color: var(--gold); }
+
+.fretboard-match-group h3 {
+  margin: 12px 0 4px;
+  color: var(--muted);
+  font-size: .95rem;
+  font-weight: 400;
+}
+
+.fretboard-match-group ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fretboard-current { margin-inline-start: 7px; color: var(--gold); }
+
+@media (max-width: 760px) {
+  .fretboard-results { grid-template-columns: minmax(0, 1fr); }
+  .fretboard-settings > label:not(.fretboard-toggle) { min-width: 0; }
+  .fretboard-settings select { max-width: 100%; }
+}
+
+.fretboard-audio-status {
+  margin: 0;
+  padding: 0 clamp(12px, 2vw, 24px) 12px;
+  color: var(--muted);
+}
+
+/* Position markers sit between the strings, clear of selectable note circles. */
+.fretboard-inlay {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-end: 0;
+  z-index: 1;
+  inline-size: 7px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #7d7467;
+  transform: translate(-50%, 50%);
+  pointer-events: none;
+}
+
+.interactive-neck td[data-covered='true'] .fretboard-inlay { opacity: .35; }

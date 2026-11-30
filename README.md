@@ -1,0 +1,73 @@
+# Guitar Assistant
+
+[Open the app](https://kamiorz.github.io/GuitarAssistant/) · [简体中文](#中文介绍) · [Contributing](CONTRIBUTING.md)
+
+Guitar Assistant is an open-source browser toolkit for guitar players. Find notes on a fretboard, work out capo positions for a song, and tune by microphone or reference tone. The site opens in English and can switch to Simplified Chinese. The tuner processes microphone input in the browser. You can use the tools without an account.
+
+## Available tools
+
+- [x] [Interactive fretboard](https://kamiorz.github.io/GuitarAssistant/fretboard/) for acoustic guitar, electric guitar, ukulele, and bass. Tap a fret to hear its pitch, find matching notes, and explore tunings and capo positions.
+- [x] [Capo calculator](https://kamiorz.github.io/GuitarAssistant/capo/) for standard six-string acoustic guitar. Match chord shapes to a sounding key and transpose chord lists.
+- [x] [Six-string tuner](https://kamiorz.github.io/GuitarAssistant/tuner/) with manual string selection, a centered green in-tune indicator, and acoustic or electric reference tones. Real-instrument feedback is welcome.
+- [x] English and Simplified Chinese interface with keyboard navigation and mobile layouts.
+
+## Roadmap
+
+- [ ] **Everyday tools** — metronome with tap tempo, accents, and subdivisions. More tunings and automatic string selection for the tuner.
+- [ ] **Fretboard** — chord library and reverse lookup, scale shapes, arpeggios, and inversion diagrams.
+- [ ] **Music theory** — interactive circle of fifths, interval finder, note-name reference, key signatures, and chord-progression transposition.
+- [ ] **Practice** — three-note scale sequences, chord changes, strumming patterns, fretboard recall, technique drills, and backing tracks for improvisation.
+- [ ] **Self-tests** — sight-reading, rhythm, intervals, chords, scales, key signatures, and melodic dictation.
+- [ ] **Tab and audio** — tablature editor, score playback, chord sheets, backing-track arrangement, slowdown and looping, and local recording comparison.
+- [ ] **Site improvements** — tool search, offline access, and broader browser and device verification.
+
+The [feature catalog](docs/SITE_FEATURES.md) and [development plan](docs/DEVELOPMENT_PLAN.md) document the full scope and acceptance checks in Chinese.
+
+## Run locally
+
+Use Node.js 24 and npm.
+
+```sh
+npm ci
+npm run dev
+npm test
+npm run build
+npm run preview
+```
+
+Vite serves development and preview URLs in the terminal. The tuner needs localhost or HTTPS for microphone access. The Pages workflow tests and builds the site before deploying the static output from `main`.
+
+## Contribute
+
+Players, designers, translators, and developers are welcome. A tuner report with your instrument, browser, device, and steps to reproduce is just as useful as a code change. Open an [issue](https://github.com/KamiOrz/GuitarAssistant/issues/new) with a use case or send a pull request. See the [development standards](CONTRIBUTING.md) for instrument models, browser audio, interface details, and acceptance tests.
+
+## License
+
+Project code and original documentation use the [MIT License](LICENSE). Instrument samples use CC0 1.0. See the [audio credits](docs/FRETBOARD_AUDIO.md) and [third-party notices](public/licenses/README.md) for sources and license texts.
+
+## 中文介绍
+
+[打开中文版](https://kamiorz.github.io/GuitarAssistant/?lang=zh-CN) · [贡献指南](CONTRIBUTING.md#中文贡献指南)
+
+Guitar Assistant 是给吉他爱好者用的开源网页工具集。可以点指板查音、找适合的变调夹位置，也可以用麦克风或参考音调弦。界面默认英文，支持简体中文。调音分析在浏览器内完成，打开网页即可使用。
+
+### 已实现
+
+- [x] [互动指板](https://kamiorz.github.io/GuitarAssistant/fretboard/?lang=zh-CN) · 支持木吉他、电吉他、尤克里里和贝斯，可点弦品试听、找同音、切换调弦。
+- [x] [变调夹计算器](https://kamiorz.github.io/GuitarAssistant/capo/?lang=zh-CN) · 面向标准六弦木吉他，换算按法、夹位和实响调，支持整组和弦移调。
+- [x] [六弦调音器](https://kamiorz.github.io/GuitarAssistant/tuner/?lang=zh-CN) · 手动选弦、绿色居中指示、木吉他和电吉他参考音。欢迎提供真琴复验反馈。
+- [x] 中英文切换、移动端布局和键盘导航。
+
+### 未来功能
+
+- [ ] **常用工具** · 节拍器、点按测速、重音、细分，调音器扩展调弦和自动选弦。
+- [ ] **指板** · 和弦库、反查、音阶指型、琶音、转位。
+- [ ] **乐理工具** · 互动五度圈、音程、音名、调号、和弦进行和移调。
+- [ ] **练琴台** · 三音模进、换和弦、扫弦、指板记忆、技巧跟练、即兴伴奏。
+- [ ] **专项自测** · 视谱、节奏、音程、和弦、音阶、调号、旋律听写。
+- [ ] **曲谱和音频** · 六线谱编辑器、曲谱播放、和弦歌词谱、伴奏编排、慢放循环和本地录音对照。
+- [ ] **站点改进** · 工具搜索、离线使用、更多浏览器和设备兼容验证。
+
+欢迎一起做。会弹琴、愿意试用、擅长设计或翻译，都可以从一条真实使用反馈开始。可以[提 Issue](https://github.com/KamiOrz/GuitarAssistant/issues/new)或发 Pull Request，也可以先看[功能清单](docs/SITE_FEATURES.md)、[开发验收计划](docs/DEVELOPMENT_PLAN.md)和[开发标准](CONTRIBUTING.md#中文贡献指南)。
+
+本地使用 Node.js 24，依次运行 `npm ci` 和 `npm run dev`。提交前运行 `npm test` 和 `npm run build`。项目代码及原创文档使用 [MIT 许可](LICENSE)，乐器录音的来源见[音色说明](docs/FRETBOARD_AUDIO.md)。
