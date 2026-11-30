@@ -332,7 +332,19 @@ export function App({ page, siteRoot }: SiteProps) {
       {page !== 'tuner' && isToolPage(page) && <ToolPreview page={page} copy={copy} href={href} />}
       <footer className="site-width site-footer">
         <a href={href('')}>{copy.brand}</a>
-        <a href="https://github.com/KamiOrz/GuitarAssistant">GitHub</a>
+        <div className="site-footer-links">
+          <a href="https://github.com/KamiOrz/GuitarAssistant">GitHub</a>
+          <details className="site-douyin">
+            <summary>{locale === 'zh-CN' ? '抖音' : 'Douyin'}</summary>
+            <div className="site-douyin-content">
+              <p>{locale === 'zh-CN' ? '抖音号' : 'Douyin ID'} <bdi>89224504038</bdi></p>
+              <a href={`${siteRoot}community/douyin-code.jpg`} target="_blank" rel="noopener noreferrer">
+                <img src={`${siteRoot}community/douyin-code.jpg`} width={1080} height={1575} loading="lazy"
+                  alt={locale === 'zh-CN' ? '打开吉他助手抖音二维码原图' : 'Open the full-size Guitar Assistant Douyin code'} />
+              </a>
+            </div>
+          </details>
+        </div>
       </footer>
     </div>
   );

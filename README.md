@@ -1,6 +1,6 @@
 # Guitar Assistant
 
-[Open the app](https://kamiorz.github.io/GuitarAssistant/) · [简体中文](#中文介绍) · [Contributing](CONTRIBUTING.md)
+[Open the app](https://kamiorz.github.io/GuitarAssistant/) · [简体中文](#中文介绍) · [Contributing](CONTRIBUTING.md) · [Douyin](#douyin)
 
 Guitar Assistant is an open-source browser toolkit for guitar players. Find notes on a fretboard, work out capo positions for a song, and tune by microphone or reference tone. The site opens in English and can switch to Simplified Chinese. The tuner processes microphone input in the browser. You can use the tools without an account.
 
@@ -71,3 +71,11 @@ Guitar Assistant 是给吉他爱好者用的开源网页工具集。可以点指
 欢迎一起做。会弹琴、愿意试用、擅长设计或翻译，都可以从一条真实使用反馈开始。可以[提 Issue](https://github.com/KamiOrz/GuitarAssistant/issues/new)或发 Pull Request，也可以先看[功能清单](docs/SITE_FEATURES.md)、[开发验收计划](docs/DEVELOPMENT_PLAN.md)和[开发标准](CONTRIBUTING.md#中文贡献指南)。
 
 本地使用 Node.js 24，依次运行 `npm ci` 和 `npm run dev`。提交前运行 `npm test` 和 `npm run build`。项目代码及原创文档使用 [MIT 许可](LICENSE)，乐器录音的来源见[音色说明](docs/FRETBOARD_AUDIO.md)。
+
+## Douyin
+
+Follow **Guitar Assistant** on Douyin. · 欢迎在抖音关注 **吉他助手**，抖音号 `89224504038`。
+
+<a href="public/community/douyin-code.jpg"><img src="public/community/douyin-code.jpg" width="300" alt="Guitar Assistant Douyin code / 吉他助手抖音二维码" /></a>
+
+[Open full-size code / 查看二维码原图](public/community/douyin-code.jpg)

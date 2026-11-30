@@ -31,7 +31,7 @@ a { color: inherit; }
 
 button { font: inherit; color: inherit; }
 
-a:focus-visible, button:focus-visible, input:focus-visible {
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 4px;
 }
@@ -427,7 +427,38 @@ h1 {
 
 .site-footer a { text-underline-offset: 4px; }
 
-.site-footer a:hover, .back-link:hover { color: var(--gold); }
+.site-footer-links {
+  display: flex;
+  align-items: start;
+  gap: 16px;
+  margin-inline-start: auto;
+}
+
+.site-douyin summary {
+  width: fit-content;
+  margin-inline-start: auto;
+  cursor: pointer;
+}
+
+.site-douyin-content {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  inline-size: min(300px, calc(100vw - 136px));
+  font-size: .875rem;
+}
+
+.site-douyin-content p { margin: 0; }
+
+.site-douyin-content img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.site-footer a:hover, .site-douyin summary:hover, .back-link:hover { color: var(--gold); }
 
 .preview-page {
   display: grid;
