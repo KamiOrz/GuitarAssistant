@@ -33,7 +33,7 @@ import { CapoCalculator } from './CapoCalculator';
 import { HomeSearch } from './HomeSearch';
 import { AccessibilityOptions } from './AccessibilityOptions';
 import { localeFromUrl, localizedHref, withLocale, type Locale } from './locale';
-import { navPages, siteCopy, toolPages, type NavGroup, type SiteCopy, type ToolPage } from './siteCopy';
+import { moreSections, navPages, siteCopy, toolPages, type MoreSection, type NavGroup, type SiteCopy, type ToolPage } from './siteCopy';
 
 type Page = 'home' | 'fretboard' | 'capo' | ToolPage;
 type SiteHref = (target: string) => string;
@@ -154,17 +154,25 @@ function SiteHeader({ page, copy, href, locale, onLanguageChange, cueSrc, reduce
           <Icon path={mdiChevronDown} size={0.75} aria-hidden="true" />
         </button>
         <div id={`nav-${group}`} className="nav-panel" hidden={!isOpen}>
-          {pages.length > 0 && (
-            <ul className="nav-entries">
-              {pages.map((item) => (
-                <li key={item}>
-                  <a href={href(`${item}/`)} onClick={closeMenus} aria-current={page === item ? 'page' : undefined}>
-                    {item === 'fretboard' ? copy.fretboardTitle : item === 'capo' ? copy.capo.name : copy.tools[item].name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
+          {(group === 'more' ? (Object.entries(moreSections) as [MoreSection, readonly ToolPage[]][])
+            .map(([section, items]) => ({ section, items })) : [{ section: null, items: pages }])
+            .map(({ section, items }) => (
+              <div className={section ? 'nav-section' : undefined} key={section ?? group}>
+                {section && <p className="nav-panel-label" id={`nav-more-${section}`}>{copy.nav.moreSections[section]}</p>}
+                <ul className="nav-entries" aria-labelledby={section ? `nav-more-${section}` : undefined}>
+                  {section === 'site' && <li><a href={href('#tool-search')} onClick={closeMenus}>
+                    {locale === 'en' ? 'Find a tool' : '搜索工具'}
+                  </a></li>}
+                  {items.map((item) => (
+                    <li key={item}>
+                      <a href={href(`${item}/`)} onClick={closeMenus} aria-current={page === item ? 'page' : undefined}>
+                        {item === 'fretboard' ? copy.fretboardTitle : item === 'capo' ? copy.capo.name : copy.tools[item].name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           {upcoming?.map((section, index) => (
             <div className="nav-section" key={section.name ?? group}>
               {section.name && <p className="nav-panel-label" id={`nav-${group}-${index}`}>{section.name}</p>}
@@ -178,9 +186,6 @@ function SiteHeader({ page, copy, href, locale, onLanguageChange, cueSrc, reduce
               </ul>
             </div>
           ))}
-          {group === 'more' && <ul className="nav-entries">
-            <li><a href={href('#tool-search')} onClick={closeMenus}>{locale === 'en' ? 'Find a tool' : '搜索工具'}</a></li>
-          </ul>}
           {group === 'more' && (
             <AccessibilityOptions
               copy={copy.accessibility}

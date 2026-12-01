@@ -11,3 +11,4 @@
 - **SONiVOX General MIDI SoundFont** · [Sonic Network notice](SONiVOX-notice.txt) and [Apache License 2.0](Apache-2.0.txt). The score engine uses the SoundFont distributed with alphaTab.
 - **midi-file** · [MIT License](midi-file-MIT.txt). The arranger uses [midi-file](https://github.com/carter-thaxton/midi-file) to read and write Standard MIDI Files.
 - **Signalsmith Stretch** · [MIT License](SignalsmithStretch-MIT.txt). The slowdown player uses the unmodified [Web Audio WASM distribution](https://github.com/Signalsmith-Audio/signalsmith-stretch/tree/main/web), pinned to 1.3.2.
+- **Guitar Assistant assets / 自制素材** · Original exercise scores, built-in synthesized demo sounds, QA fixtures, UI preview images, and the accessibility cue are covered by the [project MIT license](GuitarAssistant-MIT.txt). App icons use the Material Design Icons guitar-pick shape under the notice above.

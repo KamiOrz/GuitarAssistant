@@ -1,5 +1,5 @@
 import type { Locale } from './locale.ts';
-import { navPages, siteCopy, type NavGroup, type ToolPage } from './siteCopy.ts';
+import { moreSections, navPages, siteCopy, type MoreSection, type NavGroup, type ToolPage } from './siteCopy.ts';
 import { glossary } from './music/glossary.ts';
 import { parseChordSymbol } from './music/chord-symbol.ts';
 
@@ -63,8 +63,11 @@ function detail(page: Page, locale: Locale) {
     : page === 'capo' ? siteCopy[locale].capo.hint : siteCopy[locale].tools[page].description;
 }
 
+const sections = new Map((Object.entries(moreSections) as [MoreSection, readonly ToolPage[]][])
+  .flatMap(([section, pages]) => pages.map(page => [page, section] as const)));
+
 const indexed = entries.map(({group, page}) => ({
-  group, page,
+  group, page, section: page === 'capo' || page === 'fretboard' ? undefined : sections.get(page),
   names: [...languages.map(locale => words(label(page, locale))), words(page)],
   hints: words(aliases[page]),
   descriptions: languages.map(locale => words(detail(page, locale))),
@@ -86,7 +89,7 @@ export function searchTools(value: string, locale: Locale): Result[] {
   const chord = dominantNames.has(query) ? parseChordSymbol('G7') : parseChordSymbol(input);
   const results: { score: number; item: Result }[] = [];
   for (const entry of indexed) {
-    const { page, group, names, hints, descriptions } = entry;
+    const { page, group, section, names, hints, descriptions } = entry;
     let score = names.includes(query) ? 100
       : names.some(name => name.startsWith(query)) ? 82
       : names.some(name => match(name, query, tokens)) ? 65
@@ -100,7 +103,7 @@ export function searchTools(value: string, locale: Locale): Result[] {
       score = page === 'chords' ? 125 : 95;
     }
     if (dominantNames.has(query) && page === 'chord-drill') score = 90;
-    if (score) results.push({ score, item: { route, label: name, detail: detail(page, locale), group: siteCopy[locale].nav.groups[group].name } });
+    if (score) results.push({ score, item: { route, label: name, detail: detail(page, locale), group: section ? siteCopy[locale].nav.moreSections[section] : siteCopy[locale].nav.groups[group].name } });
   }
   const lang = locale === 'en' ? 0 : 1;
   for (const { term, names } of terms) {

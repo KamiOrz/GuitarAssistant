@@ -1,0 +1,20 @@
+# Changelog
+
+## 0.1.0-dev.53 · 2026-12-02
+
+- Organize drills, scores, audio and site tools in the More menu. Available entries open directly and the planned virtual instrument expansion shows **In development**.
+- Add artifact verification to GitHub Actions. Publish [browser coverage, format limits and test inputs](docs/RELEASE_CHECKS.md). / 补齐发布校验、浏览器覆盖、导入格式和复现夹具。
+
+## 0.1.0-dev.48–52 · 2026-12-02
+
+| Version | Changes |
+| --- | --- |
+| 0.1.0-dev.52 | Versioned offline downloads, updates and storage controls. / 离线包、版本更新和清除。 |
+| 0.1.0-dev.51 | Bilingual tool search and chord links. / 双语工具搜索和和弦直达。 |
+| 0.1.0-dev.50 | Local A/B recording comparison and calibration. / 本地录音对照和输入校准。 |
+| 0.1.0-dev.49 | Audio slowdown, independent pitch shift and beat-aligned loops. / 慢放、独立移调和贴拍循环。 |
+| 0.1.0-dev.48 | Backing-track arrangement, mixers and MIDI/WAV export. / 伴奏编排、分轨混音和导出。 |
+
+## Earlier development builds
+
+The [development plan](docs/DEVELOPMENT_PLAN.md) links the versions, tool specifications and verification records for fretboard, tuning, practice, theory, exercises and score editors. / 早期版本的功能、交互方案及验收记录见开发验收计划。

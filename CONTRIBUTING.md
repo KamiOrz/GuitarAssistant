@@ -5,7 +5,7 @@ Try a tool with an instrument, report a problem, improve a translation, or propo
 ## Issues and pull requests
 
 1. Describe the player’s task and what should happen. For microphone or playback reports, include the instrument, tuning, device, OS, browser, and steps to reproduce. Share a recording only if you are comfortable publishing it and have permission to share it.
-2. Fork the repository, create a focused branch, and run `npm ci` with Node.js 24. Use `npm run dev` during development and run `npm test` and `npm run build` before submitting.
+2. Fork the repository, create a focused branch, and run `npm ci` with Node.js 24. Use `npm run dev` during development and run `npm test`, `npm run build` and `npm run verify:release` before submitting.
 3. Explain the player-facing change, how you verified it, and any device coverage still pending. Include screenshots for interface changes and known expected results for music calculations. Update the relevant feature and acceptance documents for behavior changes.
 
 ## Development standards
@@ -21,7 +21,7 @@ Try a tool with an instrument, report a problem, improve a translation, or propo
 欢迎贡献真琴试用反馈、界面和翻译改进、乐理数据、测试及代码。
 
 1. 先描述弹琴时要完成的任务以及预期结果。调音或播放问题请附上乐器、调弦、操作系统、浏览器和复现步骤。分享录音前确认可以公开。
-2. Fork 仓库后单独开分支。使用 Node.js 24，运行 `npm ci`、`npm run dev`。提交前通过 `npm test` 和 `npm run build`，在 PR 写明改动、复现和验收结果。
+2. Fork 仓库后单独开分支。使用 Node.js 24，运行 `npm ci`、`npm run dev`。提交前通过 `npm test`、`npm run build` 和 `npm run verify:release`，在 PR 写明改动、复现和验收结果。
 3. 音高、调弦和指板复用现有模型。按[初始化规范](docs/PROJECT_INIT.md)和[指板规范](docs/FRETBOARD_SPEC.md)核对弦序、品记、实际品数、实响、夹位和音色。
 4. 保持黑金扁平界面，补齐英文和简体中文。核对 320／390 像素布局、键盘焦点、触屏操作和文字提示。麦克风由用户操作开启，停止或离页时释放。
 5. 验证 GitHub Pages 项目子路径的直达和刷新。说明真琴、真机及浏览器的实测范围，更新[功能清单](docs/SITE_FEATURES.md)和[开发验收计划](docs/DEVELOPMENT_PLAN.md)。新增素材注明来源和再分发许可。

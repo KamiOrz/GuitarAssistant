@@ -4,7 +4,7 @@
 
 Guitar Assistant is an open-source browser toolkit for guitar players. Tune up, set a practice tempo, find capo positions and chord voicings, and explore scales across the fretboard. The site opens in English and can switch to Simplified Chinese. The tuner processes microphone input in the browser. You can use the tools without an account.
 
-Open the **Tools**, **Fretboard**, **Theory**, or **Practice** menu to launch the published tools. Upcoming features are marked **In development**.
+Open the **Tools**, **Fretboard**, **Theory**, **Practice**, or **More** menu to launch the published tools. Upcoming features are marked **In development**.
 
 ## Available tools
 
@@ -77,7 +77,9 @@ Open the **Tools**, **Fretboard**, **Theory**, or **Practice** menu to launch th
 
 - [ ] **Everyday tools** — more tunings and automatic string selection for the tuner.
 - [ ] **Fretboard** — expanded scale shapes and additional voicings.
-- [ ] **Site improvements** — tool search, offline access, and broader browser and device verification.
+- [ ] **Device coverage** — test additional browsers and physical instruments, microphones and MIDI devices.
+
+See the [release checks](docs/RELEASE_CHECKS.md) for browser coverage, file formats and test inputs, and the [changelog](CHANGELOG.md) for version history.
 
 The [feature catalog](docs/SITE_FEATURES.md) and [development plan](docs/DEVELOPMENT_PLAN.md) document the full scope and acceptance checks in Chinese.
 
@@ -90,6 +92,7 @@ npm ci
 npm run dev
 npm test
 npm run build
+npm run verify:release
 npm run preview
 ```
 
@@ -182,7 +185,9 @@ Guitar Assistant 是给吉他爱好者用的开源网页工具集。可以调弦
 
 - [ ] **常用工具** · 调音器扩展调弦和自动选弦。
 - [ ] **指板** · 扩展音阶指型和更多和弦按法。
-- [ ] **站点改进** · 更多浏览器和设备兼容验证。
+- [ ] **设备覆盖** · 更多浏览器、实体麦克风和 MIDI 设备复测。
+
+[版本记录](CHANGELOG.md) · [浏览器兼容、格式和复现样例](docs/RELEASE_CHECKS.md)
 
 欢迎一起做。会弹琴、愿意试用、擅长设计或翻译，都可以从一条真实使用反馈开始。可以[提 Issue](https://github.com/KamiOrz/GuitarAssistant/issues/new)或发 Pull Request，也可以先看[功能清单](docs/SITE_FEATURES.md)、[开发验收计划](docs/DEVELOPMENT_PLAN.md)和[开发标准](CONTRIBUTING.md#中文贡献指南)。
 

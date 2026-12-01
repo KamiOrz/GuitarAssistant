@@ -3,12 +3,19 @@ import type { Locale } from './locale';
 export const toolPages = ['tuner', 'metronome', 'chords', 'scales', 'sequence', 'circle-of-fifths', 'chord-practice', 'strum-practice', 'arpeggio-practice', 'fretboard-memory', 'jam-track', 'technique-practice', 'practice-routine', 'note-reference', 'interval-finder', 'chord-progression', 'glossary', 'sight-reading', 'rhythm-drill', 'interval-drill', 'chord-drill', 'scale-drill', 'key-signature-drill', 'melody-dictation', 'mixed-quiz', 'playing-feedback', 'score-player', 'chord-sheet', 'tab-editor', 'arrangement', 'slow-loop', 'recording', 'offline'] as const;
 
 export type ToolPage = (typeof toolPages)[number];
+export const moreSections = {
+  drills: ['sight-reading', 'rhythm-drill', 'interval-drill', 'chord-drill', 'scale-drill', 'key-signature-drill', 'melody-dictation', 'mixed-quiz'],
+  scores: ['score-player', 'chord-sheet', 'tab-editor', 'arrangement'],
+  audio: ['slow-loop', 'recording'],
+  site: ['offline'],
+} as const;
+export type MoreSection = keyof typeof moreSections;
 export const navPages = {
   tools: ['tuner', 'metronome', 'capo'],
   fretboard: ['fretboard', 'chords', 'scales'],
   theory: ['circle-of-fifths', 'note-reference', 'interval-finder', 'chord-progression', 'glossary'],
   practice: ['sequence', 'chord-practice', 'strum-practice', 'arpeggio-practice', 'fretboard-memory', 'jam-track', 'technique-practice', 'practice-routine', 'playing-feedback'],
-  more: ['sight-reading', 'rhythm-drill', 'interval-drill', 'chord-drill', 'scale-drill', 'key-signature-drill', 'melody-dictation', 'mixed-quiz', 'score-player', 'chord-sheet', 'tab-editor', 'arrangement', 'slow-loop', 'recording', 'offline'],
+  more: [...moreSections.drills, ...moreSections.scores, ...moreSections.audio, ...moreSections.site],
 } as const;
 export type NavGroup = keyof typeof navPages;
 
@@ -26,6 +33,7 @@ export interface SiteCopy {
     close: string;
     language: string;
     inDevelopment: string;
+    moreSections: Record<MoreSection, string>;
     groups: Record<NavGroup, { name: string; upcoming?: readonly NavSection[] }>;
   };
   home: {
@@ -59,13 +67,14 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       close: 'Close navigation',
       language: 'Interface language',
       inDevelopment: 'In development',
+      moreSections: { drills: 'Drills', scores: 'Scores', audio: 'Audio tools', site: 'Site' },
       groups: {
         tools: { name: 'Tools' },
         fretboard: { name: 'Fretboard' },
         theory: { name: 'Theory', upcoming: [] },
         practice: { name: 'Practice' },
         more: { name: 'More', upcoming: [
-          { items: ['Virtual instruments'] },
+          { items: ['More virtual instruments'] },
         ] },
       },
     },
@@ -152,13 +161,14 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       close: '关闭导航',
       language: '界面语言',
       inDevelopment: '开发中',
+      moreSections: { drills: '专项自测', scores: '曲谱工具', audio: '音频工具', site: '站点' },
       groups: {
         tools: { name: '常用工具' },
         fretboard: { name: '指板' },
         theory: { name: '乐理工具', upcoming: [] },
         practice: { name: '练琴台' },
         more: { name: '更多', upcoming: [
-          { items: ['虚拟乐器'] },
+          { items: ['扩展虚拟乐器'] },
         ] },
       },
     },

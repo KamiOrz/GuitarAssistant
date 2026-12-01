@@ -1,20 +1,11 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { crc32, deflateRawSync } from 'node:zlib';
 import { exporter } from '@coderline/alphatab';
 import { encodeScoreProject, loadOriginalScore, loadScoreProject, scoreBarAt, scoreBarRange } from '../src/music/score-project.ts';
 
-const musicXml = `<?xml version="1.0" encoding="UTF-8"?>
-<score-partwise version="4.0">
-  <work><work-title>Original import exercise</work-title></work>
-  <part-list><score-part id="P1"><part-name>Acoustic Guitar</part-name></score-part></part-list>
-  <part id="P1"><measure number="1">
-    <attributes><divisions>4</divisions><time><beats>4</beats><beat-type>4</beat-type></time>
-    <clef><sign>G</sign><line>2</line></clef></attributes>
-    <note><pitch><step>C</step><octave>4</octave></pitch><duration>4</duration><type>quarter</type></note>
-    <note><rest/><duration>12</duration><type>half</type><dot/></note>
-  </measure></part>
-</score-partwise>`;
+const musicXml = readFileSync(new URL('./fixtures/import-exercise.musicxml', import.meta.url), 'utf8');
 
 function zippedMusicXml() {
   const entries = [
