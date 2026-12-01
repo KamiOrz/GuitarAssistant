@@ -1,12 +1,12 @@
 import type { Locale } from './locale';
 
-export const toolPages = ['tuner', 'metronome', 'chords', 'scales', 'sequence', 'circle-of-fifths', 'chord-practice', 'strum-practice', 'arpeggio-practice', 'fretboard-memory', 'jam-track', 'technique-practice', 'practice-routine', 'note-reference'] as const;
+export const toolPages = ['tuner', 'metronome', 'chords', 'scales', 'sequence', 'circle-of-fifths', 'chord-practice', 'strum-practice', 'arpeggio-practice', 'fretboard-memory', 'jam-track', 'technique-practice', 'practice-routine', 'note-reference', 'interval-finder'] as const;
 
 export type ToolPage = (typeof toolPages)[number];
 export const navPages = {
   tools: ['tuner', 'metronome', 'capo'],
   fretboard: ['fretboard', 'chords', 'scales'],
-  theory: ['circle-of-fifths', 'note-reference'],
+  theory: ['circle-of-fifths', 'note-reference', 'interval-finder'],
   practice: ['sequence', 'chord-practice', 'strum-practice', 'arpeggio-practice', 'fretboard-memory', 'jam-track', 'technique-practice', 'practice-routine'],
   more: [],
 } as const;
@@ -62,7 +62,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       groups: {
         tools: { name: 'Tools' },
         fretboard: { name: 'Fretboard' },
-        theory: { name: 'Theory', upcoming: [{ items: ['Interval finder', 'Chord progressions', 'Glossary'] }] },
+        theory: { name: 'Theory', upcoming: [{ items: ['Chord progressions', 'Glossary'] }] },
         practice: { name: 'Practice', upcoming: [{ items: [
           'Playing feedback',
         ] }] },
@@ -109,6 +109,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       'jam-track': { name: 'Backing tracks', hint: 'Practice improvisation', description: 'Play along with guitar, bass and editable drums.', previewLabel: 'Backing tracks' },
       'technique-practice': { name: 'Technique drills', hint: 'Practice guitar techniques', description: 'Practice original phrases with looping, fingering, and synchronized TAB.', previewLabel: 'Technique drills' },
       'practice-routine': { name: 'Practice routine', hint: 'Plan your practice', description: 'Arrange timed and round-based practice steps.', previewLabel: 'Practice routine' },
+      'interval-finder': { name: 'Interval finder', hint: 'Name and hear intervals', description: 'Pick two notes, hear their distance and find the inversion.', previewLabel: 'Interval finder' },
       'note-reference': { name: 'Note reference', hint: 'Compare notation and pitch', description: 'Connect piano, staff notation, solfege and guitar frets.', previewLabel: 'Note reference' },
       'circle-of-fifths': { name: 'Circle of fifths', hint: 'Explore keys', description: 'See key signatures and hear diatonic chords.', previewLabel: 'Circle of fifths' },
       sequence: {
@@ -141,7 +142,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       groups: {
         tools: { name: '常用工具' },
         fretboard: { name: '指板' },
-        theory: { name: '乐理工具', upcoming: [{ items: ['音程查找', '和弦进行', '术语索引'] }] },
+        theory: { name: '乐理工具', upcoming: [{ items: ['和弦进行', '术语索引'] }] },
         practice: { name: '练琴台', upcoming: [{ items: [
           '真琴反馈',
         ] }] },
@@ -188,6 +189,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       'jam-track': { name: '即兴伴奏', hint: '跟伴奏练目标音', description: '可锁调重抽的吉他、贝斯和鼓伴奏。', previewLabel: '即兴伴奏' },
       'technique-practice': { name: '技巧跟练', hint: '练滑音和手指动作', description: '用带指序和技巧标记的六线谱练习发音。', previewLabel: '技巧跟练' },
       'practice-routine': { name: '练琴流程', hint: '安排练习顺序', description: '编排计时或按轮数完成的练习步骤。', previewLabel: '练琴流程' },
+      'interval-finder': { name: '音程查找', hint: '查音程和转位', description: '点琴键或指板选音，试听音程并查看转位。', previewLabel: '音程查找' },
       'note-reference': { name: '音名对照', hint: '查实响和记谱', description: '联动琴键、谱表、简谱和吉他指板。', previewLabel: '音名对照' },
       'circle-of-fifths': { name: '五度圈', hint: '查调号和调内和弦', description: '对照调号、调性并试听调内和弦。', previewLabel: '五度圈' },
       sequence: {

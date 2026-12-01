@@ -18,6 +18,7 @@ const pages = [
   'technique-practice/index.html',
   'practice-routine/index.html',
   'note-reference/index.html',
+  'interval-finder/index.html',
   'fretboard/index.html',
   'capo/index.html',
 ];
