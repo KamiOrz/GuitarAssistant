@@ -51,6 +51,7 @@ const ScorePlayer = lazy(() => import('./ScorePlayer'));
 const ChordSheet = lazy(() => import('./ChordSheet'));
 const TabEditor = lazy(() => import('./TabEditor'));
 const ArrangementEditor = lazy(() => import('./ArrangementEditor'));
+const SlowLoop = lazy(() => import('./SlowLoop'));
 
 const quickTools = [
   { key: 'tuner', icon: mdiMicrophoneOutline },
@@ -386,6 +387,9 @@ export function App({ page, siteRoot }: SiteProps) {
       </Suspense>}
       {page === 'tab-editor' && <Suspense fallback={<main className="site-width" id="main-content" tabIndex={-1}><h1>{copy.tools['tab-editor'].name}</h1></main>}>
         <TabEditor locale={locale} title={copy.tools['tab-editor'].name} siteRoot={siteRoot} />
+      </Suspense>}
+      {page === 'slow-loop' && <Suspense fallback={<main className="site-width" id="main-content" tabIndex={-1}><h1>{copy.tools['slow-loop'].name}</h1></main>}>
+        <SlowLoop locale={locale} title={copy.tools['slow-loop'].name} />
       </Suspense>}
       {page === 'arrangement' && <Suspense fallback={<main className="site-width" id="main-content" tabIndex={-1}><h1>{copy.tools.arrangement.name}</h1></main>}>
         <ArrangementEditor locale={locale} title={copy.tools.arrangement.name} siteRoot={siteRoot} />

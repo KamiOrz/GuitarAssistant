@@ -35,6 +35,7 @@ const pages = [
   'chord-sheet/index.html',
   'tab-editor/index.html',
   'arrangement/index.html',
+  'slow-loop/index.html',
   'fretboard/index.html',
   'capo/index.html',
 ];

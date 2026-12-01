@@ -1,6 +1,6 @@
 {
   "name": "guitar-assistant",
-  "version": "0.1.0-dev.48",
+  "version": "0.1.0-dev.49",
   "license": "MIT",
   "private": true,
   "type": "module",
@@ -18,7 +18,8 @@
     "@mdi/react": "^1.6.1",
     "midi-file": "1.2.4",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "signalsmith-stretch": "1.3.2"
   },
   "devDependencies": {
     "@coderline/alphatab-vite": "1.9.0",
