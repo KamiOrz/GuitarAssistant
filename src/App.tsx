@@ -1,6 +1,5 @@
 import {
   mdiArrowLeft,
-  mdiArrowRight,
   mdiChevronDown,
   mdiChevronRight,
   mdiClose,
@@ -12,7 +11,7 @@ import {
   mdiTableLarge,
 } from '@mdi/js';
 import { Icon } from '@mdi/react';
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Fretboard } from './Fretboard';
 import { Tuner } from './Tuner';
 import { Metronome } from './Metronome';
@@ -21,7 +20,7 @@ import { ScalePatterns } from './ScalePatterns';
 import { CapoCalculator } from './CapoCalculator';
 import { AccessibilityOptions } from './AccessibilityOptions';
 import { localeFromUrl, localizedHref, withLocale, type Locale } from './locale';
-import { siteCopy, toolPages, type NavGroup, type SiteCopy, type ToolPage } from './siteCopy';
+import { navPages, siteCopy, toolPages, type NavGroup, type SiteCopy, type ToolPage } from './siteCopy';
 
 type Page = 'home' | 'fretboard' | 'capo' | ToolPage;
 type SiteHref = (target: string) => string;
@@ -32,6 +31,7 @@ const quickTools = [
   { key: 'chords', icon: mdiTableLarge },
   { key: 'capo', icon: mdiMusicNote },
 ] as const;
+const navGroups: NavGroup[] = ['tools', 'fretboard', 'theory', 'practice', 'more'];
 
 export function isToolPage(page: string | undefined): page is ToolPage {
   return toolPages.some((tool) => tool === page);
@@ -69,7 +69,7 @@ function SiteHeader({ page, copy, href, locale, onLanguageChange, cueSrc, reduce
 
   useEffect(() => {
     if (mobileOpen) {
-      header.current?.querySelector<HTMLAnchorElement>('.primary-nav a')?.focus();
+      header.current?.querySelector<HTMLButtonElement>('.primary-nav .nav-control')?.focus();
     }
   }, [mobileOpen]);
 
@@ -103,44 +103,50 @@ function SiteHeader({ page, copy, href, locale, onLanguageChange, cueSrc, reduce
     };
   }, [mobileOpen, openGroup]);
 
-  function goToTools(event: MouseEvent<HTMLAnchorElement>) {
-    closeMenus();
-
-    if (page === 'home' && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
-      event.preventDefault();
-      if (window.location.hash !== '#tools') {
-        window.history.pushState(null, '', '#tools');
-      }
-      document.getElementById('tools')?.focus();
-    }
-  }
-
   function groupMenu(group: NavGroup) {
     const { name, upcoming } = copy.nav.groups[group];
+    const pages = navPages[group];
     const isOpen = openGroup === group;
+    const isCurrent = pages.some((item) => item === page);
 
     return (
-      <div className="nav-group">
+      <div className="nav-group" key={group}>
         <button
           className="nav-control"
           type="button"
           aria-expanded={isOpen}
           aria-controls={`nav-${group}`}
+          data-current={isCurrent}
           onClick={() => setOpenGroup(isOpen ? null : group)}
         >
           {name}
           <Icon path={mdiChevronDown} size={0.75} aria-hidden="true" />
         </button>
         <div id={`nav-${group}`} className="nav-panel" hidden={!isOpen}>
-          {group === 'fretboard' && (
-            <>
-              <a href={href('fretboard/')} onClick={closeMenus} aria-current={page === 'fretboard' ? 'page' : undefined}>
-                {copy.fretboardTitle}
-              </a>
-              <a href={href('chords/')} onClick={closeMenus}>{copy.tools.chords.previewLabel}</a>
-              <a href={href('scales/')} onClick={closeMenus} aria-current={page === 'scales' ? 'page' : undefined}>{copy.tools.scales.name}</a>
-            </>
+          {pages.length > 0 && (
+            <ul className="nav-entries">
+              {pages.map((item) => (
+                <li key={item}>
+                  <a href={href(`${item}/`)} onClick={closeMenus} aria-current={page === item ? 'page' : undefined}>
+                    {item === 'fretboard' ? copy.fretboardTitle : item === 'capo' ? copy.capo.name : copy.tools[item].name}
+                  </a>
+                </li>
+              ))}
+            </ul>
           )}
+          {upcoming?.map((section, index) => (
+            <div className="nav-section" key={section.name ?? group}>
+              {section.name && <p className="nav-panel-label" id={`nav-${group}-${index}`}>{section.name}</p>}
+              <ul className="nav-entries" aria-labelledby={section.name ? `nav-${group}-${index}` : undefined}>
+                {section.items.map((item) => (
+                  <li key={item} className="nav-unavailable">
+                    <span>{item}</span>
+                    <span className="development-status">{copy.nav.inDevelopment}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
           {group === 'more' && (
             <AccessibilityOptions
               copy={copy.accessibility}
@@ -149,10 +155,6 @@ function SiteHeader({ page, copy, href, locale, onLanguageChange, cueSrc, reduce
               onReducedMotionChange={onReducedMotionChange}
             />
           )}
-          {upcoming.length > 0 && <><p className="nav-panel-label">{copy.nav.planned}</p>
-          <ul>
-            {upcoming.map((item) => <li key={item}>{item}</li>)}
-          </ul></>}
         </div>
       </div>
     );
@@ -167,18 +169,7 @@ function SiteHeader({ page, copy, href, locale, onLanguageChange, cueSrc, reduce
         </a>
 
         <nav id="site-navigation" className="primary-nav" aria-label={copy.nav.main} data-open={mobileOpen}>
-          <a className="nav-control" href={href('#tools')} onClick={goToTools}>{copy.nav.tools}</a>
-          {groupMenu('fretboard')}
-          {groupMenu('theory')}
-          <a
-            className="nav-control"
-            href={href('sequence/')}
-            aria-current={page === 'sequence' ? 'page' : undefined}
-            onClick={closeMenus}
-          >
-            {copy.nav.practice}
-          </a>
-          {groupMenu('more')}
+          {navGroups.map(groupMenu)}
         </nav>
 
         <div className="header-actions">
@@ -244,6 +235,7 @@ function Home({ siteRoot, copy, href }: LocalizedProps & Pick<SiteProps, 'siteRo
       </section>
 
       <section className="practice-card" aria-labelledby="practice-title">
+        <span className="development-status practice-status">{copy.nav.inDevelopment}</span>
         <h2 id="practice-title">{copy.tools.sequence.name}</h2>
         <p className="practice-context">{copy.home.context}</p>
         <ol className="note-groups" aria-label={copy.home.noteGroups}>
@@ -258,9 +250,6 @@ function Home({ siteRoot, copy, href }: LocalizedProps & Pick<SiteProps, 'siteRo
           width={1882}
           height={836}
         />
-        <a className="primary-action" href={href('sequence/')}>
-          {copy.home.previewPractice} <Icon path={mdiArrowRight} size={1.15} aria-hidden="true" />
-        </a>
       </section>
     </main>
   );
@@ -275,7 +264,7 @@ function ToolPreview({ page, copy, href }: LocalizedProps & { page: ToolPage }) 
         <Icon path={mdiArrowLeft} size={0.9} aria-hidden="true" /> {copy.toolPreview.back}
       </a>
       <section className="preview-content" aria-labelledby="page-title">
-        <p className="preview-label">{copy.toolPreview.planned}</p>
+        <p className="preview-label">{copy.nav.inDevelopment}</p>
         <h1 id="page-title">{tool.name}</h1>
         <p>{tool.description}</p>
       </section>

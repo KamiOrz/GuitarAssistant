@@ -3,7 +3,16 @@ import type { Locale } from './locale';
 export const toolPages = ['tuner', 'metronome', 'chords', 'scales', 'sequence'] as const;
 
 export type ToolPage = (typeof toolPages)[number];
-export type NavGroup = 'fretboard' | 'theory' | 'more';
+export const navPages = {
+  tools: ['tuner', 'metronome', 'capo'],
+  fretboard: ['fretboard', 'chords', 'scales'],
+  theory: [],
+  practice: [],
+  more: [],
+} as const;
+export type NavGroup = keyof typeof navPages;
+
+type NavSection = { name?: string; items: readonly string[] };
 
 export interface SiteCopy {
   brand: string;
@@ -13,13 +22,11 @@ export interface SiteCopy {
   nav: {
     home: string;
     main: string;
-    tools: string;
-    practice: string;
     open: string;
     close: string;
     language: string;
-    planned: string;
-    groups: Record<NavGroup, { name: string; upcoming: readonly string[] }>;
+    inDevelopment: string;
+    groups: Record<NavGroup, { name: string; upcoming?: readonly NavSection[] }>;
   };
   home: {
     title: string;
@@ -27,9 +34,8 @@ export interface SiteCopy {
     context: string;
     noteGroups: string;
     fretboardAlt: string;
-    previewPractice: string;
   };
-  toolPreview: { back: string; planned: string };
+  toolPreview: { back: string };
   tools: Record<ToolPage, { name: string; hint: string; description: string; previewLabel: string }>;
   accessibility: {
     heading: string;
@@ -49,16 +55,24 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     nav: {
       home: 'Guitar Assistant home',
       main: 'Main navigation',
-      tools: 'Tools',
-      practice: 'Practice',
       open: 'Open navigation',
       close: 'Close navigation',
       language: 'Interface language',
-      planned: 'Planned',
+      inDevelopment: 'In development',
       groups: {
-        fretboard: { name: 'Fretboard', upcoming: [] },
-        theory: { name: 'Theory', upcoming: ['Circle of fifths', 'Note reference', 'Interval finder'] },
-        more: { name: 'More', upcoming: ['Drills', 'Instruments', 'Score tools', 'Audio tools'] },
+        tools: { name: 'Tools' },
+        fretboard: { name: 'Fretboard' },
+        theory: { name: 'Theory', upcoming: [{ items: ['Circle of fifths', 'Note reference', 'Interval finder', 'Chord progressions', 'Glossary'] }] },
+        practice: { name: 'Practice', upcoming: [{ items: [
+          'Three-note sequences', 'Chord changes', 'Strumming', 'Scales and arpeggios', 'Fretboard recall',
+          'Backing tracks', 'Technique drills', 'Practice routine', 'Playing feedback',
+        ] }] },
+        more: { name: 'More', upcoming: [
+          { name: 'Drills', items: ['Sight-reading', 'Rhythm', 'Intervals', 'Chords', 'Scales', 'Key signatures', 'Melodic dictation', 'Mixed quiz'] },
+          { name: 'Score tools', items: ['Score player', 'Chord sheets', 'Tab editor', 'Backing-track arranger'] },
+          { name: 'Audio tools', items: ['Slowdown and looping', 'Recording comparison'] },
+          { items: ['Virtual instruments'] },
+        ] },
       },
     },
     home: {
@@ -67,9 +81,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       context: 'C major · Standard tuning',
       noteGroups: 'Example note groups',
       fretboardAlt: 'Example of C3 on the fifth string at fret three',
-      previewPractice: 'Preview practice',
     },
-    toolPreview: { back: 'Back to tools', planned: 'Planned tool' },
+    toolPreview: { back: 'Back to tools' },
     tools: {
       tuner: {
         name: 'Tuner',
@@ -113,16 +126,24 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     nav: {
       home: '吉他助手首页',
       main: '主导航',
-      tools: '常用工具',
-      practice: '练琴台',
       open: '打开导航',
       close: '关闭导航',
       language: '界面语言',
-      planned: '规划中',
+      inDevelopment: '开发中',
       groups: {
-        fretboard: { name: '指板', upcoming: [] },
-        theory: { name: '乐理工具', upcoming: ['五度圈', '音名对照', '音程查找'] },
-        more: { name: '更多', upcoming: ['专项自测', '虚拟乐器', '曲谱工具', '音频工具'] },
+        tools: { name: '常用工具' },
+        fretboard: { name: '指板' },
+        theory: { name: '乐理工具', upcoming: [{ items: ['五度圈', '音名对照', '音程查找', '和弦进行', '术语索引'] }] },
+        practice: { name: '练琴台', upcoming: [{ items: [
+          '三音模进', '和弦跟练', '扫弦跟练', '音阶琶音跟练', '指板记忆',
+          '即兴伴奏', '技巧跟练', '练琴流程', '真琴反馈',
+        ] }] },
+        more: { name: '更多', upcoming: [
+          { name: '专项自测', items: ['视谱', '节奏', '音程', '和弦', '音阶', '调号', '旋律听写', '混合小测'] },
+          { name: '曲谱工具', items: ['曲谱播放器', '和弦歌词谱', '六线谱编辑器', '伴奏编排'] },
+          { name: '音频工具', items: ['慢放循环', '录音对照'] },
+          { items: ['虚拟乐器'] },
+        ] },
       },
     },
     home: {
@@ -131,9 +152,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       context: 'C 大调 · 标准调弦',
       noteGroups: '示例音组',
       fretboardAlt: '指板示例显示第 5 弦第 3 品的 C3 音',
-      previewPractice: '预览练习',
     },
-    toolPreview: { back: '返回工具列表', planned: '规划中的工具' },
+    toolPreview: { back: '返回工具列表' },
     tools: {
       tuner: {
         name: '调音器',

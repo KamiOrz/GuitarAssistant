@@ -4,6 +4,8 @@
 
 Guitar Assistant is an open-source browser toolkit for guitar players. Tune up, set a practice tempo, find capo positions and chord voicings, and explore scales across the fretboard. The site opens in English and can switch to Simplified Chinese. The tuner processes microphone input in the browser. You can use the tools without an account.
 
+Open the **Tools** or **Fretboard** menu to launch the published tools. Upcoming features are marked **In development**.
+
 ## Available tools
 
 - [x] [Interactive fretboard](https://kamiorz.github.io/GuitarAssistant/fretboard/) for acoustic guitar, electric guitar, ukulele, and bass. Tap a fret to hear its pitch, find matching notes, and explore tunings and capo positions.
@@ -53,6 +55,8 @@ Project code and original documentation use the [MIT License](LICENSE). Instrume
 [打开中文版](https://kamiorz.github.io/GuitarAssistant/?lang=zh-CN) · [贡献指南](CONTRIBUTING.md#中文贡献指南)
 
 Guitar Assistant 是给吉他爱好者用的开源网页工具集。可以调弦、打节拍、找变调夹位置，也能查和弦指法、试听音阶和练换把。界面默认英文，支持简体中文。调音分析在浏览器内完成，打开网页即可使用。
+
+从「常用工具」或「指板」菜单打开已上线的功能。尚未上线的功能在所属菜单标为「开发中」。
 
 ### 已实现
 
