@@ -40,6 +40,7 @@ const aliases: Record<Page, string> = {
   'tab-editor': 'guitar tab tablature ascii tab write tab 六线谱 吉他谱 制谱 写谱 文本谱',
   arrangement: 'midi wav drums accompaniment arranger 节奏编排 鼓点 伴奏分轨 伴奏导出',
   'slow-loop': 'slow down looper A/B repeat tempo mp3 pitch shift audio loop 降速 减速 变速 循环播放 变调 音频循环',
+  offline: 'offline PWA download cache install 断网 无网 缓存 离线包 安装',
   recording: 'record mic wav input compare audio microphone 录音器 录琴 录一遍 对齐音频 两段对照 麦克风录音',
 };
 

@@ -1,12 +1,12 @@
 {
   "name": "guitar-assistant",
-  "version": "0.1.0-dev.51",
+  "version": "0.1.0-dev.52",
   "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/build-offline.mjs",
     "preview": "vite preview",
     "test": "node --experimental-strip-types --test",
     "typecheck": "tsc --noEmit"

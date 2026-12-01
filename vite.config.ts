@@ -37,6 +37,7 @@ const pages = [
   'arrangement/index.html',
   'slow-loop/index.html',
   'recording/index.html',
+  'offline/index.html',
   'fretboard/index.html',
   'capo/index.html',
 ];

@@ -612,3 +612,41 @@ h1 {
   .search-result-group { grid-row: 2; }
   .search-result svg { grid-column: 2; grid-row: 1 / 3; }
 }
+
+.offline-tools { padding-bottom: 42px; }
+.offline-layout { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(210px, 1fr); gap: 14px; align-items: start; }
+.offline-card, .offline-links { display: grid; gap: 13px; min-width: 0; }
+.offline-head, .offline-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.offline-card h2, .offline-links h2 { font-size: 1.1rem; font-weight: var(--weight-action); margin: 0; }
+.offline-head h2 { flex: 1; }
+.offline-symbol { inline-size: 43px; block-size: 43px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 7px; color: var(--gold); background: var(--raised); }
+.offline-network { display: flex; align-items: center; gap: 5px; font-size: .8rem; color: var(--muted); }
+.offline-network[data-online='true'] { color: #b4c7b1; }
+.offline-status { margin: 3px 0 0; color: var(--gold); font-size: 1.02rem; }
+.offline-hint { margin: 0; font-size: .88rem; color: var(--muted); }
+.offline-progress { width: 100%; accent-color: var(--gold); }
+.offline-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 0; }
+.offline-meta div { padding: 10px 8px; border: 1px solid var(--border); border-radius: 6px; }
+.offline-meta dt { color: var(--muted); font-size: .74rem; }
+.offline-meta dd { margin: 3px 0 0; font-variant-numeric: tabular-nums; font-size: .88rem; overflow-wrap: anywhere; }
+.offline-actions button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--raised);
+  color: var(--text);
+  min-height: 39px;
+  padding: 0 11px;
+  font: inherit;
+  cursor: pointer;
+}
+.offline-actions button:not(:disabled):hover { border-color: var(--gold); }
+.offline-actions button:disabled { opacity: .48; cursor: default; }
+.offline-actions button.offline-primary { color: var(--gold-ink); background: var(--gold); border-color: var(--gold); }
+.offline-links a { display: flex; justify-content: space-between; gap: 10px; text-decoration: none; padding: 9px 0; border-top: 1px solid var(--border); }
+.offline-links a:hover, .offline-links a span { color: var(--gold); }
+@media (max-width: 760px) {
+  .offline-layout { grid-template-columns: minmax(0, 1fr); }
+}

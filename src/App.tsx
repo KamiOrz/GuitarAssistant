@@ -54,6 +54,7 @@ const TabEditor = lazy(() => import('./TabEditor'));
 const ArrangementEditor = lazy(() => import('./ArrangementEditor'));
 const SlowLoop = lazy(() => import('./SlowLoop'));
 const RecordingComparison = lazy(() => import('./RecordingComparison'));
+const OfflineTools = lazy(() => import('./OfflineTools'));
 
 const quickTools = [
   { key: 'tuner', icon: mdiMicrophoneOutline },
@@ -394,6 +395,9 @@ export function App({ page, siteRoot }: SiteProps) {
       </Suspense>}
       {page === 'tab-editor' && <Suspense fallback={<main className="site-width" id="main-content" tabIndex={-1}><h1>{copy.tools['tab-editor'].name}</h1></main>}>
         <TabEditor locale={locale} title={copy.tools['tab-editor'].name} siteRoot={siteRoot} />
+      </Suspense>}
+      {page === 'offline' && <Suspense fallback={<main className="site-width" id="main-content" tabIndex={-1}><h1>{copy.tools.offline.name}</h1></main>}>
+        <OfflineTools locale={locale} title={copy.tools.offline.name} siteRoot={siteRoot} href={href} />
       </Suspense>}
       {page === 'recording' && <Suspense fallback={<main className="site-width" id="main-content" tabIndex={-1}><h1>{copy.tools.recording.name}</h1></main>}>
         <RecordingComparison locale={locale} title={copy.tools.recording.name} />

@@ -1,6 +1,6 @@
 import type { Locale } from './locale';
 
-export const toolPages = ['tuner', 'metronome', 'chords', 'scales', 'sequence', 'circle-of-fifths', 'chord-practice', 'strum-practice', 'arpeggio-practice', 'fretboard-memory', 'jam-track', 'technique-practice', 'practice-routine', 'note-reference', 'interval-finder', 'chord-progression', 'glossary', 'sight-reading', 'rhythm-drill', 'interval-drill', 'chord-drill', 'scale-drill', 'key-signature-drill', 'melody-dictation', 'mixed-quiz', 'playing-feedback', 'score-player', 'chord-sheet', 'tab-editor', 'arrangement', 'slow-loop', 'recording'] as const;
+export const toolPages = ['tuner', 'metronome', 'chords', 'scales', 'sequence', 'circle-of-fifths', 'chord-practice', 'strum-practice', 'arpeggio-practice', 'fretboard-memory', 'jam-track', 'technique-practice', 'practice-routine', 'note-reference', 'interval-finder', 'chord-progression', 'glossary', 'sight-reading', 'rhythm-drill', 'interval-drill', 'chord-drill', 'scale-drill', 'key-signature-drill', 'melody-dictation', 'mixed-quiz', 'playing-feedback', 'score-player', 'chord-sheet', 'tab-editor', 'arrangement', 'slow-loop', 'recording', 'offline'] as const;
 
 export type ToolPage = (typeof toolPages)[number];
 export const navPages = {
@@ -8,7 +8,7 @@ export const navPages = {
   fretboard: ['fretboard', 'chords', 'scales'],
   theory: ['circle-of-fifths', 'note-reference', 'interval-finder', 'chord-progression', 'glossary'],
   practice: ['sequence', 'chord-practice', 'strum-practice', 'arpeggio-practice', 'fretboard-memory', 'jam-track', 'technique-practice', 'practice-routine', 'playing-feedback'],
-  more: ['sight-reading', 'rhythm-drill', 'interval-drill', 'chord-drill', 'scale-drill', 'key-signature-drill', 'melody-dictation', 'mixed-quiz', 'score-player', 'chord-sheet', 'tab-editor', 'arrangement', 'slow-loop', 'recording'],
+  more: ['sight-reading', 'rhythm-drill', 'interval-drill', 'chord-drill', 'scale-drill', 'key-signature-drill', 'melody-dictation', 'mixed-quiz', 'score-player', 'chord-sheet', 'tab-editor', 'arrangement', 'slow-loop', 'recording', 'offline'],
 } as const;
 export type NavGroup = keyof typeof navPages;
 
@@ -107,6 +107,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       arrangement: { name: 'Backing-track arranger', hint: 'Build sections, drums and mixes', description: 'Arrange chords and drum steps, mix tracks, and export MIDI or WAV.', previewLabel: 'Backing-track arranger' },
       'slow-loop': { name: 'Slowdown and looping', hint: 'Isolate a phrase and change speed', description: 'Open local audio, set an A/B loop, and adjust speed or pitch independently.', previewLabel: 'Slowdown and looping' },
       recording: { name: 'Recording comparison', hint: 'Align a reference and your take', description: 'Record or open two local clips, align their starts, and switch between them.', previewLabel: 'Recording comparison' },
+      offline: { name: 'Offline tools', hint: 'Download the static app', description: 'Prepare the site and its built-in audio for use without an internet connection.', previewLabel: 'Offline tools' },
       'tab-editor': { name: 'Tab editor', hint: 'Write and play six-string TAB', description: 'Edit frets, durations, rests and articulations, or import text TAB.', previewLabel: 'Tab editor' },
       'chord-sheet': { name: 'Chord sheets', hint: 'Edit, transpose and print ChordPro', description: 'Keep lyrics and sections while transposing chords for singing and playing.', previewLabel: 'Chord sheets' },
       'score-player': { name: 'Score player', hint: 'Play, solo and loop a local score', description: 'Open MusicXML or Guitar Pro and practice a passage with synchronized notation.', previewLabel: 'Score player' },
@@ -199,6 +200,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       arrangement: { name: '伴奏编排', hint: '编段落、鼓点和分轨混音', description: '编辑和弦、时值和鼓点，循环、混音并导出 MIDI 或 WAV。', previewLabel: '伴奏编排' },
       'slow-loop': { name: '慢放循环', hint: '截取乐句，可减速移调', description: '打开本地音频，拖动 A/B 端点，独立调整速度和音高。', previewLabel: '慢放循环' },
       recording: { name: '录音对照', hint: '对齐后切换示范和录音', description: '录一段或导入两段音频，对齐波形，切换监听并下载 WAV。', previewLabel: '录音对照' },
+      offline: { name: '离线使用', hint: '下载可离线打开的工具包', description: '提前缓存网页、音色和练习，断网后还能打开工具。', previewLabel: '离线使用' },
       'tab-editor': { name: '六线谱编辑器', hint: '录入弦品、时值和技巧', description: '写六线谱并试听，支持休止、滑音、撤销和文本 TAB。', previewLabel: '六线谱编辑器' },
       'chord-sheet': { name: '和弦歌词谱', hint: '编辑、移调和打印 ChordPro', description: '预览和弦与歌词，保留分段和斜线低音，可滚动弹唱。', previewLabel: '和弦歌词谱' },
       'score-player': { name: '曲谱播放器', hint: '打开多轨谱并循环小节', description: '打开 MusicXML 或 Guitar Pro，可选轨、独奏、变速和循环。', previewLabel: '曲谱播放器' },
