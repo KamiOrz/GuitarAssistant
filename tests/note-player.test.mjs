@@ -39,7 +39,7 @@ test('note previews choose the current instrument, preserve pitch and cancel sta
       const source = {
         set buffer(buffer) { note.url = buffer.url; },
         playbackRate: { setValueAtTime: (rate) => { note.rate = rate; } },
-        connect() {}, disconnect() {}, start() {},
+        connect() {}, disconnect() {}, start(at) { note.start = at; },
         stop: (at) => note.stops.push(at),
       };
       note.finish = () => source.onended?.();
@@ -105,4 +105,14 @@ test('note previews choose the current instrument, preserve pitch and cancel sta
   sources[8].finish();
   assert.equal(completions, 1);
   reference.dispose();
+
+  const chord = createNotePlayer('../');
+  const notes = ['C3', 'E3', 'G3'].map(parsePitch);
+  const strum = chord.playNotes(notes, 'acoustic', 0.023);
+  resume();
+  await strum;
+  assert.deepEqual(sources.slice(9).map((source) => source.start), [0, 0.023, 0.046]);
+  chord.stop();
+  assert.deepEqual(sources.slice(9).map((source) => source.stops.at(-1)), [0.02, 0, 0]);
+  chord.dispose();
 });

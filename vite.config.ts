@@ -7,6 +7,7 @@ const pages = [
   'tuner/index.html',
   'metronome/index.html',
   'chords/index.html',
+  'scales/index.html',
   'sequence/index.html',
   'fretboard/index.html',
   'capo/index.html',

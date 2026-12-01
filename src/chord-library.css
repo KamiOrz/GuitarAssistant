@@ -1,0 +1,227 @@
+.chord-page {
+  width: min(1160px, calc(100% - clamp(24px, 6vw, 90px)));
+  padding-block: clamp(25px, 4vw, 48px) 45px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chord-page h1 {
+  margin: 0 0 18px;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: var(--weight-title);
+  letter-spacing: -.045em;
+}
+
+.chord-page h2, .chord-page h3, .chord-page p { margin: 0; }
+.chord-search, .chord-feature, .chord-filter-panel {
+  min-inline-size: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.chord-search { display: grid; gap: 10px; padding: clamp(11px, 1.7vw, 20px); margin-bottom: 12px; }
+.chord-mode, .chord-quick, .chord-positions, .chord-toggles { display: flex; flex-wrap: wrap; gap: 5px; }
+.chord-search-form { display: flex; gap: 8px; }
+.chord-page input:not([type='checkbox']), .chord-page select {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding: 6px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #141413;
+  color: var(--text);
+  font: inherit;
+}
+.chord-search-form input { flex: 1 1 auto; }
+.chord-search-form button { flex: none; min-inline-size: 68px; white-space: nowrap; }
+.chord-page select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.chord-page button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-block-size: 44px;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--raised);
+  cursor: pointer;
+}
+.chord-page button:hover:not(:disabled) { border-color: var(--gold); }
+.chord-page button:disabled { cursor: default; }
+.chord-page button[aria-pressed='true'] { border-color: #a88c54; background: #332a1c; color: #f0d8a8; }
+.chord-page button.chord-primary { background: var(--gold); border-color: var(--gold); color: #1b160f; font-weight: 540; }
+.chord-page button.chord-primary:hover { background: #f4dbae; }
+.chord-mode button { min-block-size: 40px; }
+.chord-quick button { min-inline-size: 44px; padding-inline: 7px; }
+.chord-custom { display: grid; grid-template-columns: 1.5fr 1.1fr minmax(70px, .6fr) minmax(105px, .75fr) auto; align-items: end; gap: 7px; }
+.chord-page label { min-inline-size: 0; }
+.chord-custom label, .chord-paired label { color: var(--muted); display: grid; gap: 5px; font-size: .84rem; }
+.chord-error { color: #f2b89f; }
+
+.chord-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 2.13fr) minmax(260px, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+.chord-feature { padding: clamp(11px, 2.1vw, 26px); border-top-color: #756447; }
+.chord-feature-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.chord-feature-top h2 {
+  color: var(--gold);
+  font-size: clamp(2rem, 5vw, 4.2rem);
+  font-weight: 420;
+  line-height: 1.05;
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+}
+.chord-feature-top > span { color: var(--muted); font-size: .78rem; text-align: end; }
+.chord-feature-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 16px; padding-top: 16px; }
+.chord-feature-board { min-inline-size: 0; }
+
+.chord-diagram { padding-inline: 14px 2px; }
+.chord-board-labels, .chord-board-top {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  text-align: center;
+  align-items: center;
+}
+.chord-board-labels { color: var(--muted); font-size: .7rem; }
+.chord-board-top { min-block-size: 44px; }
+.chord-board-top .chord-open-marker {
+  color: var(--gold);
+  font-size: 1.35rem;
+  font-weight: 560;
+}
+.chord-board-top span.chord-open-marker { color: #9d9688; }
+.chord-board-top button.chord-open-marker {
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+}
+.chord-board-top button[data-root='true'] { color: #fbdfa1; }
+.chord-board-top button[data-playing='true'] { background: #382d1d; border-color: var(--gold); }
+
+.chord-board {
+  position: relative;
+  block-size: calc(var(--rows) * 49px);
+  border: 1px solid #504637;
+  border-top: 2px solid #756447;
+  border-radius: 3px;
+  background: #242019;
+}
+.chord-board[data-nut='true'] { border-top: 4px solid #c2ac85; }
+.chord-board-frets, .chord-board-strings {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  pointer-events: none;
+}
+.chord-board-frets { grid-template-rows: repeat(var(--rows), 1fr); }
+.chord-board-frets > div { position: relative; display: grid; place-items: center; border-bottom: 1px solid #61513c; }
+.chord-board-frets > div:last-child { border-bottom: 0; }
+.chord-board-frets span { position: absolute; right: calc(100% + 4px); color: var(--muted); font-size: .7rem; }
+.chord-board-frets [data-dots='1'], .chord-board-frets [data-dots='2'] { height: 6px; width: 6px; background: #625442; border-radius: 50%; }
+.chord-board-frets [data-dots='2'] { translate: -40px 0; box-shadow: 80px 0 #625442; }
+
+.chord-board-strings { grid-template-columns: repeat(6, minmax(0, 1fr)); justify-items: center; }
+.chord-board-strings i { width: 1px; background: #af9c7b; opacity: .75; }
+.chord-board-strings i:nth-child(-n + 2) { width: 2px; }
+.chord-board-barre {
+  position: absolute;
+  height: 14px;
+  border: 1px solid #ae8c51;
+  border-radius: 999px;
+  background: #6c5330;
+  translate: 0 -50%;
+}
+.chord-board button.chord-finger {
+  position: absolute;
+  translate: -50% -50%;
+  inline-size: min(44px, 16.666%);
+  block-size: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  isolation: isolate;
+  background: transparent;
+  color: #20190e;
+  font-weight: 650;
+}
+.chord-finger::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  inline-size: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #dfc48f;
+  border: 2px solid #251f16;
+}
+.chord-finger[data-root='true']::before { box-shadow: 0 0 0 2px #e2c88e; }
+.chord-finger:hover::before, .chord-finger[data-playing='true']::before { background: #fff0bd; }
+.chord-finger[data-playing='true']::before { box-shadow: 0 0 0 3px #c3984c; }
+.chord-audio-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 13px; }
+.chord-audio-actions button { min-block-size: 46px; font-size: .84rem; flex: 1 1 auto; }
+.chord-audio-actions button[aria-label] { flex-grow: 0; }
+
+.chord-facts { display: grid; align-content: start; gap: 9px; min-inline-size: 0; }
+.chord-facts h3, .chord-filter-panel h2 { color: var(--text); font-size: 1rem; font-weight: var(--weight-title); }
+.chord-tones { display: flex; flex-wrap: wrap; gap: 4px; }
+.chord-tones span { display: inline-flex; align-items: baseline; gap: 3px; padding: 5px 6px; border: 1px solid var(--border); border-radius: 6px; }
+.chord-tones span[data-root='true'] { border-color: #9f8250; color: var(--gold); }
+.chord-tones small, .chord-sounding small { font-size: .65rem; color: var(--muted); }
+.chord-tones small { padding-inline-start: 3px; margin-inline-start: 1px; border-inline-start: 1px solid var(--border); }
+.chord-meta { display: flex; justify-content: space-between; gap: 6px; padding-block: 5px; border-bottom: 1px solid #38352f; }
+.chord-meta strong { font-size: .82rem; font-weight: 430; color: var(--muted); }
+.chord-meta span { color: var(--gold); font-size: .88rem; text-align: end; overflow-wrap: anywhere; }
+.chord-sounding { display: grid; list-style: none; padding: 0; margin: 0; gap: 3px; }
+.chord-sounding button {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr auto;
+  width: 100%;
+  align-items: center;
+  justify-items: start;
+  padding-inline: 7px;
+  font-size: .8rem;
+}
+.chord-sounding strong { color: var(--gold); font-weight: 550; }
+.chord-sounding small { display: block; }
+.chord-sounding button:disabled { color: var(--muted); opacity: .7; }
+.chord-sounding button[data-playing='true'] { background: #372c1b; border-color: var(--gold); }
+.chord-feature-grid:has(.chord-empty) { grid-template-columns: minmax(0, 1fr); }
+.chord-empty { display: grid; justify-items: start; gap: 10px; }
+
+.chord-rail, .chord-filter-panel { display: grid; gap: 12px; }
+.chord-filter-panel { padding: clamp(11px, 1.45vw, 18px); align-content: start; }
+.chord-filter-panel h2 { padding-bottom: 7px; border-bottom: 1px solid #38352f; }
+.chord-filter-panel fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+.chord-filter-panel legend { color: var(--muted); font-size: .84rem; padding: 0; margin-bottom: 5px; }
+.chord-paired { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+.chord-positions button { flex: 1 1 auto; padding-inline: 7px; font-size: .82rem; }
+.chord-toggles { gap: 8px 12px; color: var(--muted); font-size: .85rem; }
+.chord-toggles label { display: flex; align-items: center; gap: 5px; min-height: 44px; cursor: pointer; }
+.chord-toggles input { accent-color: var(--gold); }
+.chord-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.chord-results button { flex-wrap: wrap; font-size: .77rem; padding-inline: 4px; gap: 2px 6px; }
+.chord-results small { color: var(--muted); font-size: .72rem; }
+.chord-more { width: 100%; }
+
+@media (max-width: 815px) {
+  .chord-workspace { grid-template-columns: minmax(0, 1fr); }
+  .chord-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .chord-feature-grid, .chord-rail { grid-template-columns: minmax(0, 1fr); }
+  .chord-custom { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chord-mode button { flex: 1 1 auto; }
+}

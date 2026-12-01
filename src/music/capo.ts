@@ -1,5 +1,6 @@
+import { capoShapes } from './chord-shapes.ts';
 import { parsePitch, pitchClass } from './pitch.ts';
-import { guitarStrings, openCShape, pitchAtPosition, type GuitarShape } from './guitar.ts';
+import { guitarStrings, pitchAtPosition, type GuitarShape } from './guitar.ts';
 
 export type Mode = 'major' | 'minor';
 export type Key = { tonic: string; mode: Mode };
@@ -78,27 +79,6 @@ export function convertProgression(tokens: readonly ChordToken[], from: Key, to:
   });
 }
 
-const o = { fret: 0 } as const;
-const finger = (fret: number, number: 1 | 2 | 3 | 4) => ({ fret, finger: number });
-const shapes: Record<string, GuitarShape> = {
-  C: openCShape,
-  D: { strings: [null, null, o, finger(2, 1), finger(3, 3), finger(2, 2)] },
-  E: { strings: [o, finger(2, 2), finger(2, 3), finger(1, 1), o, o] },
-  G: { strings: [finger(3, 2), finger(2, 1), o, o, o, finger(3, 3)] },
-  A: { strings: [null, o, finger(2, 1), finger(2, 2), finger(2, 3), o] },
-  Am: { strings: [null, o, finger(2, 2), finger(2, 3), finger(1, 1), o] },
-  Dm: { strings: [null, null, o, finger(2, 2), finger(3, 3), finger(1, 1)] },
-  Em: { strings: [o, finger(2, 2), finger(2, 3), o, o, o] },
-  F: {
-    strings: [finger(1, 1), finger(3, 3), finger(3, 4), finger(2, 2), finger(1, 1), finger(1, 1)],
-    barres: [{ fret: 1, fromString: 6, toString: 1, finger: 1 }],
-  },
-  Bm: {
-    strings: [null, finger(2, 1), finger(4, 3), finger(4, 4), finger(3, 2), finger(2, 1)],
-    barres: [{ fret: 2, fromString: 5, toString: 1, finger: 1 }],
-  },
-};
-
 function chordId({ root, bass, suffix }: Chord) {
   const quality = suffix === 'min' ? 'm' : suffix === 'maj' ? '' : suffix;
   const rootClass = noteClass(root);
@@ -109,7 +89,7 @@ function chordId({ root, bass, suffix }: Chord) {
 
 export function getChordShape(chord: Chord): GuitarShape | undefined {
   const id = chordId(chord);
-  return id ? shapes[id] : undefined;
+  return id ? capoShapes[id] : undefined;
 }
 
 export function shapePositions(shape: GuitarShape, capo: number) {

@@ -31,19 +31,23 @@ const electricReferenceSamples = samples.electric.filter((sample) => sample.file
 export function createNotePlayer(siteRoot: string, { tuningReference = false } = {}) {
   let context: AudioContext | undefined;
   const buffers = new Map<string, Promise<AudioBuffer>>();
-  let active: { source: AudioBufferSourceNode; envelope: GainNode } | undefined;
+  const active = new Set<{ source: AudioBufferSourceNode; envelope: GainNode; at: number }>();
+  const cues = new Set<ReturnType<typeof setTimeout>>();
   let request = 0;
 
   function stop() {
     request++;
-    if (!context || !active) return;
+    for (const cue of cues) clearTimeout(cue);
+    cues.clear();
+    if (!context) return;
 
     const now = context.currentTime;
-    const { source, envelope } = active;
-    active = undefined;
-    envelope.gain.cancelScheduledValues(now);
-    envelope.gain.setTargetAtTime(0, now, 0.004);
-    source.stop(now + 0.02);
+    for (const { source, envelope, at } of active) {
+      envelope.gain.cancelScheduledValues(now);
+      envelope.gain.setTargetAtTime(0, now, 0.004);
+      source.stop(at > now ? now : now + 0.02);
+    }
+    active.clear();
   }
 
   function load(audio: AudioContext, url: string): Promise<AudioBuffer> {
@@ -61,54 +65,76 @@ export function createNotePlayer(siteRoot: string, { tuningReference = false } =
     return loading;
   }
 
-  async function play(pitch: SpelledPitch, instrument: Instrument, onEnded?: () => void) {
+  async function playNotes(
+    pitches: readonly SpelledPitch[],
+    instrument: Instrument,
+    spacing = 0,
+    onNote?: (index: number) => void,
+    onEnded?: () => void,
+    duration = 1.45,
+  ) {
     stop();
+    if (!pitches.length) return;
     const currentRequest = request;
     const audio = context ??= new AudioContext();
-    const index = semitoneIndex(pitch);
     const bank = tuningReference && instrument === 'electric' ? electricReferenceSamples : samples[instrument];
-    const sample = bank.reduce(
-      (closest, candidate) => Math.abs(candidate.index - index) < Math.abs(closest.index - index) ? candidate : closest,
-    );
-    const sampleName = `${instrument}-${sample.fileNote}`;
 
-    let buffer: AudioBuffer;
+    let notes;
     try {
       // Resume from the click or keyboard gesture, before the sample fetch resolves.
       const ready = audio.state === 'running' ? undefined : audio.resume();
-      [, buffer] = await Promise.all([ready, load(audio, `${siteRoot}fretboard-audio/${sampleName}.mp3`)]);
+      [, notes] = await Promise.all([ready, Promise.all(pitches.map(async (pitch) => {
+        const index = semitoneIndex(pitch);
+        const sample = bank.reduce((closest, candidate) =>
+          Math.abs(candidate.index - index) < Math.abs(closest.index - index) ? candidate : closest);
+        const sampleName = `${instrument}-${sample.fileNote}`;
+        const offset = tuningReference ? referenceOffsets[sampleName] ?? 0 : 0;
+        const rate = pitchFrequency(pitch) / (sample.frequency * 2 ** (offset / 1200));
+        const buffer = await load(audio, `${siteRoot}fretboard-audio/${sampleName}.mp3`);
+        return { rate, buffer };
+      }))]);
     } catch (error) {
       if (currentRequest === request) throw error;
       return;
     }
     if (currentRequest !== request) return;
 
-    const source = audio.createBufferSource();
-    const envelope = audio.createGain();
     const now = audio.currentTime;
-    const sampleOffset = tuningReference ? referenceOffsets[sampleName] ?? 0 : 0;
-    const rate = pitchFrequency(pitch) / (sample.frequency * 2 ** (sampleOffset / 1200));
-    const end = now + Math.min(1.45, buffer.duration / rate);
-    source.buffer = buffer;
-    source.playbackRate.setValueAtTime(rate, now);
-    envelope.gain.setValueAtTime(0, now);
-    envelope.gain.linearRampToValueAtTime(0.75, now + 0.003);
-    envelope.gain.setValueAtTime(0.75, end - 0.055);
-    envelope.gain.linearRampToValueAtTime(0, end);
-    source.connect(envelope);
-    envelope.connect(audio.destination);
-    const note = { source, envelope };
-    active = note;
-    source.onended = () => {
-      source.disconnect();
-      envelope.disconnect();
-      if (active === note) {
-        active = undefined;
-        onEnded?.();
+    const level = pitches.length === 1 || duration <= spacing ? 0.75 : 0.75 / Math.sqrt(pitches.length);
+    notes.forEach(({ buffer, rate }, index) => {
+      const at = now + index * spacing;
+      const end = at + Math.min(duration, buffer.duration / rate);
+      const source = audio.createBufferSource();
+      const envelope = audio.createGain();
+      source.buffer = buffer;
+      source.playbackRate.setValueAtTime(rate, at);
+      envelope.gain.setValueAtTime(0, at);
+      envelope.gain.linearRampToValueAtTime(level, at + 0.003);
+      envelope.gain.setValueAtTime(level, Math.max(at + 0.003, end - 0.055));
+      envelope.gain.linearRampToValueAtTime(0, end);
+      source.connect(envelope);
+      envelope.connect(audio.destination);
+      const note = { source, envelope, at };
+      active.add(note);
+      source.onended = () => {
+        source.disconnect();
+        envelope.disconnect();
+        if (active.delete(note) && active.size === 0 && currentRequest === request) onEnded?.();
+      };
+      source.start(at);
+      source.stop(end);
+      if (onNote) {
+        const cue = setTimeout(() => {
+          cues.delete(cue);
+          if (currentRequest === request) onNote(index);
+        }, Math.max(0, (at - audio.currentTime) * 1000));
+        cues.add(cue);
       }
-    };
-    source.start(now);
-    source.stop(end);
+    });
+  }
+
+  function play(pitch: SpelledPitch, instrument: Instrument, onEnded?: () => void) {
+    return playNotes([pitch], instrument, 0, undefined, onEnded);
   }
 
   function dispose() {
@@ -119,5 +145,5 @@ export function createNotePlayer(siteRoot: string, { tuningReference = false } =
     if (audio) void audio.close().catch(() => {});
   }
 
-  return { play, stop, dispose };
+  return { play, playNotes, stop, dispose };
 }

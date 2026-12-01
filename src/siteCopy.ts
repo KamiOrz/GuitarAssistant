@@ -1,6 +1,6 @@
 import type { Locale } from './locale';
 
-export const toolPages = ['tuner', 'metronome', 'chords', 'sequence'] as const;
+export const toolPages = ['tuner', 'metronome', 'chords', 'scales', 'sequence'] as const;
 
 export type ToolPage = (typeof toolPages)[number];
 export type NavGroup = 'fretboard' | 'theory' | 'more';
@@ -56,7 +56,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       language: 'Interface language',
       planned: 'Planned',
       groups: {
-        fretboard: { name: 'Fretboard', upcoming: ['Scale shapes'] },
+        fretboard: { name: 'Fretboard', upcoming: [] },
         theory: { name: 'Theory', upcoming: ['Circle of fifths', 'Note reference', 'Interval finder'] },
         more: { name: 'More', upcoming: ['Drills', 'Instruments', 'Score tools', 'Audio tools'] },
       },
@@ -81,14 +81,15 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         name: 'Metronome',
         hint: 'Set your tempo',
         description: 'Set a tempo and time signature, then follow audible and visual beats.',
-        previewLabel: 'Metronome preview',
+        previewLabel: 'Metronome',
       },
       chords: {
         name: 'Chord library',
         hint: 'Find a fingering',
-        description: 'Look up common open chords and see where to place your fingers.',
-        previewLabel: 'Chord library preview',
+        description: 'Find, filter, and hear playable guitar voicings.',
+        previewLabel: 'Chord library',
       },
+      scales: { name: 'Scale patterns', hint: 'Link positions', description: 'Explore scales and find shared fretboard positions.', previewLabel: 'Scale patterns' },
       sequence: {
         name: 'Three-note sequences',
         hint: 'Practice scale patterns',
@@ -119,7 +120,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       language: '界面语言',
       planned: '规划中',
       groups: {
-        fretboard: { name: '指板', upcoming: ['音阶指型'] },
+        fretboard: { name: '指板', upcoming: [] },
         theory: { name: '乐理工具', upcoming: ['五度圈', '音名对照', '音程查找'] },
         more: { name: '更多', upcoming: ['专项自测', '虚拟乐器', '曲谱工具', '音频工具'] },
       },
@@ -144,14 +145,15 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         name: '节拍器',
         hint: '设置节拍速度',
         description: '设置速度和拍号，跟随节拍声或视觉拍点练习。',
-        previewLabel: '节拍器预览',
+        previewLabel: '节拍器',
       },
       chords: {
         name: '和弦库',
         hint: '查询和弦指法',
-        description: '查询常用开放和弦，查看每个手指的按弦位置。',
-        previewLabel: '和弦库预览',
+        description: '查找、筛选和试听吉他和弦指法。',
+        previewLabel: '和弦库',
       },
+      scales: { name: '音阶指型', hint: '连接相邻把位', description: '查找音阶、试听路线并定位换把交接点。', previewLabel: '音阶指型' },
       sequence: {
         name: '三音模进',
         hint: '跟练音阶模进',

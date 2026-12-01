@@ -9,6 +9,8 @@ const labels = {
   'zh-CN': { string: '弦', capo: '变调夹', mutedByCapo: '变调夹后方' },
 };
 
+export type FretboardMark = { label: string; detail?: string; tonic?: boolean; region?: 'current' | 'adjacent' | 'shared' };
+
 export function fretName(fret: number, capo: number, locale: Locale) {
   if (fret === capo) {
     return locale === 'zh-CN' ? (capo ? '夹后空弦' : '空弦') : (capo ? 'Open at capo' : 'Open');
@@ -31,6 +33,7 @@ interface FretboardGridProps {
   title: string;
   instrument: Instrument;
   fretCount: number;
+  firstFret?: number;
   lastFret: number;
   stringCount: number;
   capo: number;
@@ -39,44 +42,64 @@ interface FretboardGridProps {
   matchKeys?: ReadonlySet<string>;
   leftHanded?: boolean;
   showNotes?: boolean;
+  marks?: ReadonlyMap<string, FretboardMark>;
   boardRef?: RefObject<HTMLDivElement | null>;
   onSelect: (position: StringPosition, pitch: SpelledPitch) => void;
 }
 
 export function FretboardGrid({
-  locale, title, instrument, fretCount, lastFret, stringCount, capo, pitches,
-  selection, matchKeys, leftHanded = false, showNotes = false, boardRef, onSelect,
+  locale, title, instrument, fretCount, firstFret = 0, lastFret, stringCount, capo, pitches,
+  selection, matchKeys, leftHanded = false, showNotes = false, marks, boardRef, onSelect,
 }: FretboardGridProps) {
   const copy = labels[locale];
   const fallbackRef = useRef<HTMLDivElement>(null);
   const gridRef = boardRef ?? fallbackRef;
   const [focusPosition, setFocusPosition] = useState<StringPosition | null>(null);
   const strings = Array.from({ length: stringCount }, (_, index) => index + 1);
-  const frets = Array.from({ length: lastFret + 1 }, (_, index) => leftHanded ? lastFret - index : index);
+  const frets = Array.from({ length: lastFret - firstFret + 1 }, (_, index) => leftHanded ? lastFret - index : firstFret + index);
   const fretInlays = new Map(frets.map((fret) => [fret, fretInlayCount(instrument, fretCount, fret)]));
   const centerGap = stringCount / 2;
   const selectedKey = selection ? positionKey(selection) : null;
-  const tabPosition = focusPosition && focusPosition.fret <= lastFret && pitches.has(positionKey(focusPosition))
-    ? focusPosition : { string: 1, fret: capo };
+  const isPlayable = (position: StringPosition) => {
+    const key = positionKey(position);
+    return position.string >= 1 && position.string <= stringCount && position.fret >= firstFret
+      && position.fret <= lastFret && pitches.has(key) && (!marks || marks.has(key));
+  };
+  const markedPositions = marks && strings.flatMap((string) => frets.map((fret) => ({ string, fret })))
+    .filter(isPlayable);
+  const defaultPosition = marks ? markedPositions?.find((position) => marks.get(positionKey(position))?.tonic) ?? markedPositions?.[0]
+    : { string: 1, fret: Math.max(firstFret, capo) };
+  const tabPosition = focusPosition && isPlayable(focusPosition) ? focusPosition : defaultPosition;
 
   useEffect(() => {
     if (gridRef.current) gridRef.current.scrollLeft = leftHanded ? gridRef.current.scrollWidth : 0;
-  }, [gridRef, leftHanded]);
+  }, [gridRef, leftHanded, firstFret]);
 
   function moveFocus(event: KeyboardEvent<HTMLButtonElement>, position: StringPosition) {
     const { string, fret } = position;
-    let next: StringPosition;
+    let stringStep = 0;
+    let fretStep = 0;
     switch (event.key) {
-      case 'ArrowLeft': next = { string, fret: fret + (leftHanded ? 1 : -1) }; break;
-      case 'ArrowRight': next = { string, fret: fret + (leftHanded ? -1 : 1) }; break;
-      case 'ArrowUp': next = { string: string - 1, fret }; break;
-      case 'ArrowDown': next = { string: string + 1, fret }; break;
-      case 'Home': next = { string, fret: leftHanded ? lastFret : capo }; break;
-      case 'End': next = { string, fret: leftHanded ? capo : lastFret }; break;
+      case 'ArrowLeft': fretStep = leftHanded ? 1 : -1; break;
+      case 'ArrowRight': fretStep = leftHanded ? -1 : 1; break;
+      case 'ArrowUp': stringStep = -1; break;
+      case 'ArrowDown': stringStep = 1; break;
+      case 'Home': case 'End': {
+        event.preventDefault();
+        const row = event.key === 'Home' ? frets : [...frets].reverse();
+        const match = row.find((value) => isPlayable({ string, fret: value }));
+        if (match !== undefined) focusFretCell(gridRef.current, { string, fret: match });
+        return;
+      }
       default: return;
     }
     event.preventDefault();
-    if (next.fret <= lastFret && pitches.has(positionKey(next))) focusFretCell(gridRef.current, next);
+    for (let next = { string: string + stringStep, fret: fret + fretStep };
+      next.string >= 1 && next.string <= stringCount && next.fret >= firstFret && next.fret <= lastFret;
+      next = { string: next.string + stringStep, fret: next.fret + fretStep }) {
+      if (isPlayable(next)) { focusFretCell(gridRef.current, next); break; }
+      if (!marks) break;
+    }
   }
 
   return (
@@ -100,6 +123,7 @@ export function FretboardGrid({
                 const position = { string, fret };
                 const key = positionKey(position);
                 const pitch = pitches.get(key);
+                const mark = marks?.get(key);
                 const active = key === selectedKey;
                 const matched = matchKeys?.has(key) ?? false;
                 const inlay = fretInlays.get(fret);
@@ -107,18 +131,20 @@ export function FretboardGrid({
                   (inlay === 2 && Math.abs(string - centerGap) === 1);
                 return <td key={fret} data-nut={fret === 0} data-capo={capo > 0 && fret === capo} data-covered={!pitch}>
                   {showInlay && <span className="fretboard-inlay" data-fret={fret} aria-hidden="true" />}
-                  {pitch ? <button
+                  {pitch && (!marks || mark) ? <button
                     type="button"
                     data-position={key}
                     data-match={matched}
+                    data-tone-region={mark?.region}
+                    data-tonic={mark?.tonic}
                     aria-pressed={active}
-                    aria-label={`${stringName(string, locale)} · ${fretName(fret, capo, locale)} · ${formatPitch(pitch)}`}
-                    tabIndex={key === positionKey(tabPosition) ? 0 : -1}
+                    aria-label={`${stringName(string, locale)} · ${fretName(fret, capo, locale)} · ${formatPitch(pitch)}${mark?.detail ? ` · ${mark.detail}` : ''}`}
+                    tabIndex={tabPosition && key === positionKey(tabPosition) ? 0 : -1}
                     onFocus={() => setFocusPosition(position)}
                     onKeyDown={(event) => moveFocus(event, position)}
                     onClick={() => onSelect(position, pitch)}
-                  ><span>{active || matched || showNotes ? formatPitch(pitch) : ''}</span></button>
-                    : <span className="fretboard-covered" aria-label={copy.mutedByCapo}>·</span>}
+                  ><span>{mark ? mark.label : active || matched || showNotes ? formatPitch(pitch) : ''}</span></button>
+                    : !pitch && <span className="fretboard-covered" aria-label={copy.mutedByCapo}>·</span>}
                 </td>;
               })}
             </tr>

@@ -67,3 +67,23 @@ export function guitarWrittenPitch(sounding: SpelledPitch): SpelledPitch {
 export function guitarSoundingPitch(written: SpelledPitch): SpelledPitch {
   return { ...written, octave: written.octave - 1 };
 }
+
+const degrees = [0, 2, 4, 5, 7, 9, 11];
+const letters = ['C', 'D', 'E', 'F', 'G', 'A', 'B'] as const;
+const chromaticSpellings = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+
+export function noteName(pitch: SpelledPitch) { return formatPitch(pitch).replace(/-?\d+$/, ''); }
+
+export function degreeNumber(degree: string) { return Number(degree.replace(/^[b#]+/, '')); }
+
+export function spellDegree(root: SpelledPitch, degree: string) {
+  const offset = degreeNumber(degree) - 1;
+  const letterIndex = letters.indexOf(root.letter) + offset;
+  const letter = letters[letterIndex % 7];
+  const octave = root.octave + Math.floor(letterIndex / 7);
+  const alteration = (degree.match(/#/g)?.length ?? 0) - (degree.match(/b/g)?.length ?? 0);
+  const index = semitoneIndex(root) + degrees[offset % 7] + 12 * Math.floor(offset / 7) + alteration;
+  const accidental = index - semitoneIndex({ letter, octave, accidental: 0 });
+  return Math.abs(accidental) <= 2 ? { letter, octave, accidental: accidental as Accidental }
+    : parsePitch(`${chromaticSpellings[((index % 12) + 12) % 12]}${Math.floor(index / 12) - 1}`)!;
+}

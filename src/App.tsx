@@ -15,6 +15,9 @@ import { Icon } from '@mdi/react';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { Fretboard } from './Fretboard';
 import { Tuner } from './Tuner';
+import { Metronome } from './Metronome';
+import { ChordLibrary } from './ChordLibrary';
+import { ScalePatterns } from './ScalePatterns';
 import { CapoCalculator } from './CapoCalculator';
 import { AccessibilityOptions } from './AccessibilityOptions';
 import { localeFromUrl, localizedHref, withLocale, type Locale } from './locale';
@@ -135,6 +138,7 @@ function SiteHeader({ page, copy, href, locale, onLanguageChange, cueSrc, reduce
                 {copy.fretboardTitle}
               </a>
               <a href={href('chords/')} onClick={closeMenus}>{copy.tools.chords.previewLabel}</a>
+              <a href={href('scales/')} onClick={closeMenus} aria-current={page === 'scales' ? 'page' : undefined}>{copy.tools.scales.name}</a>
             </>
           )}
           {group === 'more' && (
@@ -145,10 +149,10 @@ function SiteHeader({ page, copy, href, locale, onLanguageChange, cueSrc, reduce
               onReducedMotionChange={onReducedMotionChange}
             />
           )}
-          <p className="nav-panel-label">{copy.nav.planned}</p>
+          {upcoming.length > 0 && <><p className="nav-panel-label">{copy.nav.planned}</p>
           <ul>
             {upcoming.map((item) => <li key={item}>{item}</li>)}
-          </ul>
+          </ul></>}
         </div>
       </div>
     );
@@ -329,7 +333,10 @@ export function App({ page, siteRoot }: SiteProps) {
       {page === 'fretboard' && <Fretboard locale={locale} title={copy.fretboardTitle} siteRoot={siteRoot} />}
       {page === 'capo' && <CapoCalculator locale={locale} title={copy.capo.name} siteRoot={siteRoot} href={href} />}
       {page === 'tuner' && <Tuner locale={locale} title={copy.tools.tuner.name} siteRoot={siteRoot} />}
-      {page !== 'tuner' && isToolPage(page) && <ToolPreview page={page} copy={copy} href={href} />}
+      {page === 'metronome' && <Metronome locale={locale} title={copy.tools.metronome.name} />}
+      {page === 'chords' && <ChordLibrary locale={locale} title={copy.tools.chords.name} siteRoot={siteRoot} />}
+      {page === 'scales' && <ScalePatterns locale={locale} title={copy.tools.scales.name} siteRoot={siteRoot} />}
+      {page === 'sequence' && <ToolPreview page={page} copy={copy} href={href} />}
       <footer className="site-width site-footer">
         <a href={href('')}>{copy.brand}</a>
         <div className="site-footer-links">
