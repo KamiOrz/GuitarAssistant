@@ -29,6 +29,7 @@ const pages = [
   'key-signature-drill/index.html',
   'melody-dictation/index.html',
   'mixed-quiz/index.html',
+  'playing-feedback/index.html',
   'fretboard/index.html',
   'capo/index.html',
 ];

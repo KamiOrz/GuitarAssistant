@@ -24,7 +24,7 @@ export function centsBetween(frequency: number, reference: number) {
 }
 
 /** Normalized autocorrelation with local peak interpolation for a single guitar note. */
-export function createPitchDetector(sampleRate: number, frameSize: number) {
+export function createPitchDetector(sampleRate: number, frameSize: number, strictSingleTone = false) {
   const step = Math.max(1, Math.floor(sampleRate / 11025));
   const rate = sampleRate / step;
   const samples = new Float32Array(Math.floor(frameSize / step));
@@ -48,8 +48,8 @@ export function createPitchDetector(sampleRate: number, frameSize: number) {
     return lag + (before - after) / (2 * (before - 2 * middle + after));
   }
 
-  function fundamentalAmplitude(lag: number) {
-    const radians = 2 * Math.PI / period(lag);
+  function harmonicAmplitude(lag: number, harmonic = 1) {
+    const radians = 2 * Math.PI * harmonic / period(lag);
     let real = 0;
     let imaginary = 0;
     for (let index = 0; index < samples.length; index++) {
@@ -109,8 +109,17 @@ export function createPitchDetector(sampleRate: number, frameSize: number) {
     // full period only when a lower component is also present. Interpolation
     // alone can make a higher note's second peak look stronger.
     const doubled = peaks.find((lag) => Math.abs(lag - 2 * best) <= 2 && curve[lag] - curve[best] >= 0.016);
-    const lag = doubled !== undefined && fundamentalAmplitude(doubled) >= 0.085 * rms ? doubled : best;
-    return { kind: 'tone', frequency: rate / period(lag) };
+    const lag = doubled !== undefined && harmonicAmplitude(doubled) >= 0.085 * rms ? doubled : best;
+    const frequency = rate / period(lag);
+    if (strictSingleTone) {
+      const weightedPower = samples.reduce((sum, value, index) => sum + value * value * window[index], 0) / windowSum;
+      const partials = Math.min(10, Math.floor(2100 / frequency));
+      const fundamental = harmonicAmplitude(lag);
+      let explained = fundamental ** 2 / 2;
+      for (let harmonic = 2; harmonic <= partials; harmonic++) explained += harmonicAmplitude(lag, harmonic) ** 2 / 2;
+      if (fundamental < rms * 0.12 || explained < weightedPower * 0.76) return { kind: 'unclear' };
+    }
+    return { kind: 'tone', frequency };
   };
 }
 

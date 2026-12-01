@@ -17,7 +17,7 @@ function inputError(error: unknown): MicStatus {
   return 'deviceError';
 }
 
-export function createTunerInput(onStatus: (status: MicStatus) => void, onPitch: (pitch: PitchEstimate) => void) {
+export function createTunerInput(onStatus: (status: MicStatus) => void, onPitch: (pitch: PitchEstimate) => void, strictSingleTone = false) {
   let current: Session | undefined;
 
   function release(status?: MicStatus) {
@@ -83,7 +83,7 @@ export function createTunerInput(onStatus: (status: MicStatus) => void, onPitch:
       active.source = active.audio.createMediaStreamSource(active.stream);
       active.source.connect(highpass).connect(lowpass).connect(analyser);
       const frame = new Float32Array(analyser.fftSize);
-      const detect = createPitchDetector(active.audio.sampleRate, analyser.fftSize);
+      const detect = createPitchDetector(active.audio.sampleRate, analyser.fftSize, strictSingleTone);
       onStatus('listening');
       active.timer = setInterval(() => {
         analyser.getFloatTimeDomainData(frame);

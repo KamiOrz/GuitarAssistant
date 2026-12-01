@@ -55,11 +55,12 @@ Open the **Tools**, **Fretboard**, **Theory**, or **Practice** menu to launch th
 
 - [x] [Mixed quiz](https://kamiorz.github.io/GuitarAssistant/mixed-quiz/) combines seven drill topics with round size, difficulty, optional time limits, and immediate or end-of-round review.
 
+- [x] [Playing feedback](https://kamiorz.github.io/GuitarAssistant/playing-feedback/) compares manual checks and single-note microphone measurements for play-along and sing-back phrases. Microphone paths were tested with synthetic input.
+
 ## Roadmap
 
 - [ ] **Everyday tools** — more tunings and automatic string selection for the tuner.
 - [ ] **Fretboard** — expanded scale shapes and additional voicings.
-- [ ] **Practice** — live instrument feedback.
 - [ ] **Tab and audio** — tablature editor, score playback, chord sheets, backing-track arrangement, slowdown and looping, and local recording comparison.
 - [ ] **Site improvements** — tool search, offline access, and broader browser and device verification.
 
@@ -144,11 +145,12 @@ Guitar Assistant 是给吉他爱好者用的开源网页工具集。可以调弦
 
 - [x] [混合小测](https://kamiorz.github.io/GuitarAssistant/mixed-quiz/?lang=zh-CN) · 可混合七种题型，按需限时，选择即时或整轮反馈，结算后重练有错的题型。
 
+- [x] [真琴反馈](https://kamiorz.github.io/GuitarAssistant/playing-feedback/?lang=zh-CN) · 跟弹、唱回和手动核对；单音麦克风测量已用合成输入和模拟设备自测。
+
 ### 未来功能
 
 - [ ] **常用工具** · 调音器扩展调弦和自动选弦。
 - [ ] **指板** · 扩展音阶指型和更多和弦按法。
-- [ ] **练琴台** · 真琴反馈。
 - [ ] **曲谱和音频** · 六线谱编辑器、曲谱播放、和弦歌词谱、伴奏编排、慢放循环和本地录音对照。
 - [ ] **站点改进** · 工具搜索、离线使用、更多浏览器和设备兼容验证。
 
