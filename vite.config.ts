@@ -33,6 +33,7 @@ const pages = [
   'playing-feedback/index.html',
   'score-player/index.html',
   'chord-sheet/index.html',
+  'tab-editor/index.html',
   'fretboard/index.html',
   'capo/index.html',
 ];

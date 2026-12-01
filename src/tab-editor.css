@@ -1,0 +1,25 @@
+.tab-editor-page { display:grid; gap:14px; padding-block:clamp(22px,4vw,46px) 46px; }
+.tab-editor-page h1 { font-size:clamp(2.1rem,4vw,3.6rem); }
+.tab-overview { background:#231e17; }
+.tab-controls { display:flex; flex-wrap:wrap; align-items:end; gap:7px; }
+.tab-controls label,.tab-ascii label { display:grid; gap:4px; }
+.tab-editor-page :is(button,select,input,textarea) { min-height:44px; padding:6px 9px; border:1px solid var(--border); border-radius:7px; background:var(--raised); color:var(--text); font:inherit; }
+.tab-editor-page button { cursor:pointer; }
+.tab-editor-page button:disabled { opacity:.5; cursor:default; }
+.tab-editor-page .tab-main { background:var(--gold); color:#1b1409; }
+.tab-warning { color:#edb99e; }
+.tab-measures { display:flex; align-items:stretch; gap:9px; min-width:0; overflow:auto; overscroll-behavior-inline:contain; }
+.tab-measure { flex:0 0 auto; padding:6px; border:1px solid var(--border); border-radius:7px; }
+.tab-measure[data-active='true'] { border-color:#876c40; background:#201c15; }
+.tab-measure h2 { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px; min-width:0; padding:4px 6px 8px; }
+.tab-measure h2 small { font-size:.7rem; font-weight:450; color:var(--muted); }
+.tab-measure table { border-collapse:collapse; font-family:ui-monospace,monospace; }
+.tab-measure :is(td,th) { min-width:48px; padding:0; border-bottom:1px solid #4b4130; text-align:center; white-space:nowrap; }
+.tab-measure th { padding:4px 7px; color:var(--muted); font-weight:450; font-size:.8rem; }
+.tab-measure td button { width:100%; min-height:44px; border:0; border-radius:0; color:var(--gold); background:transparent; }
+.tab-measure td button[aria-pressed='true'] { outline:1px solid var(--gold); outline-offset:-2px; background:#322716; }
+.tab-measure :is(td,th)[data-sounding='true'] { background:#4c3a1f; }
+.tab-edit input { width:5rem; }
+.tab-ascii :is(pre,textarea) { min-width:0; margin:0; background:#151411; font:500 .88rem/1.45 ui-monospace,monospace; }
+.tab-ascii pre { overflow:auto; padding:10px; color:var(--gold); }
+.tab-ascii textarea { width:100%; min-height:9rem; resize:vertical; }
