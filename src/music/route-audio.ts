@@ -2,7 +2,14 @@ import { makeClick } from './metronome-audio.ts';
 import { createSampleLoader } from './note-player.ts';
 import type { SpelledPitch } from './pitch.ts';
 
-type Options = { bpm: number; subdivision: number; loop: boolean };
+export type RouteArticulation = {
+  glideSemitones?: number;
+  vibrato?: boolean;
+  muted?: boolean;
+  softAttack?: boolean;
+  harmonic?: boolean;
+};
+type Options = { bpm: number; subdivision: number; loop: boolean; articulations?: readonly RouteArticulation[] };
 
 export function createRouteAudio(siteRoot: string, onStep: (index: number | null) => void) {
   const samples = createSampleLoader(siteRoot);
@@ -34,7 +41,7 @@ export function createRouteAudio(siteRoot: string, onStep: (index: number | null
     onStep(null);
   }
 
-  async function start(pitches: readonly SpelledPitch[], { bpm, subdivision, loop }: Options) {
+  async function start(pitches: readonly SpelledPitch[], { bpm, subdivision, loop, articulations }: Options) {
     stop();
     if (pitches.length === 0) return false;
     const request = generation;
@@ -63,19 +70,36 @@ export function createRouteAudio(siteRoot: string, onStep: (index: number | null
     let scheduled = 0;
     let displayed = -1;
 
-    function schedule(buffer: AudioBuffer, rate: number, at: number, length: number, output: GainNode) {
+    function schedule(buffer: AudioBuffer, rate: number, at: number, length: number, output: GainNode, articulation?: RouteArticulation) {
       const source = audio.createBufferSource();
       const envelope = audio.createGain();
       const end = at + Math.min(buffer.duration / rate, length);
       source.buffer = buffer;
       source.playbackRate.value = rate;
+      if (articulation?.glideSemitones) {
+        source.playbackRate.setValueAtTime(rate, at + (end - at) * 0.2);
+        source.playbackRate.exponentialRampToValueAtTime(rate * 2 ** (articulation.glideSemitones / 12), end);
+      } else if (articulation?.vibrato) {
+        for (let offset = 0.07; at + offset < end; offset += 0.14) {
+          source.playbackRate.linearRampToValueAtTime(rate * 2 ** (0.28 / 12), at + offset);
+          if (at + offset + 0.07 < end) source.playbackRate.linearRampToValueAtTime(rate, at + offset + 0.07);
+        }
+      }
       envelope.gain.setValueAtTime(0, at);
-      envelope.gain.linearRampToValueAtTime(0.82, Math.min(at + 0.003, end));
+      const attack = articulation?.softAttack ? 0.027 : 0.003;
+      envelope.gain.linearRampToValueAtTime(articulation?.softAttack ? 0.58 : 0.82, Math.min(at + attack, end));
+      if (articulation?.glideSemitones && end - at > 0.08) envelope.gain.setValueAtTime(0.53, end - 0.05);
       envelope.gain.exponentialRampToValueAtTime(0.001, end);
-      source.connect(envelope);
+      const filter = articulation?.muted || articulation?.harmonic ? audio.createBiquadFilter() : null;
+      if (filter) {
+        filter.type = 'highpass';
+        filter.frequency.value = articulation?.muted ? 760 : 360;
+        source.connect(filter);
+        filter.connect(envelope);
+      } else source.connect(envelope);
       envelope.connect(output);
       active.add(source);
-      source.onended = () => { active.delete(source); source.disconnect(); envelope.disconnect(); };
+      source.onended = () => { active.delete(source); source.disconnect(); filter?.disconnect(); envelope.disconnect(); };
       source.start(at);
       source.stop(end);
     }
@@ -85,8 +109,11 @@ export function createRouteAudio(siteRoot: string, onStep: (index: number | null
       while ((loop || scheduled < notes.length) && anchor + scheduled * stepDuration < now + 0.09) {
         const at = anchor + scheduled * stepDuration;
         if (at >= now) {
-          const { buffer, rate } = notes[scheduled % notes.length];
-          schedule(buffer, rate, at, stepDuration * 0.91, demo);
+          const index = scheduled % notes.length;
+          const { buffer, rate } = notes[index];
+          const articulation = articulations?.[index];
+          const duration = articulation?.muted ? 0.055 : stepDuration * (articulation?.glideSemitones ? 1 : 0.91);
+          schedule(buffer, rate, at, duration, demo, articulation);
           if (scheduled % subdivision === 0) schedule(clickBuffer, 1, at, 0.035, click);
         }
         scheduled++;
