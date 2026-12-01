@@ -1,6 +1,6 @@
 # 三音模进 · 首轮方案
 
-2026-12-01 · 待确认。[开发计划第 008 项](DEVELOPMENT_PLAN.md#开发计划表) · [功能清单](SITE_FEATURES.md#三音模进) · [共用指板规范](FRETBOARD_SPEC.md)
+2026-12-01 · 0.1.0-dev.23 已完成，待验收。[开发计划第 008 项](DEVELOPMENT_PLAN.md#开发计划表) · [功能清单](SITE_FEATURES.md#三音模进) · [共用指板规范](FRETBOARD_SPEC.md)
 
 ## 拿琴怎么练
 

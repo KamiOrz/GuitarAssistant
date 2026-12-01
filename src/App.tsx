@@ -1,5 +1,5 @@
 import {
-  mdiArrowLeft,
+  mdiArrowRight,
   mdiChevronDown,
   mdiChevronRight,
   mdiClose,
@@ -17,6 +17,7 @@ import { Tuner } from './Tuner';
 import { Metronome } from './Metronome';
 import { ChordLibrary } from './ChordLibrary';
 import { ScalePatterns } from './ScalePatterns';
+import { ThreeNoteSequences } from './ThreeNoteSequences';
 import { CapoCalculator } from './CapoCalculator';
 import { AccessibilityOptions } from './AccessibilityOptions';
 import { localeFromUrl, localizedHref, withLocale, type Locale } from './locale';
@@ -235,7 +236,6 @@ function Home({ siteRoot, copy, href }: LocalizedProps & Pick<SiteProps, 'siteRo
       </section>
 
       <section className="practice-card" aria-labelledby="practice-title">
-        <span className="development-status practice-status">{copy.nav.inDevelopment}</span>
         <h2 id="practice-title">{copy.tools.sequence.name}</h2>
         <p className="practice-context">{copy.home.context}</p>
         <ol className="note-groups" aria-label={copy.home.noteGroups}>
@@ -250,23 +250,9 @@ function Home({ siteRoot, copy, href }: LocalizedProps & Pick<SiteProps, 'siteRo
           width={1882}
           height={836}
         />
-      </section>
-    </main>
-  );
-}
-
-function ToolPreview({ page, copy, href }: LocalizedProps & { page: ToolPage }) {
-  const tool = copy.tools[page];
-
-  return (
-    <main id="main-content" className="site-width preview-page" tabIndex={-1}>
-      <a className="back-link" href={href('#tools')}>
-        <Icon path={mdiArrowLeft} size={0.9} aria-hidden="true" /> {copy.toolPreview.back}
-      </a>
-      <section className="preview-content" aria-labelledby="page-title">
-        <p className="preview-label">{copy.nav.inDevelopment}</p>
-        <h1 id="page-title">{tool.name}</h1>
-        <p>{tool.description}</p>
+        <a className="practice-launch" href={href('sequence/')}>
+          {copy.home.openPractice} <Icon path={mdiArrowRight} size={0.95} aria-hidden="true" />
+        </a>
       </section>
     </main>
   );
@@ -325,7 +311,7 @@ export function App({ page, siteRoot }: SiteProps) {
       {page === 'metronome' && <Metronome locale={locale} title={copy.tools.metronome.name} />}
       {page === 'chords' && <ChordLibrary locale={locale} title={copy.tools.chords.name} siteRoot={siteRoot} />}
       {page === 'scales' && <ScalePatterns locale={locale} title={copy.tools.scales.name} siteRoot={siteRoot} />}
-      {page === 'sequence' && <ToolPreview page={page} copy={copy} href={href} />}
+      {page === 'sequence' && <ThreeNoteSequences locale={locale} title={copy.tools.sequence.name} siteRoot={siteRoot} />}
       <footer className="site-width site-footer">
         <a href={href('')}>{copy.brand}</a>
         <div className="site-footer-links">

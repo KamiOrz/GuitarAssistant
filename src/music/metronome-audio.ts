@@ -7,7 +7,7 @@ export type BeatPosition = { beat: Beat; step: number };
 type Stroke = 'downbeat' | 'beat' | 'subdivision';
 type ScheduledBeat = { beat: Beat; sources: AudioBufferSourceNode[] };
 
-function makeClick(audio: AudioContext, voice: ClickVoice, stroke: Stroke) {
+export function makeClick(audio: AudioContext, voice: ClickVoice, stroke: Stroke) {
   const duration = voice === 'cowbell' ? 0.052 : 0.035;
   const buffer = audio.createBuffer(1, Math.ceil(audio.sampleRate * duration), audio.sampleRate);
   const samples = buffer.getChannelData(0);

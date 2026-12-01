@@ -28,9 +28,37 @@ const referenceOffsets: Partial<Record<string, number>> = {
 // This recording's A2 drifts after the attack. Pitch-shift the steadier F2 instead.
 const electricReferenceSamples = samples.electric.filter((sample) => sample.fileNote !== 'A2');
 
+export function createSampleLoader(siteRoot: string, tuningReference = false) {
+  const buffers = new Map<string, Promise<AudioBuffer>>();
+
+  async function prepare(audio: AudioContext, pitch: SpelledPitch, instrument: Instrument) {
+    const bank = tuningReference && instrument === 'electric' ? electricReferenceSamples : samples[instrument];
+    const index = semitoneIndex(pitch);
+    const sample = bank.reduce((closest, candidate) =>
+      Math.abs(candidate.index - index) < Math.abs(closest.index - index) ? candidate : closest);
+    const sampleName = `${instrument}-${sample.fileNote}`;
+    const offset = tuningReference ? referenceOffsets[sampleName] ?? 0 : 0;
+    const rate = pitchFrequency(pitch) / (sample.frequency * 2 ** (offset / 1200));
+    let loading = buffers.get(sampleName);
+    if (!loading) {
+      loading = fetch(`${siteRoot}fretboard-audio/${sampleName}.mp3`).then(async (response) => {
+        if (!response.ok) throw new Error('Instrument sample is unavailable.');
+        return audio.decodeAudioData(await response.arrayBuffer());
+      });
+      buffers.set(sampleName, loading);
+      void loading.catch(() => {
+        if (buffers.get(sampleName) === loading) buffers.delete(sampleName);
+      });
+    }
+    return { rate, buffer: await loading };
+  }
+
+  return { prepare, clear: () => buffers.clear() };
+}
+
 export function createNotePlayer(siteRoot: string, { tuningReference = false } = {}) {
   let context: AudioContext | undefined;
-  const buffers = new Map<string, Promise<AudioBuffer>>();
+  const { prepare, clear } = createSampleLoader(siteRoot, tuningReference);
   const active = new Set<{ source: AudioBufferSourceNode; envelope: GainNode; at: number }>();
   const cues = new Set<ReturnType<typeof setTimeout>>();
   let request = 0;
@@ -50,21 +78,6 @@ export function createNotePlayer(siteRoot: string, { tuningReference = false } =
     active.clear();
   }
 
-  function load(audio: AudioContext, url: string): Promise<AudioBuffer> {
-    const cached = buffers.get(url);
-    if (cached) return cached;
-
-    const loading = fetch(url).then(async (response) => {
-      if (!response.ok) throw new Error('Instrument sample is unavailable.');
-      return audio.decodeAudioData(await response.arrayBuffer());
-    });
-    buffers.set(url, loading);
-    void loading.catch(() => {
-      if (buffers.get(url) === loading) buffers.delete(url);
-    });
-    return loading;
-  }
-
   async function playNotes(
     pitches: readonly SpelledPitch[],
     instrument: Instrument,
@@ -77,22 +90,11 @@ export function createNotePlayer(siteRoot: string, { tuningReference = false } =
     if (!pitches.length) return;
     const currentRequest = request;
     const audio = context ??= new AudioContext();
-    const bank = tuningReference && instrument === 'electric' ? electricReferenceSamples : samples[instrument];
-
     let notes;
     try {
       // Resume from the click or keyboard gesture, before the sample fetch resolves.
       const ready = audio.state === 'running' ? undefined : audio.resume();
-      [, notes] = await Promise.all([ready, Promise.all(pitches.map(async (pitch) => {
-        const index = semitoneIndex(pitch);
-        const sample = bank.reduce((closest, candidate) =>
-          Math.abs(candidate.index - index) < Math.abs(closest.index - index) ? candidate : closest);
-        const sampleName = `${instrument}-${sample.fileNote}`;
-        const offset = tuningReference ? referenceOffsets[sampleName] ?? 0 : 0;
-        const rate = pitchFrequency(pitch) / (sample.frequency * 2 ** (offset / 1200));
-        const buffer = await load(audio, `${siteRoot}fretboard-audio/${sampleName}.mp3`);
-        return { rate, buffer };
-      }))]);
+      [, notes] = await Promise.all([ready, Promise.all(pitches.map((pitch) => prepare(audio, pitch, instrument)))]);
     } catch (error) {
       if (currentRequest === request) throw error;
       return;
@@ -141,7 +143,7 @@ export function createNotePlayer(siteRoot: string, { tuningReference = false } =
     stop();
     const audio = context;
     context = undefined;
-    buffers.clear();
+    clear();
     if (audio) void audio.close().catch(() => {});
   }
 

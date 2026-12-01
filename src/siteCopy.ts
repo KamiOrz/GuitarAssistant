@@ -7,7 +7,7 @@ export const navPages = {
   tools: ['tuner', 'metronome', 'capo'],
   fretboard: ['fretboard', 'chords', 'scales'],
   theory: [],
-  practice: [],
+  practice: ['sequence'],
   more: [],
 } as const;
 export type NavGroup = keyof typeof navPages;
@@ -34,8 +34,8 @@ export interface SiteCopy {
     context: string;
     noteGroups: string;
     fretboardAlt: string;
+    openPractice: string;
   };
-  toolPreview: { back: string };
   tools: Record<ToolPage, { name: string; hint: string; description: string; previewLabel: string }>;
   accessibility: {
     heading: string;
@@ -64,7 +64,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         fretboard: { name: 'Fretboard' },
         theory: { name: 'Theory', upcoming: [{ items: ['Circle of fifths', 'Note reference', 'Interval finder', 'Chord progressions', 'Glossary'] }] },
         practice: { name: 'Practice', upcoming: [{ items: [
-          'Three-note sequences', 'Chord changes', 'Strumming', 'Scales and arpeggios', 'Fretboard recall',
+          'Chord changes', 'Strumming', 'Scales and arpeggios', 'Fretboard recall',
           'Backing tracks', 'Technique drills', 'Practice routine', 'Playing feedback',
         ] }] },
         more: { name: 'More', upcoming: [
@@ -81,8 +81,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       context: 'C major · Standard tuning',
       noteGroups: 'Example note groups',
       fretboardAlt: 'Example of C3 on the fifth string at fret three',
+      openPractice: 'Start practice',
     },
-    toolPreview: { back: 'Back to tools' },
     tools: {
       tuner: {
         name: 'Tuner',
@@ -107,7 +107,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         name: 'Three-note sequences',
         hint: 'Practice scale patterns',
         description: 'Practice scale patterns with a fretboard, numbered notation, and a click track.',
-        previewLabel: 'Three-note sequences preview',
+        previewLabel: 'Three-note sequences',
       },
     },
     accessibility: {
@@ -135,7 +135,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         fretboard: { name: '指板' },
         theory: { name: '乐理工具', upcoming: [{ items: ['五度圈', '音名对照', '音程查找', '和弦进行', '术语索引'] }] },
         practice: { name: '练琴台', upcoming: [{ items: [
-          '三音模进', '和弦跟练', '扫弦跟练', '音阶琶音跟练', '指板记忆',
+          '和弦跟练', '扫弦跟练', '音阶琶音跟练', '指板记忆',
           '即兴伴奏', '技巧跟练', '练琴流程', '真琴反馈',
         ] }] },
         more: { name: '更多', upcoming: [
@@ -152,8 +152,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       context: 'C 大调 · 标准调弦',
       noteGroups: '示例音组',
       fretboardAlt: '指板示例显示第 5 弦第 3 品的 C3 音',
+      openPractice: '开始练习',
     },
-    toolPreview: { back: '返回工具列表' },
     tools: {
       tuner: {
         name: '调音器',
@@ -178,7 +178,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         name: '三音模进',
         hint: '跟练音阶模进',
         description: '结合指板、简谱和节拍，练习音阶中的三音模进。',
-        previewLabel: '三音模进预览',
+        previewLabel: '三音模进',
       },
     },
     accessibility: {
