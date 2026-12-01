@@ -6,7 +6,7 @@ import type { Locale } from './locale';
 import { fretboardNotes, instruments, positionKey, type StringPosition } from './music/fretboard';
 import { standardTuning } from './music/guitar';
 import { createNotePlayer } from './music/note-player';
-import { formatPitch, noteName, type SpelledPitch } from './music/pitch';
+import { formatPitch, noteName, parsePitch, type SpelledPitch } from './music/pitch';
 import {
   createScale, findScales, pentatonicPatterns, scaleIds, scalePositions, scaleQuery, scaleRoots, scaleRoute,
   type ScalePosition, type ScaleType,
@@ -128,8 +128,14 @@ function ScaleLookup({ locale, onChoose }: { locale: Locale; onChoose: (root: st
 
 export function ScalePatterns({ locale, title, siteRoot }: { locale: Locale; title: string; siteRoot: string }) {
   const c = copy[locale];
-  const [root, setRoot] = useState<string>('A');
-  const [type, setType] = useState<ScaleType>('minorPentatonic');
+  const [linked] = useState(() => new URLSearchParams(window.location.search));
+  const [root, setRoot] = useState<string>(() => {
+    const name = linked.get('root');
+    if (!name) return 'A';
+    const pitch = parsePitch(`${name}4`);
+    return pitch ? noteName(pitch) : 'A';
+  });
+  const [type, setType] = useState<ScaleType>(() => scaleIds.find((id) => id === linked.get('type')) ?? 'minorPentatonic');
   const [instrument, setInstrument] = useState<Instrument>('acoustic');
   const [fretCount, setFretCount] = useState(instruments.acoustic.defaultFretCount);
   const [patternKey, setPatternKey] = useState('');
@@ -274,6 +280,7 @@ export function ScalePatterns({ locale, title, siteRoot }: { locale: Locale; tit
         </header>
         <div className="scale-inputs">
           <label>{c.root}<select value={root} onChange={(event) => chooseScale(event.target.value, type)}>
+            {!scaleRoots.some((name) => name === root) && <option>{root}</option>}
             {scaleRoots.map((name) => <option key={name}>{name}</option>)}
           </select></label>
           <label>{c.type}<select value={type} onChange={(event) => chooseScale(root, event.target.value as ScaleType)}>

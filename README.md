@@ -4,7 +4,7 @@
 
 Guitar Assistant is an open-source browser toolkit for guitar players. Tune up, set a practice tempo, find capo positions and chord voicings, and explore scales across the fretboard. The site opens in English and can switch to Simplified Chinese. The tuner processes microphone input in the browser. You can use the tools without an account.
 
-Open the **Tools**, **Fretboard**, or **Practice** menu to launch the published tools. Upcoming features are marked **In development**.
+Open the **Tools**, **Fretboard**, **Theory**, or **Practice** menu to launch the published tools. Upcoming features are marked **In development**.
 
 ## Available tools
 
@@ -12,16 +12,17 @@ Open the **Tools**, **Fretboard**, or **Practice** menu to launch the published 
 - [x] [Capo calculator](https://kamiorz.github.io/GuitarAssistant/capo/) for standard six-string acoustic guitar. Match chord shapes to a sounding key and transpose chord lists.
 - [x] [Six-string tuner](https://kamiorz.github.io/GuitarAssistant/tuner/) with manual string selection, a centered green in-tune indicator, and acoustic or electric reference tones. Real-instrument feedback is welcome.
 - [x] [Metronome](https://kamiorz.github.io/GuitarAssistant/metronome/) with tap tempo, time signatures, subdivisions, downbeat accents, and three click sounds.
-- [x] [Chord library](https://kamiorz.github.io/GuitarAssistant/chords/) with 12 roots and 37 chord types, slash chords, playable voicings, and reverse lookup from a set of notes. Audition voicings on acoustic or electric guitar.
+- [x] [Chord library](https://kamiorz.github.io/GuitarAssistant/chords/) with 12 roots and 38 chord types, slash chords, playable voicings, and reverse lookup from a set of notes. Audition voicings on acoustic or electric guitar.
 - [x] [Scale patterns](https://kamiorz.github.io/GuitarAssistant/scales/) with 12 scale types, five movable shapes for each pentatonic scale, and highlighted shared frets for position shifts. Audition ascending, descending, and round-trip routes or find scales from notes and chord symbols.
 - [x] [Three-note sequences](https://kamiorz.github.io/GuitarAssistant/sequence/) with five C-major shapes, fixed or mixed note orders, numbered notation, a four-beat count-in, and group looping. A recorded acoustic guitar and a click track can be muted independently.
+- [x] [Circle of fifths](https://kamiorz.github.io/GuitarAssistant/circle-of-fifths/) with printable key signatures, diatonic chords, guitar progression playback, key comparison, and direct links to chord voicings and scale patterns.
 - [x] English and Simplified Chinese interface with keyboard navigation and mobile layouts.
 
 ## Roadmap
 
 - [ ] **Everyday tools** — more tunings and automatic string selection for the tuner.
 - [ ] **Fretboard** — expanded scale shapes, arpeggios, and inversion diagrams.
-- [ ] **Music theory** — interactive circle of fifths, interval finder, note-name reference, key signatures, and chord-progression transposition.
+- [ ] **Music theory** — interval finder, note-name reference, and chord-progression transposition.
 - [ ] **Practice** — chord changes, strumming patterns, fretboard recall, technique drills, and backing tracks for improvisation.
 - [ ] **Self-tests** — sight-reading, rhythm, intervals, chords, scales, key signatures, and melodic dictation.
 - [ ] **Tab and audio** — tablature editor, score playback, chord sheets, backing-track arrangement, slowdown and looping, and local recording comparison.
@@ -57,7 +58,7 @@ Project code and original documentation use the [MIT License](LICENSE). Instrume
 
 Guitar Assistant 是给吉他爱好者用的开源网页工具集。可以调弦、打节拍、找变调夹位置，也能查和弦指法、试听音阶和练换把。界面默认英文，支持简体中文。调音分析在浏览器内完成，打开网页即可使用。
 
-从「常用工具」「指板」或「练琴台」菜单打开已上线的功能。尚未上线的功能在所属菜单标为「开发中」。
+从「常用工具」「指板」「乐理工具」或「练琴台」菜单打开已上线的功能。尚未上线的功能在所属菜单标为「开发中」。
 
 ### 已实现
 
@@ -65,16 +66,17 @@ Guitar Assistant 是给吉他爱好者用的开源网页工具集。可以调弦
 - [x] [变调夹计算器](https://kamiorz.github.io/GuitarAssistant/capo/?lang=zh-CN) · 面向标准六弦木吉他，换算按法、夹位和实响调，支持整组和弦移调。
 - [x] [六弦调音器](https://kamiorz.github.io/GuitarAssistant/tuner/?lang=zh-CN) · 手动选弦、绿色居中指示、木吉他和电吉他参考音。欢迎提供真琴复验反馈。
 - [x] [节拍器](https://kamiorz.github.io/GuitarAssistant/metronome/?lang=zh-CN) · 点按测速、拍号、细分、首拍重音和三种音色。
-- [x] [和弦库](https://kamiorz.github.io/GuitarAssistant/chords/?lang=zh-CN) · 12 个根音、37 种和弦类型，支持斜线和弦、音组反查，以及木吉他和电吉他的指法试听。
+- [x] [和弦库](https://kamiorz.github.io/GuitarAssistant/chords/?lang=zh-CN) · 12 个根音、38 种和弦类型，支持斜线和弦、音组反查，以及木吉他和电吉他的指法试听。
 - [x] [音阶指型](https://kamiorz.github.io/GuitarAssistant/scales/?lang=zh-CN) · 12 种音阶，大小调五声各有五套可移调指型。可对照共用弦品练换把，试听上行、下行或往返，也可输入音名或和弦反查音阶。
 - [x] [三音模进](https://kamiorz.github.io/GuitarAssistant/sequence/?lang=zh-CN) · C 大调五套指型，支持固定排列、混排、四拍预备、简谱同步及指定组循环。木吉他示范和节拍声可独立关闭。
+- [x] [五度圈](https://kamiorz.github.io/GuitarAssistant/circle-of-fifths/?lang=zh-CN) · 可查调号、比较调性、试听调内和弦及进行，并直接打开相应指法或音阶。支持打印当前调。
 - [x] 中英文切换、移动端布局和键盘导航。
 
 ### 未来功能
 
 - [ ] **常用工具** · 调音器扩展调弦和自动选弦。
 - [ ] **指板** · 扩展音阶指型、琶音、转位。
-- [ ] **乐理工具** · 互动五度圈、音程、音名、调号、和弦进行和移调。
+- [ ] **乐理工具** · 音程、音名、和弦进行和移调。
 - [ ] **练琴台** · 换和弦、扫弦、指板记忆、技巧跟练、即兴伴奏。
 - [ ] **专项自测** · 视谱、节奏、音程、和弦、音阶、调号、旋律听写。
 - [ ] **曲谱和音频** · 六线谱编辑器、曲谱播放、和弦歌词谱、伴奏编排、慢放循环和本地录音对照。

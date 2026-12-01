@@ -78,23 +78,22 @@ export function createNotePlayer(siteRoot: string, { tuningReference = false } =
     active.clear();
   }
 
-  async function playNotes(
-    pitches: readonly SpelledPitch[],
+  async function playScheduled(
+    events: readonly { pitch: SpelledPitch; offset: number; level: number; cue?: number }[],
     instrument: Instrument,
-    spacing = 0,
-    onNote?: (index: number) => void,
+    duration: number,
+    onCue?: (index: number) => void,
     onEnded?: () => void,
-    duration = 1.45,
   ) {
     stop();
-    if (!pitches.length) return;
+    if (!events.length) return;
     const currentRequest = request;
     const audio = context ??= new AudioContext();
     let notes;
     try {
       // Resume from the click or keyboard gesture, before the sample fetch resolves.
       const ready = audio.state === 'running' ? undefined : audio.resume();
-      [, notes] = await Promise.all([ready, Promise.all(pitches.map((pitch) => prepare(audio, pitch, instrument)))]);
+      [, notes] = await Promise.all([ready, Promise.all(events.map(({ pitch }) => prepare(audio, pitch, instrument)))]);
     } catch (error) {
       if (currentRequest === request) throw error;
       return;
@@ -102,9 +101,9 @@ export function createNotePlayer(siteRoot: string, { tuningReference = false } =
     if (currentRequest !== request) return;
 
     const now = audio.currentTime;
-    const level = pitches.length === 1 || duration <= spacing ? 0.75 : 0.75 / Math.sqrt(pitches.length);
     notes.forEach(({ buffer, rate }, index) => {
-      const at = now + index * spacing;
+      const { offset, level, cue: cueIndex } = events[index];
+      const at = now + offset;
       const end = at + Math.min(duration, buffer.duration / rate);
       const source = audio.createBufferSource();
       const envelope = audio.createGain();
@@ -125,14 +124,30 @@ export function createNotePlayer(siteRoot: string, { tuningReference = false } =
       };
       source.start(at);
       source.stop(end);
-      if (onNote) {
+      if (onCue && cueIndex !== undefined) {
         const cue = setTimeout(() => {
           cues.delete(cue);
-          if (currentRequest === request) onNote(index);
+          if (currentRequest === request) onCue(cueIndex);
         }, Math.max(0, (at - audio.currentTime) * 1000));
         cues.add(cue);
       }
     });
+  }
+
+  function playNotes(pitches: readonly SpelledPitch[], instrument: Instrument, spacing = 0,
+    onNote?: (index: number) => void, onEnded?: () => void, duration = 1.45) {
+    const level = pitches.length === 1 || duration <= spacing ? 0.75 : 0.75 / Math.sqrt(pitches.length);
+    return playScheduled(pitches.map((pitch, index) => ({ pitch, offset: index * spacing, level, cue: index })),
+      instrument, duration, onNote, onEnded);
+  }
+
+  function playChordGroups(groups: readonly (readonly SpelledPitch[])[], instrument: Instrument, beat: number,
+    onChord?: (index: number) => void, onEnded?: () => void) {
+    const events = groups.flatMap((notes, group) => notes.map((pitch, note) => ({
+      pitch, offset: group * beat + note * 0.023, level: 0.75 / Math.sqrt(notes.length),
+      cue: note === 0 ? group : undefined,
+    })));
+    return playScheduled(events, instrument, Math.min(1.45, beat * 0.85), onChord, onEnded);
   }
 
   function play(pitch: SpelledPitch, instrument: Instrument, onEnded?: () => void) {
@@ -147,5 +162,5 @@ export function createNotePlayer(siteRoot: string, { tuningReference = false } =
     if (audio) void audio.close().catch(() => {});
   }
 
-  return { play, playNotes, stop, dispose };
+  return { play, playNotes, playChordGroups, stop, dispose };
 }

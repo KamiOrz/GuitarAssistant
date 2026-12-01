@@ -9,6 +9,7 @@ const pages = [
   'chords/index.html',
   'scales/index.html',
   'sequence/index.html',
+  'circle-of-fifths/index.html',
   'fretboard/index.html',
   'capo/index.html',
 ];

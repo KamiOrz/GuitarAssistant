@@ -128,11 +128,13 @@ function Diagram({ chord, voicing, instrument, fretCount, playing, locale, onPla
 export function ChordLibrary({ locale, title, siteRoot }: { locale: Locale; title: string; siteRoot: string }) {
   const copy = words[locale];
   const [mode, setMode] = useState<'named' | 'custom'>('named');
-  const [query, setQuery] = useState('C');
-  const [named, setNamed] = useState(initialChord);
-  const [alternatives, setAlternatives] = useState<string[]>([]);
-  const [root, setRoot] = useState<string>('C');
-  const [quality, setQuality] = useState<ChordType>('');
+  const [linked] = useState(() => parseChordSymbol(new URLSearchParams(window.location.search).get('chord') ?? '') ?? initialChord);
+  const [query, setQuery] = useState(linked.name);
+  const [named, setNamed] = useState(linked);
+  const [alternatives, setAlternatives] = useState(linked.alternatives ?? []);
+  const [root, setRoot] = useState<string>(() => chordRoots.find((name) => pitchClass(parsePitch(`${name}4`)!) === pitchClass(linked.root))!);
+  const [quality, setQuality] = useState<ChordType>(() =>
+    chordTypes.find((type) => type === linked.name.slice(noteName(linked.root).length)) ?? '');
   const [notesText, setNotesText] = useState('A C E G');
   const [requiredText, setRequiredText] = useState('');
   const [customRoot, setCustomRoot] = useState('');
