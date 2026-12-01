@@ -1,0 +1,35 @@
+.chord-sheet-page { display:grid; gap:14px; padding-block:clamp(22px,4vw,46px) 46px; }
+.chord-sheet-page h1 { font-size:clamp(2.1rem,4vw,3.6rem); }
+.sheet-toolbar { background:#231e17; }
+.sheet-controls { display:flex; flex-wrap:wrap; align-items:end; gap:7px; }
+.sheet-controls label { display:grid; gap:5px; }
+.chord-sheet-page :is(button,select,textarea) { min-height:44px; border:1px solid var(--border); border-radius:7px; padding:6px 9px; background:var(--raised); color:var(--text); font:inherit; }
+.chord-sheet-page button { cursor:pointer; }
+.chord-sheet-page button:disabled { cursor:default; opacity:.5; }
+.chord-sheet-page .sheet-main { background:var(--gold); color:#1e170b; }
+.sheet-layout { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:start; }
+.sheet-editor textarea { display:block; width:100%; min-width:0; min-height:24rem; resize:vertical; font:500 .94rem/1.65 ui-monospace,monospace; background:#141312; }
+.sheet-paper { max-height:clamp(24rem,55vh,44rem); min-width:0; overflow:auto; overscroll-behavior:contain; padding:clamp(10px,2vw,23px); border:1px solid #514530; border-radius:8px; background:#201c16; }
+.sheet-paper h2 { font-size:clamp(1.35rem,3vw,2.2rem); color:var(--text); }
+.sheet-paper h3 { margin:12px 0 5px; color:var(--text); font-size:1.02rem; }
+.sheet-paper :is(.sheet-key,.sheet-comment,.sheet-subtitle) { color:var(--muted); }
+.sheet-paper .sheet-key { margin-block:4px; color:var(--gold); }
+.sheet-paper .sheet-blank { height:.85rem; }
+.sheet-paper pre { margin:0; max-width:100%; overflow-x:auto; font: .86rem/1.4 ui-monospace,monospace; }
+.sheet-paper [data-section='chorus'] { border-inline-start:2px solid #80653a; padding-inline-start:10px; }
+.sheet-lyrics { line-height:1.35; white-space:pre-wrap; overflow-wrap:anywhere; margin-block:4px; }
+.sheet-aligned { display:inline-grid; vertical-align:bottom; max-width:100%; }
+.sheet-aligned :is(a,small) { color:var(--gold); font: 650 .84rem/1.25 ui-monospace,monospace; white-space:nowrap; text-decoration:none; }
+.sheet-aligned a:hover,.sheet-aligned a:focus-visible { text-decoration:underline; }
+.sheet-aligned span { white-space:pre-wrap; }
+@media(max-width:850px) { .sheet-layout { grid-template-columns:minmax(0,1fr); } .sheet-editor textarea { min-height:14rem; } }
+@media print {
+  .app-shell:has(.chord-sheet-page) > :not(.chord-sheet-page),
+  .chord-sheet-page > :not(.sheet-layout), .chord-sheet-page :is(.sheet-editor,.sheet-screen) { display:none !important; }
+  .app-shell:has(.chord-sheet-page),.chord-sheet-page,.chord-sheet-page .sheet-layout,.chord-sheet-page .sheet-view,.chord-sheet-page .sheet-paper {
+    display:block; max-height:none; width:100%; max-width:none; margin:0; padding:0; border:0; background:white; color:#151515; overflow:visible;
+  }
+  .chord-sheet-page .sheet-paper :is(h2,h3,p,small,a) { color:#151515; }
+  .chord-sheet-page .sheet-paper .sheet-lyrics { break-inside:avoid; }
+  .chord-sheet-page .sheet-paper h3 { break-after:avoid; }
+}

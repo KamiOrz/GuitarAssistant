@@ -32,6 +32,7 @@ const pages = [
   'mixed-quiz/index.html',
   'playing-feedback/index.html',
   'score-player/index.html',
+  'chord-sheet/index.html',
   'fretboard/index.html',
   'capo/index.html',
 ];

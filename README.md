@@ -59,11 +59,13 @@ Open the **Tools**, **Fretboard**, **Theory**, or **Practice** menu to launch th
 
 - [x] [Score player](https://kamiorz.github.io/GuitarAssistant/score-player/) loads MusicXML and Guitar Pro locally, displays staff and TAB, and supports track solo/mute, bar loops, speed and project download.
 
+- [x] [Chord sheets](https://kamiorz.github.io/GuitarAssistant/chord-sheet/) edits and previews ChordPro locally, transposes slash chords without disrupting lyrics, and supports scrolling, printing and download.
+
 ## Roadmap
 
 - [ ] **Everyday tools** — more tunings and automatic string selection for the tuner.
 - [ ] **Fretboard** — expanded scale shapes and additional voicings.
-- [ ] **Tab and audio** — tablature editor, chord sheets, backing-track arrangement, slowdown and looping, and local recording comparison.
+- [ ] **Tab and audio** — tablature editor, backing-track arrangement, slowdown and looping, and local recording comparison.
 - [ ] **Site improvements** — tool search, offline access, and broader browser and device verification.
 
 The [feature catalog](docs/SITE_FEATURES.md) and [development plan](docs/DEVELOPMENT_PLAN.md) document the full scope and acceptance checks in Chinese.
@@ -151,11 +153,13 @@ Guitar Assistant 是给吉他爱好者用的开源网页工具集。可以调弦
 
 - [x] [曲谱播放器](https://kamiorz.github.io/GuitarAssistant/score-player/?lang=zh-CN) · 本地打开 MusicXML 或 Guitar Pro，支持五线谱及 TAB、选轨、独奏、循环小节、变速和项目导出。
 
+- [x] [和弦歌词谱](https://kamiorz.github.io/GuitarAssistant/chord-sheet/?lang=zh-CN) · 编辑和移调 ChordPro，保留歌词、分段和斜线低音，支持滚动、打印及下载。
+
 ### 未来功能
 
 - [ ] **常用工具** · 调音器扩展调弦和自动选弦。
 - [ ] **指板** · 扩展音阶指型和更多和弦按法。
-- [ ] **曲谱和音频** · 六线谱编辑器、和弦歌词谱、伴奏编排、慢放循环和本地录音对照。
+- [ ] **曲谱和音频** · 六线谱编辑器、伴奏编排、慢放循环和本地录音对照。
 - [ ] **站点改进** · 工具搜索、离线使用、更多浏览器和设备兼容验证。
 
 欢迎一起做。会弹琴、愿意试用、擅长设计或翻译，都可以从一条真实使用反馈开始。可以[提 Issue](https://github.com/KamiOrz/GuitarAssistant/issues/new)或发 Pull Request，也可以先看[功能清单](docs/SITE_FEATURES.md)、[开发验收计划](docs/DEVELOPMENT_PLAN.md)和[开发标准](CONTRIBUTING.md#中文贡献指南)。
