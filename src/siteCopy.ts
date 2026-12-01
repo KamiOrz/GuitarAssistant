@@ -1,6 +1,6 @@
 import type { Locale } from './locale';
 
-export const toolPages = ['tuner', 'metronome', 'chords', 'scales', 'sequence', 'circle-of-fifths', 'chord-practice', 'strum-practice', 'arpeggio-practice', 'fretboard-memory', 'jam-track', 'technique-practice', 'practice-routine', 'note-reference', 'interval-finder', 'chord-progression', 'glossary', 'sight-reading', 'rhythm-drill', 'interval-drill', 'chord-drill', 'scale-drill', 'key-signature-drill'] as const;
+export const toolPages = ['tuner', 'metronome', 'chords', 'scales', 'sequence', 'circle-of-fifths', 'chord-practice', 'strum-practice', 'arpeggio-practice', 'fretboard-memory', 'jam-track', 'technique-practice', 'practice-routine', 'note-reference', 'interval-finder', 'chord-progression', 'glossary', 'sight-reading', 'rhythm-drill', 'interval-drill', 'chord-drill', 'scale-drill', 'key-signature-drill', 'melody-dictation'] as const;
 
 export type ToolPage = (typeof toolPages)[number];
 export const navPages = {
@@ -8,7 +8,7 @@ export const navPages = {
   fretboard: ['fretboard', 'chords', 'scales'],
   theory: ['circle-of-fifths', 'note-reference', 'interval-finder', 'chord-progression', 'glossary'],
   practice: ['sequence', 'chord-practice', 'strum-practice', 'arpeggio-practice', 'fretboard-memory', 'jam-track', 'technique-practice', 'practice-routine'],
-  more: ['sight-reading', 'rhythm-drill', 'interval-drill', 'chord-drill', 'scale-drill', 'key-signature-drill'],
+  more: ['sight-reading', 'rhythm-drill', 'interval-drill', 'chord-drill', 'scale-drill', 'key-signature-drill', 'melody-dictation'],
 } as const;
 export type NavGroup = keyof typeof navPages;
 
@@ -67,7 +67,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           'Playing feedback',
         ] }] },
         more: { name: 'More', upcoming: [
-          { name: 'Drills', items: ['Melodic dictation', 'Mixed quiz'] },
+          { name: 'Drills', items: ['Mixed quiz'] },
           { name: 'Score tools', items: ['Score player', 'Chord sheets', 'Tab editor', 'Backing-track arranger'] },
           { name: 'Audio tools', items: ['Slowdown and looping', 'Recording comparison'] },
           { items: ['Virtual instruments'] },
@@ -109,6 +109,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       'jam-track': { name: 'Backing tracks', hint: 'Practice improvisation', description: 'Play along with guitar, bass and editable drums.', previewLabel: 'Backing tracks' },
       'technique-practice': { name: 'Technique drills', hint: 'Practice guitar techniques', description: 'Practice original phrases with looping, fingering, and synchronized TAB.', previewLabel: 'Technique drills' },
       'practice-routine': { name: 'Practice routine', hint: 'Plan your practice', description: 'Arrange timed and round-based practice steps.', previewLabel: 'Practice routine' },
+      'melody-dictation': { name: 'Melodic dictation', hint: 'Hear and transcribe a short phrase', description: 'Replay short segments, then enter scale degrees, octaves and rhythm.', previewLabel: 'Melodic dictation' },
       'key-signature-drill': { name: 'Key signature drills', hint: 'Read, write and match key signatures', description: 'Identify key signatures on four clefs and find their relative keys.', previewLabel: 'Key signature drills' },
       'scale-drill': { name: 'Scale drills', hint: 'Hear, complete and order scale notes', description: 'Compare scale sounds and spellings, then find key notes on the fretboard.', previewLabel: 'Scale drills' },
       'chord-drill': { name: 'Chord drills', hint: 'Read, build and hear chords', description: 'Identify chord qualities and inversions or build a voicing on the fretboard.', previewLabel: 'Chord drills' },
@@ -155,7 +156,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           '真琴反馈',
         ] }] },
         more: { name: '更多', upcoming: [
-          { name: '专项自测', items: ['旋律听写', '混合小测'] },
+          { name: '专项自测', items: ['混合小测'] },
           { name: '曲谱工具', items: ['曲谱播放器', '和弦歌词谱', '六线谱编辑器', '伴奏编排'] },
           { name: '音频工具', items: ['慢放循环', '录音对照'] },
           { items: ['虚拟乐器'] },
@@ -197,6 +198,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       'jam-track': { name: '即兴伴奏', hint: '跟伴奏练目标音', description: '可锁调重抽的吉他、贝斯和鼓伴奏。', previewLabel: '即兴伴奏' },
       'technique-practice': { name: '技巧跟练', hint: '练滑音和手指动作', description: '用带指序和技巧标记的六线谱练习发音。', previewLabel: '技巧跟练' },
       'practice-routine': { name: '练琴流程', hint: '安排练习顺序', description: '编排计时或按轮数完成的练习步骤。', previewLabel: '练琴流程' },
+      'melody-dictation': { name: '旋律听写', hint: '听主音并逐音填写', description: '分段重听，在音符格填写级数、八度和拍长，标出缺位。', previewLabel: '旋律听写' },
       'key-signature-drill': { name: '调号自测', hint: '识调、写调号和找关系调', description: '用四种谱号练升降顺序，查同一调号对应的关系调。', previewLabel: '调号自测' },
       'scale-drill': { name: '音阶自测', hint: '听辨、补音和排序', description: '核对音阶的实响、拼写和级数，答后在指板上定位差异音。', previewLabel: '音阶自测' },
       'chord-drill': { name: '和弦自测', hint: '认和弦、听转位、构造指法', description: '看谱、听辨或点弦品，核对和弦品质、最低音和组成音。', previewLabel: '和弦自测' },

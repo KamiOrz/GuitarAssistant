@@ -79,7 +79,7 @@ export function createNotePlayer(siteRoot: string, { tuningReference = false } =
   }
 
   async function playScheduled(
-    events: readonly { pitch: SpelledPitch; offset: number; level: number; cue?: number }[],
+    events: readonly { pitch: SpelledPitch; offset: number; level: number; cue?: number; duration?: number }[],
     instrument: Instrument,
     duration: number,
     onCue?: (index: number) => void,
@@ -102,9 +102,9 @@ export function createNotePlayer(siteRoot: string, { tuningReference = false } =
 
     const now = audio.currentTime;
     notes.forEach(({ buffer, rate }, index) => {
-      const { offset, level, cue: cueIndex } = events[index];
+      const { offset, level, cue: cueIndex, duration: length = duration } = events[index];
       const at = now + offset;
-      const end = at + Math.min(duration, buffer.duration / rate);
+      const end = at + Math.min(length, buffer.duration / rate);
       const source = audio.createBufferSource();
       const envelope = audio.createGain();
       source.buffer = buffer;
