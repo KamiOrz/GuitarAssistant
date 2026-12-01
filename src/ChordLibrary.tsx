@@ -303,6 +303,11 @@ export function ChordLibrary({ locale, title, siteRoot, href }: { locale: Locale
           <a className="chord-practice-link" href={href(`chord-practice/?${new URLSearchParams({ chord: chord.name })}`)}>
             {locale === 'zh-CN' ? '练这个和弦' : 'Practice this chord'} ↗
           </a>
+          {['', 'm', 'dim', 'aug'].includes(chord.name.slice(noteName(chord.root).length).split('/')[0]) && (
+            <a className="chord-practice-link" href={href(`arpeggio-practice/?${new URLSearchParams({
+              root: noteName(chord.root), quality: chord.name.slice(noteName(chord.root).length).split('/')[0],
+            })}`)}>{locale === 'zh-CN' ? '练琶音和转位' : 'Practice arpeggios'} ↗</a>
+          )}
             {selected && <span>{selected.curated ? copy.curated : copy.generated}</span>}
           </header>
           <div className="chord-feature-grid">

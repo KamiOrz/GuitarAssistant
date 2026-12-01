@@ -21,10 +21,12 @@ Open the **Tools**, **Fretboard**, **Theory**, or **Practice** menu to launch th
 
 - [x] [Strumming practice](https://kamiorz.github.io/GuitarAssistant/strum-practice/) pairs an editable rhythm grid with acoustic downstrokes, upstrokes, muted attacks, rests, and accents. Loop straight, triplet, or swing subdivisions.
 
+- [x] [Scale and arpeggio practice](https://kamiorz.github.io/GuitarAssistant/arpeggio-practice/) links playable three-string triad inversions and scale routes to synchronized TAB, fretboard notes, and a metronome.
+
 ## Roadmap
 
 - [ ] **Everyday tools** — more tunings and automatic string selection for the tuner.
-- [ ] **Fretboard** — expanded scale shapes, arpeggios, and inversion diagrams.
+- [ ] **Fretboard** — expanded scale shapes and additional voicings.
 - [ ] **Music theory** — interval finder, note-name reference, and chord-progression transposition.
 - [ ] **Practice** — fretboard recall, technique drills, and backing tracks for improvisation.
 - [ ] **Self-tests** — sight-reading, rhythm, intervals, chords, scales, key signatures, and melodic dictation.
@@ -78,10 +80,12 @@ Guitar Assistant 是给吉他爱好者用的开源网页工具集。可以调弦
 
 - [x] [扫弦跟练](https://kamiorz.github.io/GuitarAssistant/strum-practice/?lang=zh-CN) · 自编下扫、上扫、闷音、休止和重音，可练直拍、三连音及摇摆细分。
 
+- [x] [音阶琶音跟练](https://kamiorz.github.io/GuitarAssistant/arpeggio-practice/?lang=zh-CN) · 查三弦三和弦转位，按实际弦品练音阶和琶音，指板、六线谱和声音同步。
+
 ### 未来功能
 
 - [ ] **常用工具** · 调音器扩展调弦和自动选弦。
-- [ ] **指板** · 扩展音阶指型、琶音、转位。
+- [ ] **指板** · 扩展音阶指型和更多和弦按法。
 - [ ] **乐理工具** · 音程、音名、和弦进行和移调。
 - [ ] **练琴台** · 指板记忆、技巧跟练、即兴伴奏。
 - [ ] **专项自测** · 视谱、节奏、音程、和弦、音阶、调号、旋律听写。

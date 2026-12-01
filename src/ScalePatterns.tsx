@@ -13,7 +13,7 @@ import {
 } from './music/scales';
 import './scale-patterns.css';
 
-const names: Record<Locale, Record<ScaleType, string>> = {
+export const scaleNames: Record<Locale, Record<ScaleType, string>> = {
   en: {
     major: 'Major (Ionian)', minor: 'Natural minor (Aeolian)', harmonic: 'Harmonic minor', melodic: 'Melodic minor (ascending)',
     majorPentatonic: 'Major pentatonic', minorPentatonic: 'Minor pentatonic', blues: 'Minor blues', dorian: 'Dorian',
@@ -110,7 +110,7 @@ function ScaleLookup({ locale, onChoose }: { locale: Locale; onChoose: (root: st
         {shown.length ? <ol className="scale-matches">
           {shown.slice(0, limit).map((result) => (
             <li key={result.root + result.type}>
-              <div><strong>{result.root} · {names[locale][result.type]}</strong>
+              <div><strong>{result.root} · {scaleNames[locale][result.type]}</strong>
                 <button type="button" onClick={() => onChoose(result.root, result.type)}>{c.choose}</button></div>
               <dl>
                 <div><dt>{c.have}</dt><dd>{listNotes(result.matched)}</dd></div>
@@ -126,7 +126,7 @@ function ScaleLookup({ locale, onChoose }: { locale: Locale; onChoose: (root: st
   );
 }
 
-export function ScalePatterns({ locale, title, siteRoot }: { locale: Locale; title: string; siteRoot: string }) {
+export function ScalePatterns({ locale, title, siteRoot, href }: { locale: Locale; title: string; siteRoot: string; href: (target: string) => string }) {
   const c = copy[locale];
   const [linked] = useState(() => new URLSearchParams(window.location.search));
   const [root, setRoot] = useState<string>(() => {
@@ -271,20 +271,23 @@ export function ScalePatterns({ locale, title, siteRoot }: { locale: Locale; tit
       <h1>{title}</h1>
       <section className="scale-deck" ref={deckRef} aria-label={title}>
         <header className="scale-heading">
-          <h2><span>{root}</span>{names[locale][type]}</h2>
+          <h2><span>{root}</span>{scaleNames[locale][type]}</h2>
           <div className="scale-tones" aria-label={c.theory}>
             {scale.tones.map(({ pitch, degree }) => <span key={degree} data-tonic={degree === '1'}>
               <strong>{noteName(pitch)}</strong><small>{displayDegree(degree)}</small>
             </span>)}
           </div>
         </header>
+        <a className="chord-practice-link" href={href(`arpeggio-practice/?${new URLSearchParams({ mode: 'scale', root, type })}`)}>
+          {locale === 'zh-CN' ? '用这个音阶跟练' : 'Practice this scale'} ↗
+        </a>
         <div className="scale-inputs">
           <label>{c.root}<select value={root} onChange={(event) => chooseScale(event.target.value, type)}>
             {!scaleRoots.some((name) => name === root) && <option>{root}</option>}
             {scaleRoots.map((name) => <option key={name}>{name}</option>)}
           </select></label>
           <label>{c.type}<select value={type} onChange={(event) => chooseScale(root, event.target.value as ScaleType)}>
-            {scaleIds.map((id) => <option value={id} key={id}>{names[locale][id]}</option>)}
+            {scaleIds.map((id) => <option value={id} key={id}>{scaleNames[locale][id]}</option>)}
           </select></label>
           <label>{c.guitar}<select value={instrument} onChange={(event) => {
             const next = event.target.value as Instrument;

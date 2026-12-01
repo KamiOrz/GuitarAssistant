@@ -12,6 +12,7 @@ const pages = [
   'circle-of-fifths/index.html',
   'chord-practice/index.html',
   'strum-practice/index.html',
+  'arpeggio-practice/index.html',
   'fretboard/index.html',
   'capo/index.html',
 ];
