@@ -127,3 +127,33 @@ label.audio-control-head { display: grid; grid-template-columns: minmax(0,1fr) a
   .audio-analysis-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .audio-analysis-fields label:last-child { grid-column: 1 / -1; }
 }
+
+.recording-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.recording-deck { display: grid; gap: 9px; }
+.recording-deck h2, .recording-input h3 { margin: 0; font-size: .99rem; font-weight: 500; }
+.recording-filename { margin-top: 3px; overflow-wrap: anywhere; }
+.recording-deck .audio-wave { height: 100px; }
+.recording-deck .audio-wave-wrap { padding-inline: 0; }
+.recording-deck[data-track='take'] { --wave-ink: #b5c3bd; }
+.recording-volume { display: grid; grid-template-columns: auto minmax(0, 155px) auto; gap: 9px; align-items: center; justify-content: start; }
+.recording-volume, .recording-offset label { color: var(--muted); font-size: .82rem; }
+.recording-volume input { width: 100%; margin: 0; }
+.recording-offset { align-items: end; }
+.recording-offset label { display: grid; gap: 5px; width: 150px; }
+.recording-input h2 { display: flex; align-items: center; gap: 6px; }
+.recording-input h2 svg { color: var(--gold); flex: none; }
+.recording-input label.audio-control-head select { max-width: min(55vw, 200px); }
+.recording-badge { display: flex; align-items: center; gap: 6px; font-size: .78rem; color: var(--muted); }
+.recording-badge::before { content: ''; width: 6px; height: 6px; background: currentColor; border-radius: 50%; }
+.recording-badge.is-recording { color: #f39883; }
+.recording-meter { display: grid; grid-template-columns: 1fr auto; gap: 5px; color: var(--muted); font-size: .82rem; }
+.recording-meter meter { grid-column: 1 / -1; width: 100%; height: 12px; }
+.recording-calibration { display: grid; gap: 9px; padding-top: 13px; border-top: 1px solid var(--border); }
+@media (max-width: 810px) {
+  .recording-layout { grid-template-columns: minmax(0, 1fr); }
+}

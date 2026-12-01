@@ -5,6 +5,8 @@ import { clockText } from './music/audio-timeline';
 type WaveformProps = {
   peaks?: Float32Array;
   duration: number;
+  sourceStart?: number;
+  sourceDuration?: number;
   region?: Region;
   position: number;
   grid?: BeatGrid;
@@ -14,7 +16,7 @@ type WaveformProps = {
   onBoundary?: (edge: keyof Region, time: number) => void;
 };
 
-export function AudioWaveform({ peaks, duration, region, position, grid, name, edgeNames, onSeek, onBoundary }: WaveformProps) {
+export function AudioWaveform({ peaks, duration, sourceStart = 0, sourceDuration = duration, region, position, grid, name, edgeNames, onSeek, onBoundary }: WaveformProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const container = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
@@ -58,11 +60,13 @@ export function AudioWaveform({ peaks, duration, region, position, grid, name, e
     const columns = Math.max(1, Math.floor(width / 3));
     const maximum = Math.max(0.12, ...peaks);
     for (let i = 0; i < columns; i++) {
-      const value = peaks[Math.floor(i / columns * peaks.length)] / maximum;
+      const position = (i / columns * duration - sourceStart) / sourceDuration;
+      if (position < 0 || position >= 1) continue;
+      const value = peaks[Math.floor(position * peaks.length)] / maximum;
       const half = Math.max(0.5, value * (height / 2 - 16));
       ctx.fillRect(i * width / columns, height / 2 - half, 2, half * 2);
     }
-  }, [peaks, width, duration, grid]);
+  }, [peaks, width, duration, sourceStart, sourceDuration, grid]);
 
   function pointerTime(event: PointerEvent): number {
     const bounds = container.current?.getBoundingClientRect();

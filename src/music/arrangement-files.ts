@@ -1,6 +1,7 @@
 import { parseMidi, writeMidi, type MidiEvent } from 'midi-file';
 import { arrangementTracks, type ArrangementEvent, type ArrangementTimeline, type ArrangementTrack, type MidiReference } from './arrangement.ts';
 import type { RhythmMeter } from './rhythm-drill.ts';
+import { encodePcmWav } from './wav.ts';
 
 const ppq = 480;
 const midiNames: Record<ArrangementTrack, string> = { drums: 'Drums', bass: 'Bass', harmony: 'Harmony', midi: 'MIDI reference' };
@@ -89,16 +90,5 @@ export function readArrangementMidi(name: string, bytes: Uint8Array): MidiRefere
 }
 
 export function encodeArrangementWav(samples: Float32Array, sampleRate: number) {
-  const file = new ArrayBuffer(44 + samples.length * 2);
-  const header = new DataView(file);
-  const text = (offset: number, value: string) => [...value].forEach((char, index) => header.setUint8(offset + index, char.charCodeAt(0)));
-  text(0, 'RIFF'); header.setUint32(4, file.byteLength - 8, true); text(8, 'WAVE');
-  text(12, 'fmt '); header.setUint32(16, 16, true); header.setUint16(20, 1, true);
-  header.setUint16(22, 1, true); header.setUint32(24, sampleRate, true); header.setUint32(28, sampleRate * 2, true);
-  header.setUint16(32, 2, true); header.setUint16(34, 16, true); text(36, 'data'); header.setUint32(40, samples.length * 2, true);
-  samples.forEach((value, index) => {
-    const level = Math.max(-1, Math.min(1, value));
-    header.setInt16(44 + index * 2, Math.round(level * (level < 0 ? 32768 : 32767)), true);
-  });
-  return file;
+  return encodePcmWav([samples], sampleRate);
 }
