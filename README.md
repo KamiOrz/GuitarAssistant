@@ -25,12 +25,14 @@ Open the **Tools**, **Fretboard**, **Theory**, or **Practice** menu to launch th
 
 - [x] [Fretboard recall](https://kamiorz.github.io/GuitarAssistant/fretboard-memory/) drills note finding, note naming, TAB positions, and technique destinations. Supports string limits, capo, Drop D, and an optional timer.
 
+- [x] [Backing tracks](https://kamiorz.github.io/GuitarAssistant/jam-track/) combines guitar, bass and editable drums. Lock or randomize the arrangement, change keys on bar boundaries, and see target tones on the fretboard.
+
 ## Roadmap
 
 - [ ] **Everyday tools** — more tunings and automatic string selection for the tuner.
 - [ ] **Fretboard** — expanded scale shapes and additional voicings.
 - [ ] **Music theory** — interval finder, note-name reference, and chord-progression transposition.
-- [ ] **Practice** — technique drills, and backing tracks for improvisation.
+- [ ] **Practice** — technique drills and practice routines.
 - [ ] **Self-tests** — sight-reading, rhythm, intervals, chords, scales, key signatures, and melodic dictation.
 - [ ] **Tab and audio** — tablature editor, score playback, chord sheets, backing-track arrangement, slowdown and looping, and local recording comparison.
 - [ ] **Site improvements** — tool search, offline access, and broader browser and device verification.
@@ -86,12 +88,14 @@ Guitar Assistant 是给吉他爱好者用的开源网页工具集。可以调弦
 
 - [x] [指板记忆](https://kamiorz.github.io/GuitarAssistant/fretboard-memory/?lang=zh-CN) · 看音找品、看品认音、TAB 落点和技法题，支持限定弦号、Drop D、变调夹及每题限时。
 
+- [x] [即兴伴奏](https://kamiorz.github.io/GuitarAssistant/jam-track/?lang=zh-CN) · 吉他、贝斯及可编辑鼓点，可锁调重抽、定时换调并查看指板目标音。
+
 ### 未来功能
 
 - [ ] **常用工具** · 调音器扩展调弦和自动选弦。
 - [ ] **指板** · 扩展音阶指型和更多和弦按法。
 - [ ] **乐理工具** · 音程、音名、和弦进行和移调。
-- [ ] **练琴台** · 技巧跟练、即兴伴奏。
+- [ ] **练琴台** · 技巧跟练、练琴流程。
 - [ ] **专项自测** · 视谱、节奏、音程、和弦、音阶、调号、旋律听写。
 - [ ] **曲谱和音频** · 六线谱编辑器、曲谱播放、和弦歌词谱、伴奏编排、慢放循环和本地录音对照。
 - [ ] **站点改进** · 工具搜索、离线使用、更多浏览器和设备兼容验证。

@@ -14,6 +14,7 @@ const pages = [
   'strum-practice/index.html',
   'arpeggio-practice/index.html',
   'fretboard-memory/index.html',
+  'jam-track/index.html',
   'fretboard/index.html',
   'capo/index.html',
 ];
