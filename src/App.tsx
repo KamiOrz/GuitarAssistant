@@ -43,6 +43,7 @@ const RhythmDrill = lazy(() => import('./RhythmDrill'));
 const IntervalDrill = lazy(() => import('./IntervalDrill'));
 const ChordDrill = lazy(() => import('./ChordDrill'));
 const ScaleDrill = lazy(() => import('./ScaleDrill'));
+const KeySignatureDrill = lazy(() => import('./KeySignatureDrill'));
 
 const quickTools = [
   { key: 'tuner', icon: mdiMicrophoneOutline },
@@ -357,6 +358,9 @@ export function App({ page, siteRoot }: SiteProps) {
       </Suspense>}
       {page === 'scale-drill' && <Suspense fallback={<main className="site-width" id="main-content" tabIndex={-1}><h1>{copy.tools['scale-drill'].name}</h1></main>}>
         <ScaleDrill locale={locale} title={copy.tools['scale-drill'].name} siteRoot={siteRoot} href={href} />
+      </Suspense>}
+      {page === 'key-signature-drill' && <Suspense fallback={<main className="site-width" id="main-content" tabIndex={-1}><h1>{copy.tools['key-signature-drill'].name}</h1></main>}>
+        <KeySignatureDrill locale={locale} title={copy.tools['key-signature-drill'].name} href={href} />
       </Suspense>}
       {page === 'circle-of-fifths' && <CircleOfFifths locale={locale} title={copy.tools['circle-of-fifths'].name} siteRoot={siteRoot} href={href} />}
       <footer className="site-width site-footer">

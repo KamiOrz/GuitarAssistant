@@ -1,0 +1,7 @@
+.key-drill-question .circle-staff { width:min(100%,30rem); min-width:0; }
+.key-drill-question .drill-picks button[aria-pressed='true'] { color:var(--gold); border-color:var(--gold); }
+.signature-drill-order { display:flex; flex-wrap:wrap; gap:5px; min-height:1.75rem; }
+.signature-drill-order > span { padding:5px 8px; border:1px solid var(--border); border-radius:6px; background:#252118; color:var(--gold); font-family:ui-monospace,monospace; }
+.signature-drill-order > span[data-match='true'] { color:#b3d5b5; }
+.signature-drill-order > span[data-match='false'] { color:#eeb199; }
+.key-drill-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,5.3rem),1fr)); }

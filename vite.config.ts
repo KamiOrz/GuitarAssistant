@@ -26,6 +26,7 @@ const pages = [
   'interval-drill/index.html',
   'chord-drill/index.html',
   'scale-drill/index.html',
+  'key-signature-drill/index.html',
   'fretboard/index.html',
   'capo/index.html',
 ];

@@ -1,3 +1,4 @@
+import { KeySignatureStaff } from './KeySignatureStaff';
 import { mdiPlay, mdiPrinterOutline, mdiStop } from '@mdi/js';
 import { Icon } from '@mdi/react';
 import { useEffect, useState, type CSSProperties } from 'react';
@@ -18,7 +19,7 @@ const copy = {
   en: {
     major: 'Major', minor: 'Natural minor', harmonic: 'Harmonic minor', tonic: 'Tonic', key: 'Key',
     wheel: 'Circle of fifths', list: 'Choose a key', spellings: 'Enharmonic spelling', noSigns: 'No sharps or flats', signature: 'Key signature', intervals: 'Intervals from tonic',
-    show: 'Show staff', clef: 'Clef', clefs: { treble: 'Treble', bass: 'Bass', alto: 'Alto', tenor: 'Tenor' },
+    drill: 'Practice key signatures', show: 'Show staff', clef: 'Clef', clefs: { treble: 'Treble', bass: 'Bass', alto: 'Alto', tenor: 'Tenor' },
     scale: 'Scale', relative: 'Relative key', parallel: 'Parallel key', print: 'Print / PDF', chords: 'Diatonic chords',
     triads: 'Triads', sevenths: 'Seventh chords', stop: 'Stop', play: 'Play', listen: 'Listen',
     progression: 'Progression', progressionLabels: { pop: 'Pop · I–V–vi–IV', minor: 'Minor pop · i–VI–III–VII', harmonic: 'Harmonic minor · i–iv–V–i', jazz: 'ii–V–I', authentic: 'Authentic cadence', plagal: 'Plagal cadence', deceptive: 'Deceptive cadence' },
@@ -31,7 +32,7 @@ const copy = {
   'zh-CN': {
     major: '大调', minor: '自然小调', harmonic: '和声小调', tonic: '主音', key: '调性',
     wheel: '五度圈', list: '选择调性', spellings: '等音写法', noSigns: '无升降号', signature: '调号', intervals: '显示主音到各调的音程',
-    show: '显示谱表', clef: '谱号', clefs: { treble: '高音谱号', bass: '低音谱号', alto: '中音谱号', tenor: '次中音谱号' },
+    drill: '练习调号', show: '显示谱表', clef: '谱号', clefs: { treble: '高音谱号', bass: '低音谱号', alto: '中音谱号', tenor: '次中音谱号' },
     scale: '音阶', relative: '关系调', parallel: '同主音调', print: '打印 / PDF', chords: '调内和弦',
     triads: '三和弦', sevenths: '七和弦', stop: '停止', play: '播放', listen: '试听',
     progression: '和弦进行', progressionLabels: { pop: '流行 · I–V–vi–IV', minor: '小调流行 · i–VI–III–VII', harmonic: '和声小调 · i–iv–V–i', jazz: '二五一', authentic: '正格终止', plagal: '变格终止', deceptive: '阻碍终止' },
@@ -43,7 +44,6 @@ const copy = {
   },
 } as const;
 
-const clefGlyph: Record<Clef, string> = { treble: '𝄞', bass: '𝄢', alto: '𝄡', tenor: '𝄡' };
 const modes: KeyMode[] = ['major', 'minor', 'harmonic'];
 type Progression = keyof typeof progressions;
 const options = Object.keys(progressions) as Progression[];
@@ -59,26 +59,15 @@ const delta = (index: number, radius: number) => {
   return { left: `${50 + radius * Math.sin(angle)}%`, top: `${50 - radius * Math.cos(angle)}%` };
 };
 
-function Signature({ selected, clef, label }: { selected: KeySignature; clef: Clef; label: string }) {
-  const marks = signatureMarks(selected, clef);
-  return (
-    <div className="circle-staff" role="img" aria-label={label} data-clef={clef}>
-      <div className="circle-staff-lines" aria-hidden="true">
-        {Array.from({ length: 5 }, (_, line) => <span key={line} style={{ top: line * 10 }} />)}
-        <b>{clefGlyph[clef]}</b>
-        {marks.map(({ name, sign, step }, index) =>
-          <em key={name} style={{ left: 57 + 18 * index, top: step * 5 }}>{sign}</em>)}
-      </div>
-    </div>
-  );
-}
-
 export function CircleOfFifths({ locale, title, siteRoot, href }: {
   locale: Locale; title: string; siteRoot: string; href: (target: string) => string;
 }) {
   const c = copy[locale];
   const [selected, setSelected] = useState(() => keyAt(Number(new URLSearchParams(window.location.search).get('key'))));
-  const [mode, setMode] = useState<KeyMode>('major');
+  const [mode, setMode] = useState<KeyMode>(() => {
+    const value = new URLSearchParams(window.location.search).get('mode');
+    return value === 'minor' || value === 'harmonic' ? value : 'major';
+  });
   const [clef, setClef] = useState<Clef>('treble');
   const [staff, setStaff] = useState(true);
   const [showIntervals, setShowIntervals] = useState(false);
@@ -221,7 +210,8 @@ export function CircleOfFifths({ locale, title, siteRoot, href }: {
                 {Object.entries(c.clefs).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
               </select></label>}
             </div>
-            {staff && <Signature selected={selected} clef={clef} label={`${c.clefs[clef]} · ${signature}`} />}
+            {staff && <KeySignatureStaff marks={marks} clef={clef} label={`${c.clefs[clef]} · ${signature}`} />}
+            <a href={href(`key-signature-drill/?${new URLSearchParams({ key: String(selected.fifths), mode: mode === 'major' ? 'major' : 'minor' })}`)}>{c.drill} ↗</a>
           </div>
           <div className="circle-relations">
             <button type="button" onClick={() => choose(selected, relative)}><small>{c.relative}</small>{keyLabel(selected, relative)}</button>
