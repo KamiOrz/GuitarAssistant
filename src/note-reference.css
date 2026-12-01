@@ -1,0 +1,37 @@
+.note-ref { display:grid; gap:15px; padding-block:clamp(22px,4vw,46px) 46px; }
+.note-ref h1 { font-size:clamp(2.1rem,4vw,3.6rem); }
+.note-panel { display:grid; grid-template-columns:minmax(0,1fr); gap:13px; min-width:0; border:1px solid var(--border); border-radius:12px; padding:clamp(10px,2vw,24px); background:#191816; }
+.note-panel :is(h2,p) { margin:0; }
+.note-panel h2 { font-size:1.15rem; }
+.note-summary,.note-views { display:grid; gap:7px; }
+.note-summary { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.note-summary div { display:grid; gap:4px; align-content:start; padding:8px; min-width:0; border:1px solid var(--border); border-radius:7px; background:#211e19; }
+.note-summary small,.note-panel small,.note-panel label { color:var(--muted); }
+.note-summary strong { font-size:clamp(1.15rem,3vw,2.2rem); color:var(--gold); font-weight:520; overflow-wrap:anywhere; }
+.note-head,.note-actions { display:flex; gap:8px; flex-wrap:wrap; align-items:end; }
+.note-head { justify-content:space-between; }
+.note-panel label { display:grid; gap:4px; font-size:.83rem; }
+.note-ref :is(select,input,.note-actions button,.note-head button) { min-height:44px; min-width:0; border:1px solid var(--border); border-radius:7px; padding:6px 8px; background:var(--raised); color:var(--text); font:inherit; }
+.note-ref input { width:8.5rem; }
+.note-ref button { cursor:pointer; }
+.note-actions button[aria-pressed='true'],.note-head button:hover { color:var(--gold); border-color:var(--gold); }
+.note-views { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.note-piano { position:relative; width:100%; height:140px; touch-action:none; user-select:none; }
+.note-piano button { position:absolute; display:grid; align-content:end; min-width:0; justify-items:center; border:1px solid #151310; border-radius:0 0 5px 5px; padding:4px 1px; font:inherit; font-size:.76rem; }
+.note-white { width:calc(100% / 7); height:100%; left:calc(var(--column) * 100% / 7); background:#ede3d2; color:#252016; }
+.note-black { width:calc(68% / 7); height:63%; left:calc(var(--column) * 100% / 7 - 34% / 7); z-index:1; background:#28231d; color:#f2e6d2; }
+.note-piano button[data-selected='true'] { color:#271d12; background:#c7a56b; }
+.note-piano button[aria-pressed='true'] { color:#271d12; background:#efd390; }
+.note-staff { position:relative; min-width:0; width:100%; height:188px; border:1px solid var(--border); border-radius:7px; background:#27221b; color:var(--gold); }
+.note-staff :is(.note-staff-line,.note-ledger) { position:absolute; height:1px; background:#8f7a5c; }
+.note-staff-line { left:10px; right:10px; }
+.note-ledger { left:calc(60% - 18px); width:36px; }
+.note-clef { position:absolute; left:14px; font:48px/1 'Noto Music','Bravura','Segoe UI Symbol',serif; }
+.note-clef sub { position:absolute; font:12px ui-monospace,monospace; left:12px; top:39px; }
+.note-headmark { position:absolute; left:calc(60% - 31px); width:22px; height:1px; text-align:left; transform:translateY(-9px); font:17px/1 serif; }
+.note-headmark::after { position:absolute; content:''; width:15px; height:10px; border-radius:50%; transform:rotate(-19deg); top:4px; left:24px; background:var(--gold); }
+.note-frets { min-width:0; }
+.note-frets .interactive-neck { min-width:max-content; }
+.note-frets :is(td,thead th):not(:first-child) { min-width:47px; }
+@media(max-width:700px){.note-views{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.note-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.note-piano button{font-size:.7rem}}

@@ -17,6 +17,7 @@ const pages = [
   'jam-track/index.html',
   'technique-practice/index.html',
   'practice-routine/index.html',
+  'note-reference/index.html',
   'fretboard/index.html',
   'capo/index.html',
 ];

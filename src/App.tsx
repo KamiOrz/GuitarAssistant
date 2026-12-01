@@ -26,6 +26,7 @@ import { FretboardMemory } from './FretboardMemory';
 import { JamTrack } from './JamTrack';
 import { TechniquePractice } from './TechniquePractice';
 import { PracticeRoutine } from './PracticeRoutine';
+import { NoteReference } from './NoteReference';
 import { CapoCalculator } from './CapoCalculator';
 import { AccessibilityOptions } from './AccessibilityOptions';
 import { localeFromUrl, localizedHref, withLocale, type Locale } from './locale';
@@ -327,6 +328,7 @@ export function App({ page, siteRoot }: SiteProps) {
       {page === 'jam-track' && <JamTrack locale={locale} title={copy.tools['jam-track'].name} siteRoot={siteRoot} href={href} />}
       {page === 'technique-practice' && <TechniquePractice locale={locale} title={copy.tools['technique-practice'].name} siteRoot={siteRoot} />}
       {page === 'practice-routine' && <PracticeRoutine locale={locale} title={copy.tools['practice-routine'].name} site={copy} href={href} />}
+      {page === 'note-reference' && <NoteReference locale={locale} title={copy.tools['note-reference'].name} siteRoot={siteRoot} />}
       {page === 'circle-of-fifths' && <CircleOfFifths locale={locale} title={copy.tools['circle-of-fifths'].name} siteRoot={siteRoot} href={href} />}
       <footer className="site-width site-footer">
         <a href={href('')}>{copy.brand}</a>
