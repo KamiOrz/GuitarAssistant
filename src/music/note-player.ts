@@ -162,5 +162,5 @@ export function createNotePlayer(siteRoot: string, { tuningReference = false } =
     if (audio) void audio.close().catch(() => {});
   }
 
-  return { play, playNotes, playChordGroups, stop, dispose };
+  return { play, playNotes, playChordGroups, playScheduled, stop, dispose };
 }

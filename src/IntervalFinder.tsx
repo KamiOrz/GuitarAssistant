@@ -55,12 +55,18 @@ function intervalName(locale: Locale, { quality, degree, symbol }: ReturnType<ty
 
 export function IntervalFinder({ locale, title, siteRoot }: { locale: Locale; title: string; siteRoot: string }) {
   const c = words[locale];
-  const [pair, setPair] = useState<[SpelledPitch, SpelledPitch]>(() => [parsePitch('C4')!, parsePitch('F♯4')!]);
+  const [pair, setPair] = useState<[SpelledPitch, SpelledPitch]>(() => {
+    const params = new URLSearchParams(window.location.search);
+    const first = parsePitch(params.get('a') ?? '');
+    const second = parsePitch(params.get('b') ?? '');
+    return first && second && octaves.includes(first.octave) && octaves.includes(second.octave)
+      ? [first, second] : [parsePitch('C4')!, parsePitch('F♯4')!];
+  });
   const [slot, setSlot] = useState<Slot>(1);
   const [builder, setBuilder] = useState(false);
   const [choice, setChoice] = useState(6);
   const [direction, setDirection] = useState<1 | -1>(1);
-  const [keyboardOctave, setKeyboardOctave] = useState(4);
+  const [keyboardOctave, setKeyboardOctave] = useState(pair[1].octave);
   const [mode, setMode] = useState<Mode>('up');
   const [voice, setVoice] = useState<'guitar' | 'piano'>('guitar');
   const [activity, setActivity] = useState<number[]>([]);

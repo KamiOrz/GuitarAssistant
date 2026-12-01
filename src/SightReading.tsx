@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { DrillFrame } from './DrillFrame';
+import { StaffDiagram } from './StaffDiagram';
 import { FretboardGrid, focusFretCell, fretName, stringName } from './FretboardGrid';
 import type { Locale } from './locale';
 import { findPositions, positionKey, type StringPosition } from './music/fretboard';
@@ -36,39 +37,8 @@ const content = {
 } as const;
 const letters: readonly NoteLetter[] = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
 const signs = ['𝄫', '♭', '♮', '♯', '𝄪'];
-const clefs = { guitar: '𝄞', treble: '𝄞', bass: '𝄢', alto: '𝄡', tenor: '𝄡' };
-const clefAnchor = { guitar: 2, treble: 2, bass: 6, alto: 4, tenor: 6 };
 const pitches = new Map(sightBoard.map((note) => [positionKey(note), note.pitch]));
 
-function Staff({ clef, note, range, label, onChange }: {
-  clef: ReferenceClef; note?: SpelledPitch; range: SightRange; label: string; onChange?: (step: number) => void;
-}) {
-  const [lowest, highest] = sightRanges[range];
-  const bottom = Math.min(-3, lowest - 1);
-  const top = Math.max(11, highest + 1);
-  const unit = 152 / (top - bottom);
-  const y = (step: number) => 16 + (top - step) * unit;
-  const clefSize = unit * (clef === 'guitar' || clef === 'treble' ? 6.3 : 5.2);
-  const line = note ? staffStep(note, clef) : undefined;
-  const ledger = line === undefined ? [] : Array.from({ length: Math.abs(line) + 1 }, (_, i) => i * 2 * Math.sign(line))
-    .filter((step) => line < 0 ? step <= -2 && step >= line : step >= 10 && step <= line);
-  const renderLines = <>
-    {[0, 2, 4, 6, 8].map((step) => <span key={step} className="note-staff-line" style={{ top: y(step) }} />)}
-    <b className="sight-clef" data-clef={clef} style={{ top: y(clefAnchor[clef]), fontSize: clefSize }}>{clefs[clef]}{clef === 'guitar' && <sub>8</sub>}</b>
-    {ledger.map((step) => <span key={step} className="note-ledger" style={{ top: y(step) }} />)}
-    {note && line !== undefined && <span className="note-headmark" style={{ top: y(line) }}>{note.accidental === 0 ? '' : signs[note.accidental + 2]}</span>}
-  </>;
-  const choose = (step: number) => onChange?.(Math.min(highest, Math.max(lowest, step)));
-  if (!onChange) return <div className="note-staff sight-staff" role="img" aria-label={label}>{renderLines}</div>;
-  return <button type="button" className="note-staff sight-staff" aria-label={label}
-    onClick={(event) => choose(event.detail ? Math.round(top - (event.clientY - event.currentTarget.getBoundingClientRect().top - 17) / unit) : line ?? 4)}
-    onKeyDown={(event) => {
-      if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
-        event.preventDefault();
-        choose((line ?? 4) + (event.key === 'ArrowUp' ? 1 : -1));
-      }
-    }}>{renderLines}</button>;
-}
 
 type Settings = { mode: SightMode; clef: ReferenceClef; range: SightRange; chromatic: boolean; lastFret: number };
 type Grade = ReturnType<typeof sightGrade>;
@@ -163,10 +133,10 @@ export default function SightReading({ locale, title, siteRoot }: { locale: Loca
     <section className="note-panel sight-question">
       <h2>{mode === 'staff' ? formatPitch(question) : c.question}</h2>
       <p>{mode === 'staff' ? c.staffTask : mode === 'name' ? c.nameTask : c.fretTask}</p>
-      {(mode !== 'staff' || result) && <Staff clef={clef} note={question} range={range}
+      {(mode !== 'staff' || result) && <StaffDiagram clef={clef} notes={[question]} range={sightRanges[range]}
         label={`${c.clefs[clef]} · ${c.onStaff} ${staffStep(question, clef)}${question.accidental ? ' · ' + signs[question.accidental + 2] : ''}`} />}
       {mode === 'staff' && <>
-        <Staff clef={clef} note={line === undefined ? undefined : pitchFromStaff(line, clef, sign)} range={range}
+        <StaffDiagram clef={clef} notes={line === undefined ? [] : [pitchFromStaff(line, clef, sign)]} range={sightRanges[range]}
           label={answerStaffLabel} onChange={result ? undefined : setLine} />
         {!result && <label>{c.accidental}<select value={sign} onChange={(event) => setSign(Number(event.target.value) as Accidental)}>{signOptions}</select></label>}
       </>}

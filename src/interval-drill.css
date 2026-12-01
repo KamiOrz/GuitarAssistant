@@ -1,0 +1,5 @@
+.interval-drill-origin { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 13px; padding:10px 13px; background:#221e18; border:1px solid #514530; border-radius:7px; }
+.interval-drill-origin strong { color:var(--gold); font-size:1.5rem; }
+.interval-drill-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr)); }
+.interval-drill-options button[aria-pressed='true'] { border-color:var(--gold); color:var(--gold); }
+.interval-drill-question .drill-picks label { min-width:0; }

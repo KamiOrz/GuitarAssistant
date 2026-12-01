@@ -1,9 +1,4 @@
 .sight-question > label { justify-self:start; }
-.sight-staff { width:min(100%,40rem); }
-.sight-clef { position:absolute; left:26px; font:1em/1 'Noto Music','Bravura','Segoe UI Symbol',serif; transform:translateY(-50%); }
-.sight-clef[data-clef='guitar'],.sight-clef[data-clef='treble'] { transform:translateY(-69%); }
-.sight-clef[data-clef='bass'] { transform:translateY(-39%); }
-.sight-clef sub { position:absolute; left:.17em; top:84%; font:12px ui-monospace,monospace; }
 .sight-board .interactive-neck { min-width:max-content; }
 .sight-board .interactive-neck :is(td,thead th):not(:first-child) { min-width:47px; }
 .sight-board[data-correct='false'] .interactive-neck button[aria-pressed='true'] span { background:#e7a085; color:#2d1812; border-color:#e7a085; }
