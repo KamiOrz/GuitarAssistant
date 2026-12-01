@@ -24,6 +24,7 @@ const pages = [
   'sight-reading/index.html',
   'rhythm-drill/index.html',
   'interval-drill/index.html',
+  'chord-drill/index.html',
   'fretboard/index.html',
   'capo/index.html',
 ];

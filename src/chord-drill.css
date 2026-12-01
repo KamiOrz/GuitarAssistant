@@ -1,0 +1,11 @@
+.chord-drill-notation { display:grid; grid-template-columns:minmax(0,2fr) minmax(5rem,1fr); align-items:start; gap:8px; }
+.chord-drill-tab { min-width:80px; height:188px; background:#27221b; border-radius:7px; border:1px solid var(--border); border-collapse:collapse; font-family:ui-monospace,monospace; }
+.chord-drill-tab th { padding-inline:10px; color:var(--muted); border-bottom:1px solid #514630; width:2.4rem; text-align:start; }
+.chord-drill-tab td { padding-inline:8px; text-align:center; border-bottom:1px solid #514630; }
+.chord-drill-tab td span { color:var(--gold); padding-inline:5px; }
+.chord-drill-target { display:flex; flex-wrap:wrap; align-items:baseline; gap:12px; padding:10px 13px; background:#221e18; border:1px solid #514530; border-radius:7px; }
+.chord-drill-target strong { color:var(--gold); font-size:1.5rem; }
+.chord-drill-question .interactive-neck { min-width:max-content; }
+.chord-drill-question .interactive-neck :is(td,thead th):not(:first-child) { min-width:47px; }
+.chord-drill-question .interactive-neck button[data-tone-region='current'] span { color:var(--gold); border:1px solid currentColor; }
+.chord-drill-question .interactive-neck button[aria-pressed='true'] span { color:#19140a; }

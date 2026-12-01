@@ -45,12 +45,14 @@ Open the **Tools**, **Fretboard**, **Theory**, or **Practice** menu to launch th
 
 - [x] [Interval drills](https://kamiorz.github.io/GuitarAssistant/interval-drill/) combines staff reading, construction and ear training. Compare ascending, descending and simultaneous notes on acoustic guitar or piano.
 
+- [x] [Chord drills](https://kamiorz.github.io/GuitarAssistant/chord-drill/) covers reading, listening, and fretboard construction for triads and sevenths. Compare root, quality, bass and inversion.
+
 ## Roadmap
 
 - [ ] **Everyday tools** — more tunings and automatic string selection for the tuner.
 - [ ] **Fretboard** — expanded scale shapes and additional voicings.
 - [ ] **Practice** — live instrument feedback.
-- [ ] **Self-tests** — chords, scales, key signatures, and melodic dictation.
+- [ ] **Self-tests** — scales, key signatures, and melodic dictation.
 - [ ] **Tab and audio** — tablature editor, score playback, chord sheets, backing-track arrangement, slowdown and looping, and local recording comparison.
 - [ ] **Site improvements** — tool search, offline access, and broader browser and device verification.
 
@@ -125,12 +127,14 @@ Guitar Assistant 是给吉他爱好者用的开源网页工具集。可以调弦
 
 - [x] [音程自测](https://kamiorz.github.io/GuitarAssistant/interval-drill/?lang=zh-CN) · 看谱、构造和听辨，支持钢琴或木吉他，可对听正确音程和你的答案。
 
+- [x] [和弦自测](https://kamiorz.github.io/GuitarAssistant/chord-drill/?lang=zh-CN) · 支持看谱、听辨和指板构造，可选柱式或分解试听，答后核对根音、品质、最低音和转位。
+
 ### 未来功能
 
 - [ ] **常用工具** · 调音器扩展调弦和自动选弦。
 - [ ] **指板** · 扩展音阶指型和更多和弦按法。
 - [ ] **练琴台** · 真琴反馈。
-- [ ] **专项自测** · 和弦、音阶、调号、旋律听写。
+- [ ] **专项自测** · 音阶、调号、旋律听写。
 - [ ] **曲谱和音频** · 六线谱编辑器、曲谱播放、和弦歌词谱、伴奏编排、慢放循环和本地录音对照。
 - [ ] **站点改进** · 工具搜索、离线使用、更多浏览器和设备兼容验证。
 
