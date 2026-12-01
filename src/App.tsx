@@ -22,6 +22,7 @@ import { CircleOfFifths } from './CircleOfFifths';
 import { ChordPractice } from './ChordPractice';
 import { StrumPractice } from './StrumPractice';
 import { ArpeggioPractice } from './ArpeggioPractice';
+import { FretboardMemory } from './FretboardMemory';
 import { CapoCalculator } from './CapoCalculator';
 import { AccessibilityOptions } from './AccessibilityOptions';
 import { localeFromUrl, localizedHref, withLocale, type Locale } from './locale';
@@ -319,6 +320,7 @@ export function App({ page, siteRoot }: SiteProps) {
       {page === 'chord-practice' && <ChordPractice locale={locale} title={copy.tools['chord-practice'].name} siteRoot={siteRoot} href={href} />}
       {page === 'strum-practice' && <StrumPractice locale={locale} title={copy.tools['strum-practice'].name} siteRoot={siteRoot} />}
       {page === 'arpeggio-practice' && <ArpeggioPractice locale={locale} title={copy.tools['arpeggio-practice'].name} siteRoot={siteRoot} href={href} />}
+      {page === 'fretboard-memory' && <FretboardMemory locale={locale} title={copy.tools['fretboard-memory'].name} siteRoot={siteRoot} />}
       {page === 'circle-of-fifths' && <CircleOfFifths locale={locale} title={copy.tools['circle-of-fifths'].name} siteRoot={siteRoot} href={href} />}
       <footer className="site-width site-footer">
         <a href={href('')}>{copy.brand}</a>

@@ -42,6 +42,7 @@ interface FretboardGridProps {
   matchKeys?: ReadonlySet<string>;
   leftHanded?: boolean;
   showNotes?: boolean;
+  hidePitch?: boolean;
   marks?: ReadonlyMap<string, FretboardMark>;
   boardRef?: RefObject<HTMLDivElement | null>;
   onSelect: (position: StringPosition, pitch: SpelledPitch) => void;
@@ -49,7 +50,7 @@ interface FretboardGridProps {
 
 export function FretboardGrid({
   locale, title, instrument, fretCount, firstFret = 0, lastFret, stringCount, capo, pitches,
-  selection, matchKeys, leftHanded = false, showNotes = false, marks, boardRef, onSelect,
+  selection, matchKeys, leftHanded = false, showNotes = false, hidePitch = false, marks, boardRef, onSelect,
 }: FretboardGridProps) {
   const copy = labels[locale];
   const fallbackRef = useRef<HTMLDivElement>(null);
@@ -138,12 +139,12 @@ export function FretboardGrid({
                     data-tone-region={mark?.region}
                     data-tonic={mark?.tonic}
                     aria-pressed={active}
-                    aria-label={`${stringName(string, locale)} · ${fretName(fret, capo, locale)} · ${formatPitch(pitch)}${mark?.detail ? ` · ${mark.detail}` : ''}`}
+                    aria-label={`${stringName(string, locale)} · ${fretName(fret, capo, locale)}${hidePitch ? '' : ` · ${formatPitch(pitch)}`}${mark?.detail ? ` · ${mark.detail}` : ''}`}
                     tabIndex={tabPosition && key === positionKey(tabPosition) ? 0 : -1}
                     onFocus={() => setFocusPosition(position)}
                     onKeyDown={(event) => moveFocus(event, position)}
                     onClick={() => onSelect(position, pitch)}
-                  ><span>{mark ? mark.label : active || matched || showNotes ? formatPitch(pitch) : ''}</span></button>
+                  ><span>{mark ? mark.label : hidePitch ? active ? '●' : '' : active || matched || showNotes ? formatPitch(pitch) : ''}</span></button>
                     : !pitch && <span className="fretboard-covered" aria-label={copy.mutedByCapo}>·</span>}
                 </td>;
               })}
