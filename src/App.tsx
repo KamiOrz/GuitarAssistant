@@ -30,6 +30,7 @@ import { NoteReference } from './NoteReference';
 import { IntervalFinder } from './IntervalFinder';
 import { ChordProgression } from './ChordProgression';
 import { CapoCalculator } from './CapoCalculator';
+import { HomeSearch } from './HomeSearch';
 import { AccessibilityOptions } from './AccessibilityOptions';
 import { localeFromUrl, localizedHref, withLocale, type Locale } from './locale';
 import { navPages, siteCopy, toolPages, type NavGroup, type SiteCopy, type ToolPage } from './siteCopy';
@@ -176,6 +177,9 @@ function SiteHeader({ page, copy, href, locale, onLanguageChange, cueSrc, reduce
               </ul>
             </div>
           ))}
+          {group === 'more' && <ul className="nav-entries">
+            <li><a href={href('#tool-search')} onClick={closeMenus}>{locale === 'en' ? 'Find a tool' : '搜索工具'}</a></li>
+          </ul>}
           {group === 'more' && (
             <AccessibilityOptions
               copy={copy.accessibility}
@@ -235,32 +239,34 @@ function SiteHeader({ page, copy, href, locale, onLanguageChange, cueSrc, reduce
   );
 }
 
-function Home({ siteRoot, copy, href }: LocalizedProps & Pick<SiteProps, 'siteRoot'>) {
+function Home({ siteRoot, copy, href, locale }: LocalizedProps & Pick<SiteProps, 'siteRoot'> & { locale: Locale }) {
   return (
     <main id="main-content" className="site-width home-grid" tabIndex={-1}>
       <section id="tools" className="quick-tools" aria-labelledby="page-title" tabIndex={-1}>
         <h1 id="page-title">{copy.home.title}</h1>
-        <h2 className="section-title">{copy.home.quickTools}</h2>
-        <ul className="tool-list">
-          {quickTools.map(({ key, icon }) => {
-            const tool = key === 'capo' ? copy.capo : copy.tools[key];
+        <HomeSearch locale={locale} href={href}>
+          <h2 className="section-title">{copy.home.quickTools}</h2>
+          <ul className="tool-list">
+            {quickTools.map(({ key, icon }) => {
+              const tool = key === 'capo' ? copy.capo : copy.tools[key];
 
-            return (
-              <li key={key}>
-                <a className="tool-link" href={href(`${key}/`)} aria-label={tool.previewLabel}>
-                  <span className="tool-icon" data-highlight={key === 'tuner'}>
-                    <Icon path={icon} size={2.5} aria-hidden="true" />
-                  </span>
-                  <span className="tool-copy">
-                    <span className="tool-name">{tool.name}</span>
-                    <span className="tool-description">{tool.hint}</span>
-                  </span>
-                  <Icon className="tool-chevron" path={mdiChevronRight} size={1.15} aria-hidden="true" />
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+              return (
+                <li key={key}>
+                  <a className="tool-link" href={href(`${key}/`)} aria-label={tool.previewLabel}>
+                    <span className="tool-icon" data-highlight={key === 'tuner'}>
+                      <Icon path={icon} size={2.5} aria-hidden="true" />
+                    </span>
+                    <span className="tool-copy">
+                      <span className="tool-name">{tool.name}</span>
+                      <span className="tool-description">{tool.hint}</span>
+                    </span>
+                    <Icon className="tool-chevron" path={mdiChevronRight} size={1.15} aria-hidden="true" />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </HomeSearch>
       </section>
 
       <section className="practice-card" aria-labelledby="practice-title">
@@ -332,7 +338,7 @@ export function App({ page, siteRoot }: SiteProps) {
         reducedMotion={reducedMotion}
         onReducedMotionChange={setReducedMotion}
       />
-      {page === 'home' && <Home siteRoot={siteRoot} copy={copy} href={href} />}
+      {page === 'home' && <Home siteRoot={siteRoot} copy={copy} href={href} locale={locale} />}
       {page === 'fretboard' && <Fretboard locale={locale} title={copy.fretboardTitle} siteRoot={siteRoot} />}
       {page === 'capo' && <CapoCalculator locale={locale} title={copy.capo.name} siteRoot={siteRoot} href={href} />}
       {page === 'tuner' && <Tuner locale={locale} title={copy.tools.tuner.name} siteRoot={siteRoot} />}

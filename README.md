@@ -69,6 +69,8 @@ Open the **Tools**, **Fretboard**, **Theory**, or **Practice** menu to launch th
 
 - [x] [Recording comparison](https://kamiorz.github.io/GuitarAssistant/recording/) · Align a reference and a recording, switch or layer the two tracks, and export the take to WAV.
 
+- [x] [Tool search](https://kamiorz.github.io/GuitarAssistant/#tool-search) · Find tools by English or Chinese names, aliases, chord symbols, and supported formats.
+
 ## Roadmap
 
 - [ ] **Everyday tools** — more tunings and automatic string selection for the tuner.
@@ -170,11 +172,13 @@ Guitar Assistant 是给吉他爱好者用的开源网页工具集。可以调弦
 
 - [x] [录音对照](https://kamiorz.github.io/GuitarAssistant/recording/?lang=zh-CN) · 录制或导入后按时间对齐示范，切换或叠听，检查输入并下载 WAV。
 
+- [x] [工具搜索](https://kamiorz.github.io/GuitarAssistant/?lang=zh-CN#tool-search) · 搜索中英文别名、和弦名和文件格式，直接打开对应工具。
+
 ### 未来功能
 
 - [ ] **常用工具** · 调音器扩展调弦和自动选弦。
 - [ ] **指板** · 扩展音阶指型和更多和弦按法。
-- [ ] **站点改进** · 工具搜索、离线使用、更多浏览器和设备兼容验证。
+- [ ] **站点改进** · 离线使用、更多浏览器和设备兼容验证。
 
 欢迎一起做。会弹琴、愿意试用、擅长设计或翻译，都可以从一条真实使用反馈开始。可以[提 Issue](https://github.com/KamiOrz/GuitarAssistant/issues/new)或发 Pull Request，也可以先看[功能清单](docs/SITE_FEATURES.md)、[开发验收计划](docs/DEVELOPMENT_PLAN.md)和[开发标准](CONTRIBUTING.md#中文贡献指南)。
 
