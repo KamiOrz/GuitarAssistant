@@ -10,6 +10,7 @@ const pages = [
   'scales/index.html',
   'sequence/index.html',
   'circle-of-fifths/index.html',
+  'chord-practice/index.html',
   'fretboard/index.html',
   'capo/index.html',
 ];

@@ -74,7 +74,7 @@ function chordSelectLabel(type: ChordType, copy: Copy) {
   return type === '' ? copy.major : type === 'm' ? copy.minor : type;
 }
 
-function Diagram({ chord, voicing, instrument, fretCount, playing, locale, onPlay }: {
+export function ChordDiagram({ chord, voicing, instrument, fretCount, playing, locale, onPlay }: {
   chord: ChordDefinition; voicing: Voicing; instrument: Guitar; fretCount: number;
   playing: readonly number[]; locale: Locale; onPlay: (index: number | 'strum' | 'arpeggio') => void;
 }) {
@@ -125,7 +125,7 @@ function Diagram({ chord, voicing, instrument, fretCount, playing, locale, onPla
   );
 }
 
-export function ChordLibrary({ locale, title, siteRoot }: { locale: Locale; title: string; siteRoot: string }) {
+export function ChordLibrary({ locale, title, siteRoot, href }: { locale: Locale; title: string; siteRoot: string; href: (target: string) => string }) {
   const copy = words[locale];
   const [mode, setMode] = useState<'named' | 'custom'>('named');
   const [linked] = useState(() => parseChordSymbol(new URLSearchParams(window.location.search).get('chord') ?? '') ?? initialChord);
@@ -300,11 +300,14 @@ export function ChordLibrary({ locale, title, siteRoot }: { locale: Locale; titl
         <section ref={featureRef} className="chord-feature" aria-label={copy.shape}>
           <header className="chord-feature-top">
             <h2>{chord.name}</h2>
+          <a className="chord-practice-link" href={href(`chord-practice/?${new URLSearchParams({ chord: chord.name })}`)}>
+            {locale === 'zh-CN' ? '练这个和弦' : 'Practice this chord'} ↗
+          </a>
             {selected && <span>{selected.curated ? copy.curated : copy.generated}</span>}
           </header>
           <div className="chord-feature-grid">
             {selected && <div className="chord-feature-board">
-              <Diagram chord={chord} voicing={selected} instrument={instrument} fretCount={fretCount} playing={playing} locale={locale} onPlay={play} />
+              <ChordDiagram chord={chord} voicing={selected} instrument={instrument} fretCount={fretCount} playing={playing} locale={locale} onPlay={play} />
               <div className="chord-audio-actions">
                 <button type="button" className="chord-primary" onClick={() => play('strum')}><Icon path={mdiPlay} size={0.86} aria-hidden="true" />{copy.strum}</button>
                 <button type="button" onClick={() => play('arpeggio')}><Icon path={mdiMusicNote} size={0.8} aria-hidden="true" />{copy.arpeggio}</button>

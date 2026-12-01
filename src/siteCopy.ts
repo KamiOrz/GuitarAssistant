@@ -1,13 +1,13 @@
 import type { Locale } from './locale';
 
-export const toolPages = ['tuner', 'metronome', 'chords', 'scales', 'sequence', 'circle-of-fifths'] as const;
+export const toolPages = ['tuner', 'metronome', 'chords', 'scales', 'sequence', 'circle-of-fifths', 'chord-practice'] as const;
 
 export type ToolPage = (typeof toolPages)[number];
 export const navPages = {
   tools: ['tuner', 'metronome', 'capo'],
   fretboard: ['fretboard', 'chords', 'scales'],
   theory: ['circle-of-fifths'],
-  practice: ['sequence'],
+  practice: ['sequence', 'chord-practice'],
   more: [],
 } as const;
 export type NavGroup = keyof typeof navPages;
@@ -64,7 +64,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         fretboard: { name: 'Fretboard' },
         theory: { name: 'Theory', upcoming: [{ items: ['Note reference', 'Interval finder', 'Chord progressions', 'Glossary'] }] },
         practice: { name: 'Practice', upcoming: [{ items: [
-          'Chord changes', 'Strumming', 'Scales and arpeggios', 'Fretboard recall',
+          'Strumming', 'Scales and arpeggios', 'Fretboard recall',
           'Backing tracks', 'Technique drills', 'Practice routine', 'Playing feedback',
         ] }] },
         more: { name: 'More', upcoming: [
@@ -103,6 +103,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         previewLabel: 'Chord library',
       },
       scales: { name: 'Scale patterns', hint: 'Link positions', description: 'Explore scales and find shared fretboard positions.', previewLabel: 'Scale patterns' },
+      'chord-practice': { name: 'Chord practice', hint: 'Practice changes', description: 'Preview chord shapes before each change.', previewLabel: 'Chord practice' },
       'circle-of-fifths': { name: 'Circle of fifths', hint: 'Explore keys', description: 'See key signatures and hear diatonic chords.', previewLabel: 'Circle of fifths' },
       sequence: {
         name: 'Three-note sequences',
@@ -136,7 +137,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         fretboard: { name: '指板' },
         theory: { name: '乐理工具', upcoming: [{ items: ['音名对照', '音程查找', '和弦进行', '术语索引'] }] },
         practice: { name: '练琴台', upcoming: [{ items: [
-          '和弦跟练', '扫弦跟练', '音阶琶音跟练', '指板记忆',
+          '扫弦跟练', '音阶琶音跟练', '指板记忆',
           '即兴伴奏', '技巧跟练', '练琴流程', '真琴反馈',
         ] }] },
         more: { name: '更多', upcoming: [
@@ -175,6 +176,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         previewLabel: '和弦库',
       },
       scales: { name: '音阶指型', hint: '连接相邻把位', description: '查找音阶、试听路线并定位换把交接点。', previewLabel: '音阶指型' },
+      'chord-practice': { name: '和弦跟练', hint: '练习换和弦', description: '提前看下一指法，跟拍练习换和弦。', previewLabel: '和弦跟练' },
       'circle-of-fifths': { name: '五度圈', hint: '查调号和调内和弦', description: '对照调号、调性并试听调内和弦。', previewLabel: '五度圈' },
       sequence: {
         name: '三音模进',

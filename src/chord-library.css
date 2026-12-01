@@ -225,3 +225,5 @@
   .chord-custom { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .chord-mode button { flex: 1 1 auto; }
 }
+
+.chord-practice-link { color: var(--gold); text-underline-offset: 3px; }

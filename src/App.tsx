@@ -19,6 +19,7 @@ import { ChordLibrary } from './ChordLibrary';
 import { ScalePatterns } from './ScalePatterns';
 import { ThreeNoteSequences } from './ThreeNoteSequences';
 import { CircleOfFifths } from './CircleOfFifths';
+import { ChordPractice } from './ChordPractice';
 import { CapoCalculator } from './CapoCalculator';
 import { AccessibilityOptions } from './AccessibilityOptions';
 import { localeFromUrl, localizedHref, withLocale, type Locale } from './locale';
@@ -310,9 +311,10 @@ export function App({ page, siteRoot }: SiteProps) {
       {page === 'capo' && <CapoCalculator locale={locale} title={copy.capo.name} siteRoot={siteRoot} href={href} />}
       {page === 'tuner' && <Tuner locale={locale} title={copy.tools.tuner.name} siteRoot={siteRoot} />}
       {page === 'metronome' && <Metronome locale={locale} title={copy.tools.metronome.name} />}
-      {page === 'chords' && <ChordLibrary locale={locale} title={copy.tools.chords.name} siteRoot={siteRoot} />}
+      {page === 'chords' && <ChordLibrary locale={locale} title={copy.tools.chords.name} siteRoot={siteRoot} href={href} />}
       {page === 'scales' && <ScalePatterns locale={locale} title={copy.tools.scales.name} siteRoot={siteRoot} />}
       {page === 'sequence' && <ThreeNoteSequences locale={locale} title={copy.tools.sequence.name} siteRoot={siteRoot} />}
+      {page === 'chord-practice' && <ChordPractice locale={locale} title={copy.tools['chord-practice'].name} siteRoot={siteRoot} />}
       {page === 'circle-of-fifths' && <CircleOfFifths locale={locale} title={copy.tools['circle-of-fifths'].name} siteRoot={siteRoot} href={href} />}
       <footer className="site-width site-footer">
         <a href={href('')}>{copy.brand}</a>

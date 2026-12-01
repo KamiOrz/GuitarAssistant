@@ -2,10 +2,11 @@ import { nextBeat, type Beat, type BeatSettings } from './beat-clock.ts';
 
 export type ClickVoice = 'wood' | 'digital' | 'cowbell';
 export type MetronomeSettings = BeatSettings & { voice: ClickVoice; accent: boolean };
-export type BeatPosition = { beat: Beat; step: number };
+export type BeatPosition = { beat: Beat; step: number; pulse: number };
+type ScheduledSettings = MetronomeSettings & { downbeat?: boolean };
 
 type Stroke = 'downbeat' | 'beat' | 'subdivision';
-type ScheduledBeat = { beat: Beat; sources: AudioBufferSourceNode[] };
+type ScheduledBeat = { beat: Beat; pulse: number; sources: AudioBufferSourceNode[] };
 
 export function makeClick(audio: AudioContext, voice: ClickVoice, stroke: Stroke) {
   const duration = voice === 'cowbell' ? 0.052 : 0.035;
@@ -36,7 +37,8 @@ export function makeClick(audio: AudioContext, voice: ClickVoice, stroke: Stroke
 const scheduleAhead = 0.075;
 const pumpInterval = 25;
 
-export function createMetronomeAudio(initial: MetronomeSettings, onPosition: (position: BeatPosition | null) => void) {
+export function createMetronomeAudio(initial: MetronomeSettings, onPosition: (position: BeatPosition | null) => void,
+  settingsAtPulse?: (pulse: number) => ScheduledSettings) {
   let settings = initial;
   let volume = 0.7;
   let context: AudioContext | undefined;
@@ -76,17 +78,21 @@ export function createMetronomeAudio(initial: MetronomeSettings, onPosition: (po
     const audio = context;
     const now = audio.currentTime;
     prune(now);
-    let beat = nextBeat(settings, startAt, beats.at(-1)?.beat);
+    const last = beats.at(-1);
+    let pulse = last ? last.pulse + 1 : 0;
+    let scheduled: ScheduledSettings = settingsAtPulse?.(pulse) ?? settings;
+    let beat = nextBeat(scheduled, startAt, last?.beat);
     while (beat.at < now + scheduleAhead) {
       const sources: AudioBufferSourceNode[] = [];
       for (let step = 0; step < beat.subdivision; step++) {
         const at = beat.at + step * beat.duration / beat.subdivision;
         if (at < now) continue;
-        const stroke = step ? 'subdivision' : beat.index === 0 && settings.accent ? 'downbeat' : 'beat';
-        const key = `${settings.voice}:${stroke}`;
+        const downbeat = scheduled.downbeat ?? (beat.index === 0);
+        const stroke = step ? 'subdivision' : downbeat && scheduled.accent ? 'downbeat' : 'beat';
+        const key = `${scheduled.voice}:${stroke}`;
         let buffer = buffers.get(key);
         if (!buffer) {
-          buffer = makeClick(audio, settings.voice, stroke);
+          buffer = makeClick(audio, scheduled.voice, stroke);
           buffers.set(key, buffer);
         }
         const source = audio.createBufferSource();
@@ -96,9 +102,11 @@ export function createMetronomeAudio(initial: MetronomeSettings, onPosition: (po
         source.start(at);
         sources.push(source);
       }
-      beats.push({ beat, sources });
+      beats.push({ beat, pulse, sources });
       prune(now);
-      beat = nextBeat(settings, startAt, beat);
+      pulse++;
+      scheduled = settingsAtPulse?.(pulse) ?? settings;
+      beat = nextBeat(scheduled, startAt, beat);
     }
   }
 
@@ -106,13 +114,14 @@ export function createMetronomeAudio(initial: MetronomeSettings, onPosition: (po
     if (!context || timer === undefined) return;
     const now = context.currentTime;
     prune(now);
-    const beat = beats[0]?.beat;
+    const current = beats[0];
+    const beat = current?.beat;
     if (beat && beat.at <= now) {
       const step = Math.min(beat.subdivision - 1, Math.floor((now - beat.at) / beat.duration * beat.subdivision));
       if (beat.at !== displayedAt || step !== displayedStep) {
         displayedAt = beat.at;
         displayedStep = step;
-        onPosition({ beat, step });
+        onPosition({ beat, step, pulse: current.pulse });
       }
     }
     animation = requestAnimationFrame(renderPosition);

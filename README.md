@@ -16,6 +16,7 @@ Open the **Tools**, **Fretboard**, **Theory**, or **Practice** menu to launch th
 - [x] [Scale patterns](https://kamiorz.github.io/GuitarAssistant/scales/) with 12 scale types, five movable shapes for each pentatonic scale, and highlighted shared frets for position shifts. Audition ascending, descending, and round-trip routes or find scales from notes and chord symbols.
 - [x] [Three-note sequences](https://kamiorz.github.io/GuitarAssistant/sequence/) with five C-major shapes, fixed or mixed note orders, numbered notation, a four-beat count-in, and group looping. A recorded acoustic guitar and a click track can be muted independently.
 - [x] [Circle of fifths](https://kamiorz.github.io/GuitarAssistant/circle-of-fifths/) with printable key signatures, diatonic chords, guitar progression playback, key comparison, and direct links to chord voicings and scale patterns.
+- [x] [Chord practice](https://kamiorz.github.io/GuitarAssistant/chord-practice/) with current and upcoming guitar voicings, adjustable beats per chord, practice loops, per-round tempo increases, and transposable presets.
 - [x] English and Simplified Chinese interface with keyboard navigation and mobile layouts.
 
 ## Roadmap
@@ -23,7 +24,7 @@ Open the **Tools**, **Fretboard**, **Theory**, or **Practice** menu to launch th
 - [ ] **Everyday tools** — more tunings and automatic string selection for the tuner.
 - [ ] **Fretboard** — expanded scale shapes, arpeggios, and inversion diagrams.
 - [ ] **Music theory** — interval finder, note-name reference, and chord-progression transposition.
-- [ ] **Practice** — chord changes, strumming patterns, fretboard recall, technique drills, and backing tracks for improvisation.
+- [ ] **Practice** — strumming patterns, fretboard recall, technique drills, and backing tracks for improvisation.
 - [ ] **Self-tests** — sight-reading, rhythm, intervals, chords, scales, key signatures, and melodic dictation.
 - [ ] **Tab and audio** — tablature editor, score playback, chord sheets, backing-track arrangement, slowdown and looping, and local recording comparison.
 - [ ] **Site improvements** — tool search, offline access, and broader browser and device verification.
@@ -70,6 +71,7 @@ Guitar Assistant 是给吉他爱好者用的开源网页工具集。可以调弦
 - [x] [音阶指型](https://kamiorz.github.io/GuitarAssistant/scales/?lang=zh-CN) · 12 种音阶，大小调五声各有五套可移调指型。可对照共用弦品练换把，试听上行、下行或往返，也可输入音名或和弦反查音阶。
 - [x] [三音模进](https://kamiorz.github.io/GuitarAssistant/sequence/?lang=zh-CN) · C 大调五套指型，支持固定排列、混排、四拍预备、简谱同步及指定组循环。木吉他示范和节拍声可独立关闭。
 - [x] [五度圈](https://kamiorz.github.io/GuitarAssistant/circle-of-fifths/?lang=zh-CN) · 可查调号、比较调性、试听调内和弦及进行，并直接打开相应指法或音阶。支持打印当前调。
+- [x] [和弦跟练](https://kamiorz.github.io/GuitarAssistant/chord-practice/?lang=zh-CN) · 同时预览当前指法和下一指法，支持自编和弦、整组移调、小节循环和逐轮提速。
 - [x] 中英文切换、移动端布局和键盘导航。
 
 ### 未来功能
@@ -77,7 +79,7 @@ Guitar Assistant 是给吉他爱好者用的开源网页工具集。可以调弦
 - [ ] **常用工具** · 调音器扩展调弦和自动选弦。
 - [ ] **指板** · 扩展音阶指型、琶音、转位。
 - [ ] **乐理工具** · 音程、音名、和弦进行和移调。
-- [ ] **练琴台** · 换和弦、扫弦、指板记忆、技巧跟练、即兴伴奏。
+- [ ] **练琴台** · 扫弦、指板记忆、技巧跟练、即兴伴奏。
 - [ ] **专项自测** · 视谱、节奏、音程、和弦、音阶、调号、旋律听写。
 - [ ] **曲谱和音频** · 六线谱编辑器、曲谱播放、和弦歌词谱、伴奏编排、慢放循环和本地录音对照。
 - [ ] **站点改进** · 工具搜索、离线使用、更多浏览器和设备兼容验证。
