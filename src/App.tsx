@@ -28,6 +28,7 @@ import { TechniquePractice } from './TechniquePractice';
 import { PracticeRoutine } from './PracticeRoutine';
 import { NoteReference } from './NoteReference';
 import { IntervalFinder } from './IntervalFinder';
+import { ChordProgression } from './ChordProgression';
 import { CapoCalculator } from './CapoCalculator';
 import { AccessibilityOptions } from './AccessibilityOptions';
 import { localeFromUrl, localizedHref, withLocale, type Locale } from './locale';
@@ -331,6 +332,7 @@ export function App({ page, siteRoot }: SiteProps) {
       {page === 'practice-routine' && <PracticeRoutine locale={locale} title={copy.tools['practice-routine'].name} site={copy} href={href} />}
       {page === 'note-reference' && <NoteReference locale={locale} title={copy.tools['note-reference'].name} siteRoot={siteRoot} />}
       {page === 'interval-finder' && <IntervalFinder locale={locale} title={copy.tools['interval-finder'].name} siteRoot={siteRoot} />}
+      {page === 'chord-progression' && <ChordProgression locale={locale} title={copy.tools['chord-progression'].name} href={href} />}
       {page === 'circle-of-fifths' && <CircleOfFifths locale={locale} title={copy.tools['circle-of-fifths'].name} siteRoot={siteRoot} href={href} />}
       <footer className="site-width site-footer">
         <a href={href('')}>{copy.brand}</a>

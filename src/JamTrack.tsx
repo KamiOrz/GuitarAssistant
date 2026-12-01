@@ -56,12 +56,26 @@ export function JamTrack({ locale, title, siteRoot, href }: {
   locale: Locale; title: string; siteRoot: string; href: (target: string) => string;
 }) {
   const c = copy[locale];
-  const [selection, setSelection] = useState<JamSelection>({ key: 0, style: 'pop', progression: 'minor', scale: 'minorPentatonic' });
+  const [entry] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    const text = params.get('progression') ?? '';
+    const chords = text.length <= 220 ? parseJamChords(text) : null;
+    const key = Number(params.get('key'));
+    return {
+      text: chords?.length ? text : '',
+      key: chords?.length && Number.isInteger(key) && Math.abs(key) <= 7 ? key : 0,
+      major: Boolean(chords?.length && params.get('mode') === 'major'),
+    };
+  });
+  const [selection, setSelection] = useState<JamSelection>({
+    key: entry.key, style: 'pop', progression: entry.major ? 'pop' : 'minor',
+    scale: entry.major ? 'majorPentatonic' : 'minorPentatonic',
+  });
   const [locks, setLocks] = useState<JamLocks>({});
   const [every, setEvery] = useState(0);
   const [bpm, setBpm] = useState(88);
   const [difficulty, setDifficulty] = useState<Difficulty>('steady');
-  const [customText, setCustomText] = useState('');
+  const [customText, setCustomText] = useState(entry.text);
   const [grid, setGrid] = useState<DrumGrid>(jamGrooves.pop.drums);
   const [guitar, setGuitar] = useState<JamGuitar>('strum');
   const [bass, setBass] = useState<JamBass>('fifth');

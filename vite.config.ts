@@ -19,6 +19,7 @@ const pages = [
   'practice-routine/index.html',
   'note-reference/index.html',
   'interval-finder/index.html',
+  'chord-progression/index.html',
   'fretboard/index.html',
   'capo/index.html',
 ];
