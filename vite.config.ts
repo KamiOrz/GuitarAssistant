@@ -20,6 +20,7 @@ const pages = [
   'note-reference/index.html',
   'interval-finder/index.html',
   'chord-progression/index.html',
+  'glossary/index.html',
   'fretboard/index.html',
   'capo/index.html',
 ];

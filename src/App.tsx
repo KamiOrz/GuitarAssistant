@@ -11,7 +11,7 @@ import {
   mdiTableLarge,
 } from '@mdi/js';
 import { Icon } from '@mdi/react';
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Fretboard } from './Fretboard';
 import { Tuner } from './Tuner';
 import { Metronome } from './Metronome';
@@ -36,6 +36,8 @@ import { navPages, siteCopy, toolPages, type NavGroup, type SiteCopy, type ToolP
 
 type Page = 'home' | 'fretboard' | 'capo' | ToolPage;
 type SiteHref = (target: string) => string;
+
+const Glossary = lazy(() => import('./Glossary'));
 
 const quickTools = [
   { key: 'tuner', icon: mdiMicrophoneOutline },
@@ -333,6 +335,9 @@ export function App({ page, siteRoot }: SiteProps) {
       {page === 'note-reference' && <NoteReference locale={locale} title={copy.tools['note-reference'].name} siteRoot={siteRoot} />}
       {page === 'interval-finder' && <IntervalFinder locale={locale} title={copy.tools['interval-finder'].name} siteRoot={siteRoot} />}
       {page === 'chord-progression' && <ChordProgression locale={locale} title={copy.tools['chord-progression'].name} href={href} />}
+      {page === 'glossary' && <Suspense fallback={<main className="site-width" id="main-content" tabIndex={-1}><h1>{copy.tools.glossary.name}</h1></main>}>
+        <Glossary locale={locale} title={copy.tools.glossary.name} siteRoot={siteRoot} href={href} />
+      </Suspense>}
       {page === 'circle-of-fifths' && <CircleOfFifths locale={locale} title={copy.tools['circle-of-fifths'].name} siteRoot={siteRoot} href={href} />}
       <footer className="site-width site-footer">
         <a href={href('')}>{copy.brand}</a>

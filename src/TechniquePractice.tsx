@@ -6,7 +6,7 @@ import { standardTuning } from './music/guitar';
 import { createNotePlayer } from './music/note-player';
 import { formatPitch, noteName } from './music/pitch';
 import { createRouteAudio } from './music/route-audio';
-import { advancedTechniques, fundamentalTechniques, techniquePhrase, type Technique } from './music/technique-practice';
+import { advancedTechniques, fundamentalTechniques, techniqueArticulations, techniquePhrase, type Technique } from './music/technique-practice';
 import './technique-practice.css';
 
 const names = {
@@ -75,7 +75,10 @@ const strings = [1, 2, 3, 4, 5, 6];
 
 export function TechniquePractice({ locale, title, siteRoot }: { locale: Locale; title: string; siteRoot: string }) {
   const c = copy[locale];
-  const [technique, setTechnique] = useState<Technique>('alternate');
+  const [technique, setTechnique] = useState<Technique>(() => {
+    const name = new URLSearchParams(window.location.search).get('technique');
+    return [...fundamentalTechniques, ...advancedTechniques].find((option) => option === name) ?? 'alternate';
+  });
   const phrase = useMemo(() => techniquePhrase(technique), [technique]);
   const [first, setFirst] = useState(0);
   const [last, setLast] = useState(phrase.length - 1);
@@ -145,12 +148,8 @@ export function TechniquePractice({ locale, title, siteRoot }: { locale: Locale;
     const current = request.current;
     setLoading(true);
     const segment = phrase.slice(first, last + 1);
-    const articulations = segment.map((note) => ({
-      glideSemitones: note.glideSemitones, vibrato: note.action === 'vibrato', muted: note.action === 'mute',
-      harmonic: note.action === 'harmonic', softAttack: note.action === 'hammer' || note.action === 'pull',
-    }));
     try {
-      if (await audio.start(segment.map((note) => note.pitch), { bpm, subdivision: 2, loop, articulations })) setPlaying(true);
+      if (await audio.start(segment.map((note) => note.pitch), { bpm, subdivision: 2, loop, articulations: techniqueArticulations(segment) })) setPlaying(true);
     } catch {
       if (current === request.current) setError(true);
     } finally {

@@ -1,3 +1,4 @@
+import type { RouteArticulation } from './route-audio.ts';
 import { pitchAtString, standardTuning } from './guitar.ts';
 import { semitoneIndex, spellDegree } from './pitch.ts';
 
@@ -40,4 +41,14 @@ export function techniquePhrase(id: Technique) {
       glideSemitones: target ? semitoneIndex(target) - semitoneIndex(base) : undefined,
     };
   });
+}
+
+export function techniqueArticulations(phrase: ReturnType<typeof techniquePhrase>): RouteArticulation[] {
+  return phrase.map((note) => ({
+    glideSemitones: note.glideSemitones,
+    vibrato: note.action === 'vibrato',
+    muted: note.action === 'mute',
+    harmonic: note.action === 'harmonic',
+    softAttack: note.action === 'hammer' || note.action === 'pull',
+  }));
 }

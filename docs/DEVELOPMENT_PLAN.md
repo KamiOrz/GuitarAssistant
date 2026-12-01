@@ -41,7 +41,7 @@
 | 017 | 乐理工具 / 音名对照 | THEO-05、INST-02、AUD-06 | E4 实响对应吉他常用记谱 E5；换固定调／首调保留实响，改变显示唱名 | 已完成 | 自测通过 | 0.1.0-dev.32。自动测试覆盖等音、谱面反查及模拟 MIDI 输入输出和拔插。浏览器验证 E4／E5、首调、谱号切换、电脑键盘触发、吉他同音、双语及 320／390 像素。MIDI 未接实物。[线上音名对照](https://kamiorz.github.io/GuitarAssistant/note-reference/?lang=zh-CN) · [交互方案及验收用例](NOTE_REFERENCE_SPEC.md) |
 | 018 | 乐理工具 / 音程查找 | THEO-06 | C–F♯ 与 C–G♭ 都六个半音，分别显示增四度和减五度 | 已完成 | 自测通过 | 0.1.0-dev.33。81 项测试通过。浏览器核对增四度／减五度、转位、下行小三度、木吉他上行及琴键双音、停止、指板选音、双语菜单及 320／390 像素。[线上音程查找](https://kamiorz.github.io/GuitarAssistant/interval-finder/?lang=zh-CN) · [交互方案及验收用例](INTERVAL_FINDER_SPEC.md) |
 | 019 | 乐理工具 / 和弦进行 | THEO-10、TOOL-06 | C/E 上移全音得到 D/F♯；粘贴 G–D–Em–C 能显示 I–V–vi–IV 再移到 C 调 | 已完成 | 自测通过 | 0.1.0-dev.34。84 项测试通过。浏览器核对 D/F♯、I–V–vi–IV、换行、无效符号、数字往返、复制、伴奏传参、双语和 320／390 像素。[线上和弦进行](https://kamiorz.github.io/GuitarAssistant/chord-progression/?lang=zh-CN) · [交互方案及验收用例](CHORD_PROGRESSION_SPEC.md) |
-| 020 | 乐理工具 / 术语索引 | THEO-08 | 搜索 palm mute 或「闷音」找到演奏说明及同一示例，并能打开 TAB 对照 | 待开发 | 未提交 | — |
+| 020 | 乐理工具 / 术语索引 | THEO-08 | 搜索 palm mute 或「闷音」找到演奏说明及同一示例，并能打开 TAB 对照 | 已完成 | 自测通过 | 0.1.0-dev.35。86 项测试通过。浏览器核对双语别名、符号、分类、无结果清除、试听高亮、跟练深链及 320／390 像素。[线上术语索引](https://kamiorz.github.io/GuitarAssistant/glossary/?lang=zh-CN) · [交互方案及验收用例](GLOSSARY_SPEC.md) |
 | 021 | 专项自测 / 视谱 | LRN-05、INST-03 | 给吉他谱上的 E5，按题意找到实响 E4；含临时记号的题分别校对拼写和弦品 | 待开发 | 未提交 | — |
 | 022 | 专项自测 / 节奏 | LRN-06、EAR-04 | 给 4/4 混合附点与休止的原题，少半拍显示缺口；键盘敲击能看到早晚拍 | 待开发 | 未提交 | — |
 | 023 | 专项自测 / 音程 | LRN-07、EAR-01、THEO-09、INST-06 | 等音同响但拼写题能区分；同一次听辨重播保持原音，作答后可对听正确项 | 待开发 | 未提交 | — |

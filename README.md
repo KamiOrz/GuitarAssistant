@@ -37,11 +37,12 @@ Open the **Tools**, **Fretboard**, **Theory**, or **Practice** menu to launch th
 
 - [x] [Chord progressions](https://kamiorz.github.io/GuitarAssistant/chord-progression/) transposes chord names, Roman numerals and Nashville numbers while retaining slash bass notes and line breaks. Open the result in backing tracks.
 
+- [x] [Glossary](https://kamiorz.github.io/GuitarAssistant/glossary/) searches bilingual guitar terms, abbreviations, and symbols. Play original TAB examples or open a related tool.
+
 ## Roadmap
 
 - [ ] **Everyday tools** — more tunings and automatic string selection for the tuner.
 - [ ] **Fretboard** — expanded scale shapes and additional voicings.
-- [ ] **Music theory** — searchable glossary.
 - [ ] **Practice** — live instrument feedback.
 - [ ] **Self-tests** — sight-reading, rhythm, intervals, chords, scales, key signatures, and melodic dictation.
 - [ ] **Tab and audio** — tablature editor, score playback, chord sheets, backing-track arrangement, slowdown and looping, and local recording comparison.
@@ -110,11 +111,12 @@ Guitar Assistant 是给吉他爱好者用的开源网页工具集。可以调弦
 
 - [x] [和弦进行](https://kamiorz.github.io/GuitarAssistant/chord-progression/?lang=zh-CN) · 支持和弦名、罗马级数及 Nashville 数字，整段移调时保留斜线低音和分行，可送入即兴伴奏。
 
+- [x] [术语索引](https://kamiorz.github.io/GuitarAssistant/glossary/?lang=zh-CN) · 按中英文、缩写或符号查演奏说明，可试听原创六线谱示例并打开相关工具。
+
 ### 未来功能
 
 - [ ] **常用工具** · 调音器扩展调弦和自动选弦。
 - [ ] **指板** · 扩展音阶指型和更多和弦按法。
-- [ ] **乐理工具** · 术语索引。
 - [ ] **练琴台** · 真琴反馈。
 - [ ] **专项自测** · 视谱、节奏、音程、和弦、音阶、调号、旋律听写。
 - [ ] **曲谱和音频** · 六线谱编辑器、曲谱播放、和弦歌词谱、伴奏编排、慢放循环和本地录音对照。
