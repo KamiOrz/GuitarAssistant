@@ -29,12 +29,14 @@ Open the **Tools**, **Fretboard**, **Theory**, or **Practice** menu to launch th
 
 - [x] [Technique drills](https://kamiorz.github.io/GuitarAssistant/technique-practice/) offers original TAB for alternate picking, legato, slides, bends, harmonics, and more. Slow down and loop any part of a phrase.
 
+- [x] [Practice routine](https://kamiorz.github.io/GuitarAssistant/practice-routine/) combines timed and round-based steps with reordering, pause and resume, and links to practice tools.
+
 ## Roadmap
 
 - [ ] **Everyday tools** — more tunings and automatic string selection for the tuner.
 - [ ] **Fretboard** — expanded scale shapes and additional voicings.
 - [ ] **Music theory** — interval finder, note-name reference, and chord-progression transposition.
-- [ ] **Practice** — practice routines and live instrument feedback.
+- [ ] **Practice** — live instrument feedback.
 - [ ] **Self-tests** — sight-reading, rhythm, intervals, chords, scales, key signatures, and melodic dictation.
 - [ ] **Tab and audio** — tablature editor, score playback, chord sheets, backing-track arrangement, slowdown and looping, and local recording comparison.
 - [ ] **Site improvements** — tool search, offline access, and broader browser and device verification.
@@ -94,12 +96,14 @@ Guitar Assistant 是给吉他爱好者用的开源网页工具集。可以调弦
 
 - [x] [技巧跟练](https://kamiorz.github.io/GuitarAssistant/technique-practice/?lang=zh-CN) · 交替拨弦、击勾、滑音、推弦、泛音等原创练习，支持调速、指序和任意片段循环。
 
+- [x] [练琴流程](https://kamiorz.github.io/GuitarAssistant/practice-routine/?lang=zh-CN) · 自编计时和轮数任务，支持排序、暂停、续练和打开关联工具。
+
 ### 未来功能
 
 - [ ] **常用工具** · 调音器扩展调弦和自动选弦。
 - [ ] **指板** · 扩展音阶指型和更多和弦按法。
 - [ ] **乐理工具** · 音程、音名、和弦进行和移调。
-- [ ] **练琴台** · 练琴流程、真琴反馈。
+- [ ] **练琴台** · 真琴反馈。
 - [ ] **专项自测** · 视谱、节奏、音程、和弦、音阶、调号、旋律听写。
 - [ ] **曲谱和音频** · 六线谱编辑器、曲谱播放、和弦歌词谱、伴奏编排、慢放循环和本地录音对照。
 - [ ] **站点改进** · 工具搜索、离线使用、更多浏览器和设备兼容验证。
