@@ -9,3 +9,4 @@
 - **alphaTab and its Vite plugin** · [Mozilla Public License 2.0](alphaTab-MPL-2.0.txt). Unmodified dependency source is available in the [alphaTab repository](https://github.com/CoderLine/alphaTab). The project pins the npm distributions to 1.9.0.
 - **Bravura notation font** · [SIL Open Font License 1.1](Bravura-OFL-1.1.txt). The score engine uses the font distributed with alphaTab.
 - **SONiVOX General MIDI SoundFont** · [Sonic Network notice](SONiVOX-notice.txt) and [Apache License 2.0](Apache-2.0.txt). The score engine uses the SoundFont distributed with alphaTab.
+- **midi-file** · [MIT License](midi-file-MIT.txt). The arranger uses [midi-file](https://github.com/carter-thaxton/midi-file) to read and write Standard MIDI Files.

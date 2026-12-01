@@ -31,7 +31,7 @@ const electricReferenceSamples = samples.electric.filter((sample) => sample.file
 export function createSampleLoader(siteRoot: string, tuningReference = false) {
   const buffers = new Map<string, Promise<AudioBuffer>>();
 
-  async function prepare(audio: AudioContext, pitch: SpelledPitch, instrument: Instrument) {
+  async function prepare(audio: BaseAudioContext, pitch: SpelledPitch, instrument: Instrument) {
     const bank = tuningReference && instrument === 'electric' ? electricReferenceSamples : samples[instrument];
     const index = semitoneIndex(pitch);
     const sample = bank.reduce((closest, candidate) =>

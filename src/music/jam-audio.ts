@@ -12,7 +12,7 @@ const drums = ['kick', 'snare', 'hat'] as const;
 const tracks = [...drums, 'guitar', 'bass'] as const;
 const levels: Record<JamTrackName, number> = { kick: 0.57, snare: 0.43, hat: 0.24, guitar: 0.66, bass: 0.65 };
 
-function drumSample(audio: AudioContext, name: Drum) {
+export function createDrumSample(audio: BaseAudioContext, name: Drum) {
   const duration = name === 'kick' ? 0.26 : name === 'snare' ? 0.15 : 0.075;
   const buffer = audio.createBuffer(1, Math.ceil(duration * audio.sampleRate), audio.sampleRate);
   const data = buffer.getChannelData(0);
@@ -71,7 +71,7 @@ export function createJamAudio(siteRoot: string, onPosition: (position: JamPosit
         gain.connect(context.destination);
         return [name, gain];
       })) as Record<JamTrackName, GainNode>;
-      kit = Object.fromEntries(drums.map((name) => [name, drumSample(context, name)])) as Record<Drum, AudioBuffer>;
+      kit = Object.fromEntries(drums.map((name) => [name, createDrumSample(context, name)])) as Record<Drum, AudioBuffer>;
     }
     const context = audio;
     const resume = context.resume();

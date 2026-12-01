@@ -34,6 +34,7 @@ const pages = [
   'score-player/index.html',
   'chord-sheet/index.html',
   'tab-editor/index.html',
+  'arrangement/index.html',
   'fretboard/index.html',
   'capo/index.html',
 ];

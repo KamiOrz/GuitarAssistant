@@ -50,6 +50,7 @@ const PlayingFeedback = lazy(() => import('./PlayingFeedback'));
 const ScorePlayer = lazy(() => import('./ScorePlayer'));
 const ChordSheet = lazy(() => import('./ChordSheet'));
 const TabEditor = lazy(() => import('./TabEditor'));
+const ArrangementEditor = lazy(() => import('./ArrangementEditor'));
 
 const quickTools = [
   { key: 'tuner', icon: mdiMicrophoneOutline },
@@ -385,6 +386,9 @@ export function App({ page, siteRoot }: SiteProps) {
       </Suspense>}
       {page === 'tab-editor' && <Suspense fallback={<main className="site-width" id="main-content" tabIndex={-1}><h1>{copy.tools['tab-editor'].name}</h1></main>}>
         <TabEditor locale={locale} title={copy.tools['tab-editor'].name} siteRoot={siteRoot} />
+      </Suspense>}
+      {page === 'arrangement' && <Suspense fallback={<main className="site-width" id="main-content" tabIndex={-1}><h1>{copy.tools.arrangement.name}</h1></main>}>
+        <ArrangementEditor locale={locale} title={copy.tools.arrangement.name} siteRoot={siteRoot} />
       </Suspense>}
       {page === 'circle-of-fifths' && <CircleOfFifths locale={locale} title={copy.tools['circle-of-fifths'].name} siteRoot={siteRoot} href={href} />}
       <footer className="site-width site-footer">
