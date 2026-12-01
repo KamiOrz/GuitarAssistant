@@ -1,6 +1,6 @@
 import type { Locale } from './locale';
 
-export const toolPages = ['tuner', 'metronome', 'chords', 'scales', 'sequence', 'circle-of-fifths', 'chord-practice', 'strum-practice', 'arpeggio-practice', 'fretboard-memory', 'jam-track', 'technique-practice', 'practice-routine', 'note-reference', 'interval-finder', 'chord-progression', 'glossary', 'sight-reading', 'rhythm-drill', 'interval-drill', 'chord-drill', 'scale-drill', 'key-signature-drill', 'melody-dictation', 'mixed-quiz', 'playing-feedback'] as const;
+export const toolPages = ['tuner', 'metronome', 'chords', 'scales', 'sequence', 'circle-of-fifths', 'chord-practice', 'strum-practice', 'arpeggio-practice', 'fretboard-memory', 'jam-track', 'technique-practice', 'practice-routine', 'note-reference', 'interval-finder', 'chord-progression', 'glossary', 'sight-reading', 'rhythm-drill', 'interval-drill', 'chord-drill', 'scale-drill', 'key-signature-drill', 'melody-dictation', 'mixed-quiz', 'playing-feedback', 'score-player'] as const;
 
 export type ToolPage = (typeof toolPages)[number];
 export const navPages = {
@@ -8,7 +8,7 @@ export const navPages = {
   fretboard: ['fretboard', 'chords', 'scales'],
   theory: ['circle-of-fifths', 'note-reference', 'interval-finder', 'chord-progression', 'glossary'],
   practice: ['sequence', 'chord-practice', 'strum-practice', 'arpeggio-practice', 'fretboard-memory', 'jam-track', 'technique-practice', 'practice-routine', 'playing-feedback'],
-  more: ['sight-reading', 'rhythm-drill', 'interval-drill', 'chord-drill', 'scale-drill', 'key-signature-drill', 'melody-dictation', 'mixed-quiz'],
+  more: ['sight-reading', 'rhythm-drill', 'interval-drill', 'chord-drill', 'scale-drill', 'key-signature-drill', 'melody-dictation', 'mixed-quiz', 'score-player'],
 } as const;
 export type NavGroup = keyof typeof navPages;
 
@@ -65,7 +65,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         theory: { name: 'Theory', upcoming: [] },
         practice: { name: 'Practice' },
         more: { name: 'More', upcoming: [
-          { name: 'Score tools', items: ['Score player', 'Chord sheets', 'Tab editor', 'Backing-track arranger'] },
+          { name: 'Score tools', items: ['Chord sheets', 'Tab editor', 'Backing-track arranger'] },
           { name: 'Audio tools', items: ['Slowdown and looping', 'Recording comparison'] },
           { items: ['Virtual instruments'] },
         ] },
@@ -106,6 +106,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       'jam-track': { name: 'Backing tracks', hint: 'Practice improvisation', description: 'Play along with guitar, bass and editable drums.', previewLabel: 'Backing tracks' },
       'technique-practice': { name: 'Technique drills', hint: 'Practice guitar techniques', description: 'Practice original phrases with looping, fingering, and synchronized TAB.', previewLabel: 'Technique drills' },
       'practice-routine': { name: 'Practice routine', hint: 'Plan your practice', description: 'Arrange timed and round-based practice steps.', previewLabel: 'Practice routine' },
+      'score-player': { name: 'Score player', hint: 'Play, solo and loop a local score', description: 'Open MusicXML or Guitar Pro and practice a passage with synchronized notation.', previewLabel: 'Score player' },
       'playing-feedback': { name: 'Playing feedback', hint: 'Compare an acoustic phrase with your playing', description: 'Listen to a phrase and compare manual checks with single-note microphone feedback.', previewLabel: 'Playing feedback' },
       'mixed-quiz': { name: 'Mixed quiz', hint: 'Practice several skills in one round', description: 'Mix guitar, ear and theory questions with topic-by-topic feedback.', previewLabel: 'Mixed quiz' },
       'melody-dictation': { name: 'Melodic dictation', hint: 'Hear and transcribe a short phrase', description: 'Replay short segments, then enter scale degrees, octaves and rhythm.', previewLabel: 'Melodic dictation' },
@@ -153,7 +154,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         theory: { name: '乐理工具', upcoming: [] },
         practice: { name: '练琴台' },
         more: { name: '更多', upcoming: [
-          { name: '曲谱工具', items: ['曲谱播放器', '和弦歌词谱', '六线谱编辑器', '伴奏编排'] },
+          { name: '曲谱工具', items: ['和弦歌词谱', '六线谱编辑器', '伴奏编排'] },
           { name: '音频工具', items: ['慢放循环', '录音对照'] },
           { items: ['虚拟乐器'] },
         ] },
@@ -194,6 +195,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       'jam-track': { name: '即兴伴奏', hint: '跟伴奏练目标音', description: '可锁调重抽的吉他、贝斯和鼓伴奏。', previewLabel: '即兴伴奏' },
       'technique-practice': { name: '技巧跟练', hint: '练滑音和手指动作', description: '用带指序和技巧标记的六线谱练习发音。', previewLabel: '技巧跟练' },
       'practice-routine': { name: '练琴流程', hint: '安排练习顺序', description: '编排计时或按轮数完成的练习步骤。', previewLabel: '练琴流程' },
+      'score-player': { name: '曲谱播放器', hint: '打开多轨谱并循环小节', description: '打开 MusicXML 或 Guitar Pro，可选轨、独奏、变速和循环。', previewLabel: '曲谱播放器' },
       'playing-feedback': { name: '真琴反馈', hint: '跟弹、唱回和单音核对', description: '跟弹或唱回短句，可手动核对，也可用麦克风查看可靠单音及大致拍点。', previewLabel: '真琴反馈' },
       'mixed-quiz': { name: '混合小测', hint: '组合多种题型', description: '混合指板、听辨和乐理题，按题型回看这一轮。', previewLabel: '混合小测' },
       'melody-dictation': { name: '旋律听写', hint: '听主音并逐音填写', description: '分段重听，在音符格填写级数、八度和拍长，标出缺位。', previewLabel: '旋律听写' },

@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
+import { alphaTab } from '@coderline/alphatab-vite';
 import { defineConfig } from 'vite';
 
 const pages = [
@@ -30,13 +31,14 @@ const pages = [
   'melody-dictation/index.html',
   'mixed-quiz/index.html',
   'playing-feedback/index.html',
+  'score-player/index.html',
   'fretboard/index.html',
   'capo/index.html',
 ];
 
 export default defineConfig({
   base: './',
-  plugins: [react()],
+  plugins: [react(), alphaTab({ assetOutputDir: fileURLToPath(new URL('public/score-engine/', import.meta.url)) })],
   build: {
     rolldownOptions: {
       input: pages.map((page) => fileURLToPath(new URL(page, import.meta.url))),
