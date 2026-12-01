@@ -1,0 +1,10 @@
+.scale-drill-slots { display:flex; flex-wrap:wrap; gap:6px; }
+.scale-drill-slots > span { display:grid; place-items:center; min-width:42px; min-height:44px; padding:5px 9px; border:1px solid var(--border); border-radius:6px; background:#252118; font-variant-numeric:tabular-nums; }
+.scale-drill-slots > span[data-slot='true'] { color:var(--gold); border-style:dashed; border-color:var(--gold); }
+.scale-drill-slots > span[data-match='true'] { color:#adcfb1; }
+.scale-drill-slots > span[data-match='false'] { color:#f3b89d; border-color:#925f50; }
+.scale-drill-question .drill-picks button[aria-pressed='true'],.scale-drill-board .drill-picks button[aria-pressed='true'] { color:var(--gold); border-color:var(--gold); }
+.scale-drill-board .interactive-neck { min-width:max-content; }
+.scale-drill-board .interactive-neck :is(td,thead th):not(:first-child) { min-width:47px; }
+.scale-drill-board .interactive-neck button[data-tonic='true'] span { border:1px solid var(--gold); color:var(--gold); }
+.scale-drill-board .interactive-neck button[data-tone-region='current'] span { background:var(--gold); color:#201709; }
