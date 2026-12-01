@@ -50,7 +50,7 @@ const initialSlots = () => {
     : practicePreset('change', keyAt(1));
 };
 
-export function ChordPractice({ locale, title, siteRoot }: { locale: Locale; title: string; siteRoot: string }) {
+export function ChordPractice({ locale, title, siteRoot, href }: { locale: Locale; title: string; siteRoot: string; href: (target: string) => string }) {
   const c = labels[locale];
   const [slots, setSlots] = useState(initialSlots);
   const [preset, setPreset] = useState<PracticePreset>('change');
@@ -214,6 +214,9 @@ export function ChordPractice({ locale, title, siteRoot }: { locale: Locale; tit
       <ol className="practice-chord-roadmap">
         {slots.map((slot, index) => <li key={index} data-active={performance.slot === index}>{slot.symbol || '—'}<small>{slot.beats}</small></li>)}
       </ol>
+      {!invalid && <a href={href(`strum-practice/?${new URLSearchParams({ chord: slots[performance.slot].symbol })}`)}>
+        {locale === 'zh-CN' ? '用这个和弦练扫弦' : 'Practice strumming this chord'} ↗
+      </a>}
       {invalid && <p role="status">{c.invalid}</p>}
       {error && <p role="alert">{c.error}</p>}
       {played && !running && <div className="practice-chord-actions">
