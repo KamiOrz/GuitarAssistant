@@ -59,7 +59,13 @@ test('the audio clock synchronizes count-in, scheduled notes, tempo, and resume 
   let render;
   const scheduled = [];
   const visual = [];
-  const params = () => ({ value: 0, setValueAtTime() {}, setTargetAtTime() {}, linearRampToValueAtTime() {} });
+  const gains = [];
+  const params = () => ({
+    value: 0,
+    setValueAtTime() {},
+    setTargetAtTime(value) { this.value = value; },
+    linearRampToValueAtTime() {},
+  });
   const mockGlobal = (name, value) => {
     const original = Object.getOwnPropertyDescriptor(globalThis, name);
     Object.defineProperty(globalThis, name, { value, configurable: true });
@@ -78,7 +84,11 @@ test('the audio clock synchronizes count-in, scheduled notes, tempo, and resume 
     async resume() {}
     async close() {}
     async decodeAudioData() { return { duration: 2, guitar: true }; }
-    createGain() { return { connect() {}, disconnect() {}, gain: params() }; }
+    createGain() {
+      const gain = params();
+      gains.push(gain);
+      return { connect() {}, disconnect() {}, gain };
+    }
     createBuffer(_channels, frames) {
       const data = new Float32Array(frames);
       return { getChannelData: () => data };
@@ -99,6 +109,7 @@ test('the audio clock synchronizes count-in, scheduled notes, tempo, and resume 
   };
   const audio = createSequenceAudio('./', (tick) => visual.push(tick), assert.fail);
   await audio.start(plan);
+  assert.ok(gains[0].value > 0 && gains[1].value > 0);
   const start = scheduled[0].at;
   function advanceTo(offset) {
     context.currentTime = start + offset;
@@ -116,6 +127,15 @@ test('the audio clock synchronizes count-in, scheduled notes, tempo, and resume 
   advanceTo(4.45);
   advanceTo(4.51);
   assert.deepEqual([visual.at(-1).group, visual.at(-1).note], [5, 1]);
+  audio.sounds(false, true);
+  assert.equal(gains[0].value, 0);
+  assert.ok(gains[1].value > 0);
+  audio.sounds(true, false);
+  assert.ok(gains[0].value > 0);
+  assert.equal(gains[1].value, 0);
+  audio.sounds(false, false);
+  assert.equal(gains[0].value, 0);
+  assert.equal(gains[1].value, 0);
   advanceTo(4.96);
   const old = scheduled.slice(-2);
   audio.setBpm(120);
