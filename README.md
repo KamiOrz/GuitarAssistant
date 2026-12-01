@@ -53,12 +53,13 @@ Open the **Tools**, **Fretboard**, **Theory**, or **Practice** menu to launch th
 
 - [x] [Melodic dictation](https://kamiorz.github.io/GuitarAssistant/melody-dictation/) transcribes scale degrees, octaves and lengths in short and long phrases, with tonic, segment replay and missing-note feedback.
 
+- [x] [Mixed quiz](https://kamiorz.github.io/GuitarAssistant/mixed-quiz/) combines seven drill topics with round size, difficulty, optional time limits, and immediate or end-of-round review.
+
 ## Roadmap
 
 - [ ] **Everyday tools** — more tunings and automatic string selection for the tuner.
 - [ ] **Fretboard** — expanded scale shapes and additional voicings.
 - [ ] **Practice** — live instrument feedback.
-- [ ] **Self-tests** — mixed quiz.
 - [ ] **Tab and audio** — tablature editor, score playback, chord sheets, backing-track arrangement, slowdown and looping, and local recording comparison.
 - [ ] **Site improvements** — tool search, offline access, and broader browser and device verification.
 
@@ -141,12 +142,13 @@ Guitar Assistant 是给吉他爱好者用的开源网页工具集。可以调弦
 
 - [x] [旋律听写](https://kamiorz.github.io/GuitarAssistant/melody-dictation/?lang=zh-CN) · 试听主音并分段重听，逐格填写级数、八度和拍长，答后定位缺位和错误。
 
+- [x] [混合小测](https://kamiorz.github.io/GuitarAssistant/mixed-quiz/?lang=zh-CN) · 可混合七种题型，按需限时，选择即时或整轮反馈，结算后重练有错的题型。
+
 ### 未来功能
 
 - [ ] **常用工具** · 调音器扩展调弦和自动选弦。
 - [ ] **指板** · 扩展音阶指型和更多和弦按法。
 - [ ] **练琴台** · 真琴反馈。
-- [ ] **专项自测** · 混合小测。
 - [ ] **曲谱和音频** · 六线谱编辑器、曲谱播放、和弦歌词谱、伴奏编排、慢放循环和本地录音对照。
 - [ ] **站点改进** · 工具搜索、离线使用、更多浏览器和设备兼容验证。
 

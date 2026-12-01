@@ -1,0 +1,17 @@
+.mixed-setup .drill-controls { padding:10px; }
+.mixed-topics,.mixed-breakdown { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr)); gap:7px; }
+.mixed-topics label,.mixed-breakdown div { display:grid; align-content:center; min-height:50px; padding:8px 10px; border:1px solid var(--border); border-radius:7px; background:#252118; }
+.mixed-topics label { display:flex; gap:9px; align-items:center; cursor:pointer; }
+.mixed-topics input { accent-color:var(--gold); }
+.mixed-breakdown span,.mixed-clock { font-variant-numeric:tabular-nums; color:var(--gold); }
+.mixed-clock { display:flex; align-items:center; gap:10px; min-height:44px; margin-inline-end:auto; }
+.mixed-clock strong { color:var(--text); }
+.mixed-question .circle-staff { min-width:0; width:min(100%,30rem); }
+.mixed-question .interactive-neck { min-width:max-content; }
+.mixed-question .interactive-neck :is(td,thead th):not(:first-child) { min-width:47px; }
+.mixed-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr)); }
+.mixed-options button[aria-pressed='true'] { border-color:var(--gold); color:var(--gold); }
+.mixed-rhythm { color:var(--gold); font:3rem 'Noto Music','Bravura','Segoe UI Symbol',serif; }
+.mixed-review details { display:grid; gap:6px; border:1px solid var(--border); border-radius:7px; background:#221e17; padding:8px 12px; }
+.mixed-review summary { cursor:pointer; padding-block:4px; }
+.mixed-review :is(p,.drill-picks) { margin-block:7px; }

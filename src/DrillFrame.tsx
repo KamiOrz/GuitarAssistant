@@ -14,6 +14,8 @@ interface DrillFrameProps {
   answered: number;
   correct: number;
   controls: ReactNode;
+  showScore?: boolean;
+  resetLabel?: string;
   feedback?: ReactNode;
   canSubmit: boolean;
   onSubmit: () => void;
@@ -22,14 +24,14 @@ interface DrillFrameProps {
   children: ReactNode;
 }
 
-export function DrillFrame({ locale, title, number, answered, correct, controls, feedback, canSubmit, onSubmit, onNext, onReset, children }: DrillFrameProps) {
+export function DrillFrame({ locale, title, number, answered, correct, controls, feedback, canSubmit, showScore = true, resetLabel, onSubmit, onNext, onReset, children }: DrillFrameProps) {
   const c = words[locale];
   return <main className="site-width drill-page" id="main-content" tabIndex={-1}>
     <div className="drill-header">
       <h1>{title}</h1>
-      <div className="drill-progress" aria-live="polite"><span>{c.question} <strong>{number}</strong></span><span>{c.correct} <strong>{correct}/{answered}</strong></span></div>
+      <div className="drill-progress" aria-live="polite"><span>{c.question} <strong>{number}</strong></span>{showScore && <span>{c.correct} <strong>{correct}/{answered}</strong></span>}</div>
     </div>
-    <section className="drill-controls">{controls}<button onClick={onReset}>{c.reset}</button></section>
+    <section className="drill-controls">{controls}<button onClick={onReset}>{resetLabel ?? c.reset}</button></section>
     {children}
     <section className="note-panel drill-submit">
       <div>{feedback}</div>
