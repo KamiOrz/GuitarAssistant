@@ -21,6 +21,7 @@ const pages = [
   'interval-finder/index.html',
   'chord-progression/index.html',
   'glossary/index.html',
+  'sight-reading/index.html',
   'fretboard/index.html',
   'capo/index.html',
 ];

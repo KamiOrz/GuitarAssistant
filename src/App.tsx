@@ -38,6 +38,7 @@ type Page = 'home' | 'fretboard' | 'capo' | ToolPage;
 type SiteHref = (target: string) => string;
 
 const Glossary = lazy(() => import('./Glossary'));
+const SightReading = lazy(() => import('./SightReading'));
 
 const quickTools = [
   { key: 'tuner', icon: mdiMicrophoneOutline },
@@ -337,6 +338,9 @@ export function App({ page, siteRoot }: SiteProps) {
       {page === 'chord-progression' && <ChordProgression locale={locale} title={copy.tools['chord-progression'].name} href={href} />}
       {page === 'glossary' && <Suspense fallback={<main className="site-width" id="main-content" tabIndex={-1}><h1>{copy.tools.glossary.name}</h1></main>}>
         <Glossary locale={locale} title={copy.tools.glossary.name} siteRoot={siteRoot} href={href} />
+      </Suspense>}
+      {page === 'sight-reading' && <Suspense fallback={<main className="site-width" id="main-content" tabIndex={-1}><h1>{copy.tools['sight-reading'].name}</h1></main>}>
+        <SightReading locale={locale} title={copy.tools['sight-reading'].name} siteRoot={siteRoot} />
       </Suspense>}
       {page === 'circle-of-fifths' && <CircleOfFifths locale={locale} title={copy.tools['circle-of-fifths'].name} siteRoot={siteRoot} href={href} />}
       <footer className="site-width site-footer">
