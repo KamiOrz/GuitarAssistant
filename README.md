@@ -41,12 +41,14 @@ Open the **Tools**, **Fretboard**, **Theory**, or **Practice** menu to launch th
 
 - [x] [Sight-reading](https://kamiorz.github.io/GuitarAssistant/sight-reading/) drills staff-to-fret, note naming, and writing notes on the staff. Compare sounding pitch, spelling, and valid guitar positions after answering.
 
+- [x] [Rhythm drills](https://kamiorz.github.io/GuitarAssistant/rhythm-drill/) covers reading durations, completing bars, dictation and tapping in 4/4, 3/4 and 6/8. Shows early, late, missed and extra taps with optional calibration.
+
 ## Roadmap
 
 - [ ] **Everyday tools** — more tunings and automatic string selection for the tuner.
 - [ ] **Fretboard** — expanded scale shapes and additional voicings.
 - [ ] **Practice** — live instrument feedback.
-- [ ] **Self-tests** — rhythm, intervals, chords, scales, key signatures, and melodic dictation.
+- [ ] **Self-tests** — intervals, chords, scales, key signatures, and melodic dictation.
 - [ ] **Tab and audio** — tablature editor, score playback, chord sheets, backing-track arrangement, slowdown and looping, and local recording comparison.
 - [ ] **Site improvements** — tool search, offline access, and broader browser and device verification.
 
@@ -117,12 +119,14 @@ Guitar Assistant 是给吉他爱好者用的开源网页工具集。可以调弦
 
 - [x] [视谱](https://kamiorz.github.io/GuitarAssistant/sight-reading/?lang=zh-CN) · 读谱找弦品、读谱认音、看音填谱，答后核对实响、拼写和正确落点。
 
+- [x] [节奏自测](https://kamiorz.github.io/GuitarAssistant/rhythm-drill/?lang=zh-CN) · 练读时值、补小节、节奏听写和跟敲，可按毫秒核对早晚、漏敲和多敲。
+
 ### 未来功能
 
 - [ ] **常用工具** · 调音器扩展调弦和自动选弦。
 - [ ] **指板** · 扩展音阶指型和更多和弦按法。
 - [ ] **练琴台** · 真琴反馈。
-- [ ] **专项自测** · 节奏、音程、和弦、音阶、调号、旋律听写。
+- [ ] **专项自测** · 音程、和弦、音阶、调号、旋律听写。
 - [ ] **曲谱和音频** · 六线谱编辑器、曲谱播放、和弦歌词谱、伴奏编排、慢放循环和本地录音对照。
 - [ ] **站点改进** · 工具搜索、离线使用、更多浏览器和设备兼容验证。
 

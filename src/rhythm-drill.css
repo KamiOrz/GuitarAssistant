@@ -1,0 +1,19 @@
+.rhythm-question .rhythm-strip { display:flex; flex-wrap:wrap; align-items:stretch; gap:5px; min-width:0; }
+.rhythm-token,.rhythm-gap { display:grid; justify-items:center; align-content:center; gap:4px; min-width:59px; padding:8px; border:1px solid var(--border); border-radius:6px; background:#24201a; flex:var(--ticks) 1 0; }
+.rhythm-token b { font:2rem/1 'Noto Music','Bravura','Segoe UI Symbol',serif; color:var(--text); }
+.rhythm-token small { text-align:center; font-size:.76rem; line-height:1.3; }
+.rhythm-token[data-marked='true'],.rhythm-token[data-active='true'] { border-color:var(--gold); background:#3b2d19; }
+.rhythm-token[data-marked='true'] b,.rhythm-token[data-active='true'] b { color:var(--gold); }
+.rhythm-gap { border-style:dashed; background:transparent; color:var(--gold); }
+.rhythm-editor { display:grid; gap:10px; border-top:1px solid var(--border); padding-top:13px; }
+.rhythm-editor h3 { margin:0; font-size:1.05rem; }
+.rhythm-remainder,.rhythm-timer { color:var(--gold); font-variant-numeric:tabular-nums; }
+.rhythm-values button { display:flex; align-items:center; gap:8px; text-align:start; }
+.rhythm-values button b { color:var(--gold); font:1.4rem/1 'Noto Music','Bravura','Segoe UI Symbol',serif; }
+.rhythm-question .drill-picks button[aria-pressed='true'] { color:var(--gold); border-color:var(--gold); }
+.rhythm-question .drill-picks :is(.rhythm-main,.rhythm-pad) { background:var(--gold); color:#1c160b; }
+.rhythm-question .drill-picks .rhythm-pad { min-height:58px; min-width:min(15rem,100%); }
+.rhythm-differences { display:flex; flex-wrap:wrap; gap:5px; padding:0; margin:0; list-style:none; }
+.rhythm-differences li { border:1px solid var(--border); padding:5px 8px; border-radius:6px; font-variant-numeric:tabular-nums; }
+.rhythm-differences li[data-match='true'] { color:#abd6b4; }
+.rhythm-differences li[data-match='false'] { color:#e9ab92; }

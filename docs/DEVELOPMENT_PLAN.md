@@ -43,7 +43,7 @@
 | 019 | 乐理工具 / 和弦进行 | THEO-10、TOOL-06 | C/E 上移全音得到 D/F♯；粘贴 G–D–Em–C 能显示 I–V–vi–IV 再移到 C 调 | 已完成 | 自测通过 | 0.1.0-dev.34。84 项测试通过。浏览器核对 D/F♯、I–V–vi–IV、换行、无效符号、数字往返、复制、伴奏传参、双语和 320／390 像素。[线上和弦进行](https://kamiorz.github.io/GuitarAssistant/chord-progression/?lang=zh-CN) · [交互方案及验收用例](CHORD_PROGRESSION_SPEC.md) |
 | 020 | 乐理工具 / 术语索引 | THEO-08 | 搜索 palm mute 或「闷音」找到演奏说明及同一示例，并能打开 TAB 对照 | 已完成 | 自测通过 | 0.1.0-dev.35。86 项测试通过。浏览器核对双语别名、符号、分类、无结果清除、试听高亮、跟练深链及 320／390 像素。[线上术语索引](https://kamiorz.github.io/GuitarAssistant/glossary/?lang=zh-CN) · [交互方案及验收用例](GLOSSARY_SPEC.md) |
 | 021 | 专项自测 / 视谱 | LRN-05、INST-03 | 给吉他谱上的 E5，按题意找到实响 E4；含临时记号的题分别校对拼写和弦品 | 已完成 | 自测通过 | 0.1.0-dev.36。89 项测试通过。浏览器核对 E5／E4、错八度、同响异写、键盘填谱、当轮计分、双语菜单及 320／390 像素。[线上视谱](https://kamiorz.github.io/GuitarAssistant/sight-reading/?lang=zh-CN) · [交互方案及验收用例](SIGHT_READING_SPEC.md) |
-| 022 | 专项自测 / 节奏 | LRN-06、EAR-04 | 给 4/4 混合附点与休止的原题，少半拍显示缺口；键盘敲击能看到早晚拍 | 待开发 | 未提交 | — |
+| 022 | 专项自测 / 节奏 | LRN-06、EAR-04 | 给 4/4 混合附点与休止的原题，少半拍显示缺口；键盘敲击能看到早晚拍 | 已完成 | 自测通过 | 0.1.0-dev.37。92 项测试通过。浏览器核对 4/4 缺半拍、附点八分、听写错项、空格跟敲、6/8 主拍及双语窄屏；模拟时间轴覆盖早晚、漏多及偏移。[线上节奏自测](https://kamiorz.github.io/GuitarAssistant/rhythm-drill/?lang=zh-CN) · [交互方案及验收用例](RHYTHM_DRILL_SPEC.md) |
 | 023 | 专项自测 / 音程 | LRN-07、EAR-01、THEO-09、INST-06 | 等音同响但拼写题能区分；同一次听辨重播保持原音，作答后可对听正确项 | 待开发 | 未提交 | — |
 | 024 | 专项自测 / 和弦 | LRN-08、EAR-02 | C/E 识别为 C 大三和弦第一转位；听辨的答案和播放用相同音高事件 | 待开发 | 未提交 | — |
 | 025 | 专项自测 / 音阶 | LRN-09、EAR-03 | 区分 A 小调五声与 A 布鲁斯音阶新增的降五级 | 待开发 | 未提交 | — |
