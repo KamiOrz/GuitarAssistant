@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-dev.55 · 2026-12-02
+
+- Rebuild the virtual guitar as a full-instrument playing surface. Play frets or sweep the strings on the artwork, switch between chord and solo modes, and zoom into the fretboard or picking area. / 重做整琴演奏台，琴面可直接按品和扫弦，支持和弦、独奏及琴颈、琴弦近景。
+- Add nylon-string recordings and 22-fret single-coil and humbucker models alongside the 24-fret electric guitar. / 增加尼龙弦实录，以及单线圈和双线圈 22 品琴型，保留可演奏的 24 品电吉他。
+
 ## 0.1.0-dev.54 · 2026-12-02
 
 - Publish playable acoustic guitar, electric guitar, ukulele, bass, violin, glockenspiel and xylophone. Use the keyboard, tap fret positions or swipe across the strings, and compare recordings. / 七种实拍虚拟乐器上线，支持键盘、按品、滑动扫弦及音色对照。

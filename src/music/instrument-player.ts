@@ -2,13 +2,17 @@ import { createSampleLoader } from './note-player.ts';
 import { formatPitch, parsePitch, pitchFrequency, semitoneIndex, type SpelledPitch } from './pitch.ts';
 import { isFretted, type ExtraInstrument, type VirtualInstrument } from './virtual-instruments.ts';
 
-const recordings: Record<ExtraInstrument, readonly string[]> = {
+export type PlaybackInstrument = VirtualInstrument | 'nylon';
+type RecordedInstrument = ExtraInstrument | 'nylon';
+
+const recordings: Record<RecordedInstrument, readonly string[]> = {
+  nylon: ['D2', 'E2', 'A2', 'D3', 'G3', 'B3', 'E4', 'A4', 'D5', 'G5', 'A5'],
   violin: ['G3', 'C4', 'E4', 'A4', 'C5', 'E5', 'A5', 'C6', 'E6'],
   glockenspiel: ['G5', 'C6', 'G6', 'C7', 'G7', 'C8'],
   xylophone: ['G4', 'C5', 'G5', 'C6', 'G6', 'C7', 'G7', 'C8'],
 };
 const banks = Object.fromEntries(Object.entries(recordings).map(([instrument, notes]) =>
-  [instrument, notes.map(note => parsePitch(note)!)])) as Record<ExtraInstrument, SpelledPitch[]>;
+  [instrument, notes.map(note => parsePitch(note)!)])) as Record<RecordedInstrument, SpelledPitch[]>;
 
 export type InstrumentVoice = { pitch: SpelledPitch; key: string; offset?: number; level?: number; };
 type VoiceNode = { source: AudioBufferSourceNode; gain: GainNode; at: number; ends: number; key: string };
@@ -35,8 +39,8 @@ export function createInstrumentPlayer(siteRoot: string) {
     return context;
   }
 
-  async function sample(audio: AudioContext, instrument: VirtualInstrument, pitch: SpelledPitch) {
-    if (isFretted(instrument)) return strings.prepare(audio, pitch, instrument);
+  async function sample(audio: AudioContext, instrument: PlaybackInstrument, pitch: SpelledPitch) {
+    if (instrument !== 'nylon' && isFretted(instrument)) return strings.prepare(audio, pitch, instrument);
     const midi = semitoneIndex(pitch);
     const original = banks[instrument].reduce((closest, candidate) =>
       Math.abs(semitoneIndex(candidate) - midi) < Math.abs(semitoneIndex(closest) - midi) ? candidate : closest);
@@ -61,7 +65,7 @@ export function createInstrumentPlayer(siteRoot: string) {
     voice.source.stop(voice.ends);
   }
 
-  async function play<T extends InstrumentVoice>(instrument: VirtualInstrument, voices: readonly T[], onNote: (voice: T) => void) {
+  async function play<T extends InstrumentVoice>(instrument: PlaybackInstrument, voices: readonly T[], onNote: (voice: T) => void) {
     if (!voices.length) return;
     const token = generation;
     const audio = audioContext();
@@ -106,6 +110,11 @@ export function createInstrumentPlayer(siteRoot: string) {
     }
   }
 
+  function prepare(instrument: PlaybackInstrument, pitches: readonly SpelledPitch[]) {
+    const audio = audioContext();
+    void Promise.allSettled(pitches.map(pitch => sample(audio, instrument, pitch)));
+  }
+
   function resume() {
     if (context && context.state !== 'running') void context.resume().catch(() => {});
   }
@@ -132,5 +141,5 @@ export function createInstrumentPlayer(siteRoot: string) {
     strings.clear();
   }
 
-  return { play, resume, stop, setVolume, dispose };
+  return { play, prepare, resume, stop, setVolume, dispose };
 }

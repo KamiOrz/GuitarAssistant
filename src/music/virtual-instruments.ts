@@ -8,7 +8,6 @@ export type VirtualInstrument = (typeof virtualInstrumentIds)[number];
 export type ExtraInstrument = Exclude<VirtualInstrument, Instrument>;
 
 export const isFretted = (instrument: VirtualInstrument): instrument is Instrument => instrument in instruments;
-export const virtualFrets = { acoustic: 20, electric: 24, ukulele: 18, bass: 20 } as const;
 export const defaultTuning = (instrument: Instrument) => Object.keys(tuningsFor(instrument))[0] as TuningId;
 
 export const violinTuning = ['G3', 'D4', 'A4', 'E5'].map(pitch => parsePitch(pitch)!);

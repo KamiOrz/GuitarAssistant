@@ -65,7 +65,7 @@ Open the **Tools**, **Fretboard**, **Theory**, **Practice**, or **More** menu to
 
 - [x] [Backing-track arranger](https://kamiorz.github.io/GuitarAssistant/arrangement/) edits sections, chord lengths, drum steps and voicings. Loop or mix tracks, open a MIDI reference, or export MIDI and WAV mixes or stems.
 
-- [x] [Virtual instruments](https://kamiorz.github.io/GuitarAssistant/instruments/) · Play acoustic and electric guitar, ukulele, bass, violin, glockenspiel, and xylophone with real photos and recorded sounds. Tap frets, swipe to strum, or play from the keyboard.
+- [x] [Virtual instruments](https://kamiorz.github.io/GuitarAssistant/instruments/) · Fret, pluck and sweep directly on the full instrument. Play steel or nylon acoustic guitar, 22- or 24-fret electric guitar, bass and ukulele. Zoom in on the fretboard or strings, or switch to violin, glockenspiel and xylophone.
 
 - [x] [Slowdown and looping](https://kamiorz.github.io/GuitarAssistant/slow-loop/) · Open local audio, drag A/B points, slow down without changing pitch, and tune the beat grid.
 
@@ -106,7 +106,7 @@ Players, designers, translators, and developers are welcome. A tuner report with
 
 ## License
 
-Project code and original documentation use the [MIT License](LICENSE). Instrument samples use CC0 1.0. Photos retain their individual licenses in the [virtual instrument credits](public/licenses/virtual-instruments.html). See the [audio credits](docs/FRETBOARD_AUDIO.md) and [third-party notices](public/licenses/README.md) for sources and license texts.
+Project code and original documentation use the [MIT License](LICENSE). Instrument samples use CC0 1.0. Instrument images retain their individual terms in the [virtual instrument credits](public/licenses/virtual-instruments.html). See the [audio credits](docs/FRETBOARD_AUDIO.md) and [third-party notices](public/licenses/README.md) for sources and license texts.
 
 ## 中文介绍
 
@@ -175,7 +175,7 @@ Guitar Assistant 是给吉他爱好者用的开源网页工具集。可以调弦
 
 - [x] [伴奏编排](https://kamiorz.github.io/GuitarAssistant/arrangement/?lang=zh-CN) · 编辑段落、和弦、鼓点和指法，支持循环、分轨混音、MIDI 参考和 MIDI／WAV 导出。
 
-- [x] [虚拟乐器](https://kamiorz.github.io/GuitarAssistant/instruments/?lang=zh-CN) · 木吉他、电吉他、尤克里里、贝斯、小提琴、钟琴和木琴均有实拍照片和实录音色。可触屏、拖拽扫弦或用键盘直接演奏。
+- [x] [虚拟乐器](https://kamiorz.github.io/GuitarAssistant/instruments/?lang=zh-CN) · 在整琴上按品、拨弦和扫弦，可放大琴颈或琴弦。可选钢弦、尼龙弦、22／24 品电吉他、贝斯和尤克里里，也能切换至小提琴、钟琴和木琴实录音垫。
 
 - [x] [慢放循环](https://kamiorz.github.io/GuitarAssistant/slow-loop/?lang=zh-CN) · 打开本地音频，拖动 A/B，分别调整速度和音高，修正拍点并对齐循环。
 

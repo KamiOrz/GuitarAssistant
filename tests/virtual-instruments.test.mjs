@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { fretBounds, fretPoint, guitarScenes, nearestString, viewBounds } from '../src/music/guitar-stage.ts';
 import { fretInlayCount, tuningsFor } from '../src/music/fretboard.ts';
 import { formatPitch, pitchFrequency } from '../src/music/pitch.ts';
-import { defaultTuning, instrumentShape, malletOctaves, midiPitch, notePads, shapeNames, stringVoices, sweptStrings, virtualFrets } from '../src/music/virtual-instruments.ts';
+import { defaultTuning, instrumentShape, malletOctaves, midiPitch, notePads, shapeNames, stringVoices, sweptStrings } from '../src/music/virtual-instruments.ts';
 
 function notes(instrument, shape, order, capo = 0, tuning = defaultTuning(instrument)) {
   return stringVoices(tuningsFor(instrument)[tuning], instrumentShape(instrument, shape, tuning, capo), order, capo).map(voice => formatPitch(voice.pitch));
@@ -21,8 +22,9 @@ test('strum respects muted strings, crossing order, physical fret choices and ca
   assert.deepEqual(notes('acoustic', 'open', [5], 2), ['B2']);
   const [voice] = stringVoices(tuningsFor('electric').standard, [0, 0, 0, 0, 0, 24], [1], 0);
   assert.equal(formatPitch(voice.pitch), 'E6');
-  assert.equal(virtualFrets.electric, 24);
-  assert.equal(fretInlayCount('electric', virtualFrets.electric, 24), 2);
+  const electric24 = guitarScenes.electric.at(-1);
+  assert.equal(electric24.frets.length, 24);
+  assert.equal(fretInlayCount('electric', electric24.frets.length, 24), 2);
 });
 
 test('tenor ukulele and bass preserve physical string order and open sounding pitches', () => {
@@ -43,4 +45,33 @@ test('bowed notes and both mallet instruments use bounded sounding octaves', () 
   assert.equal(formatPitch(notePads('xylophone', 7)[12]), 'C8');
   assert.equal(pitchFrequency(notePads('glockenspiel', 6)[0]), pitchFrequency(midiPitch(84)));
   assert.equal(pitchFrequency(notePads('xylophone', 6)[0]), pitchFrequency(midiPitch(84)));
+});
+
+test('photographic geometry preserves the actual fret count, string order and playable zoom', () => {
+  assert.deepEqual(guitarScenes.acoustic.map(scene => scene.frets.length), [20, 19]);
+  assert.deepEqual(guitarScenes.electric.map(scene => scene.frets.length), [22, 22, 24]);
+  assert.equal(guitarScenes.bass[0].frets.length, 20);
+  assert.equal(guitarScenes.ukulele[0].frets.length, 19);
+  for (const [instrument, models] of Object.entries(guitarScenes)) {
+    const count = tuningsFor(instrument)[defaultTuning(instrument)].length;
+    for (const scene of models) {
+      const last = scene.frets.length;
+      assert.ok(scene.frets[last - 1] < scene.pick[0]);
+      assert.ok(scene.pick[1] < scene.saddle[0]);
+      for (let fret = 0; fret <= last; fret++) {
+        const [low, high] = fretBounds(scene, fret);
+        assert.ok(high > low, `${scene.id} fret ${fret}`);
+        for (const string of [1, count]) {
+          const point = fretPoint(scene, { fret, string }, count);
+          assert.ok(point[0] > low && point[0] < high);
+          assert.equal(nearestString(scene, count, point), string);
+        }
+      }
+      for (const portrait of [false, true]) {
+        const [x, y, width, height] = viewBounds(scene, 'neck', last - 3, last, portrait);
+        const [px, py] = fretPoint(scene, { fret: last, string: count }, count);
+        assert.ok(px > x && px < x + width && py > y && py < y + height, String(scene.id));
+      }
+    }
+  }
 });

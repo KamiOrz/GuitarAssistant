@@ -1,18 +1,21 @@
-import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { mdiArrowDown, mdiArrowUp, mdiMusicNote, mdiPlay, mdiStop, mdiVolumeMedium } from '@mdi/js';
 import { Icon } from '@mdi/react';
-import { FretboardGrid, fretName, stringName } from './FretboardGrid';
+import { FretboardGrid } from './FretboardGrid';
+import { GuitarStage } from './GuitarStage';
 import type { Locale } from './locale';
 import { instrumentLabels } from './siteCopy';
 import { fretboardNotes, instruments, positionKey, tuningsFor, type Instrument, type StringPosition, type TuningId } from './music/fretboard';
-import { createInstrumentPlayer, type InstrumentVoice } from './music/instrument-player';
+import { createInstrumentPlayer, type InstrumentVoice, type PlaybackInstrument } from './music/instrument-player';
+import { guitarScenes, type GuitarView } from './music/guitar-stage';
 import { formatPitch, type SpelledPitch } from './music/pitch';
-import { defaultTuning, instrumentShape, isFretted, malletOctaves, midiPitch, notePads, playKeys, shapeNames, stringVoices, sweptStrings, violinTuning, virtualFrets, virtualInstrumentIds, type ExtraInstrument, type VirtualInstrument } from './music/virtual-instruments';
+import { defaultTuning, instrumentShape, isFretted, malletOctaves, midiPitch, notePads, playKeys, shapeNames, stringVoices, violinTuning, virtualInstrumentIds, type ExtraInstrument, type VirtualInstrument } from './music/virtual-instruments';
 import './virtual-instruments.css';
 
 type Played = InstrumentVoice & { position?: StringPosition };
 type Session = {
-  strike: (voices: readonly Played[]) => void;
+  strike: (voices: readonly Played[], playback?: PlaybackInstrument) => void;
+  prepare: (instrument: PlaybackInstrument, pitches: readonly SpelledPitch[]) => void;
   stop: () => void;
   resume: () => void;
   active: ReadonlySet<string>;
@@ -26,36 +29,44 @@ const text = {
     instruments: instrumentLabels.en,
     sounds: { acoustic: 'Steel strings', electric: 'Clean electric', ukulele: 'Tenor ukulele', bass: 'Four-string electric', violin: 'Bowed violin', glockenspiel: 'Metal bars', xylophone: 'Wooden bars' },
     tunings: { standard: 'Standard', dropD: 'Drop D', highG: 'High G', lowG: 'Low G', bassStandard: 'Standard' },
-    selector: 'Choose instrument', fretboard: 'Playable fretboard', strings: 'Play the strings', strike: 'Play', mute: 'Muted',
+    selector: 'Choose instrument', fretboard: 'Playable fretboard', strings: 'Play the strings', strike: 'Play',
     strumHint: 'Drag through the strings or tap one to pluck it.',
     noteHint: 'Press a pad to play. The letters above the notes are keyboard shortcuts.',
     bowHint: 'Choose a string, then play an open note or a higher position.',
-    down: 'Downstroke', up: 'Upstroke', arpeggio: 'Arpeggio', shape: 'Chord shapes', open: 'Open', custom: 'Custom',
-    fretHelp: 'Tap a fret to sound it and set that string for your next strum.',
+    down: 'Downstroke', up: 'Upstroke', arpeggio: 'Arpeggio', shape: 'Chord shapes', open: 'Open',
     tuning: 'Tuning', capo: 'Capo', noCapo: 'None', range: 'Frets', flip: 'Left-handed',
     played: 'Last note', none: '—', wake: 'Tap to start sound', demo: 'Play demo', stop: 'Stop sound', volume: 'Volume',
     keyboard: 'Keyboard shortcuts', numberKeys: '1–6 play strings. Q–O selects the labeled chord shapes. J/K strum. L arpeggiates. Esc stops.',
     noteKeys: 'A W S E D F T G Y H U J K play semitones. Esc stops.',
     register: 'Octave', violinString: 'Bow string', pads: 'Playable notes', error: 'Audio could not load. Try playing again.',
-    credits: 'Photo and audio credits', fretUnit: 'frets',
+    credits: 'Artwork and audio credits', fretUnit: 'frets',
+    modes: { chord: 'Chords', solo: 'Solo' }, view: { whole: 'Full guitar', neck: 'Fret zoom', strings: 'String zoom' },
+    models: { steel: 'Steel string', nylon: 'Nylon string', 'single-coil': 'Single coil', humbucker: 'Humbucker', electric: 'Ibanez RG', bass: 'Four-string', ukulele: 'Tenor' },
+    model: 'Model', views: 'Guitar view', mode: 'Play mode', auto: 'Strum on chord change', grid: 'Accessible fretboard',
+    chordInstruction: 'Pick a chord and brush across the strings.', soloInstruction: 'Tap frets to play a melody.',
+    prev: 'Previous position', next: 'Next position', reset: 'Clear fingering',
   },
   'zh-CN': {
     lead: '扫个和弦，弹一段旋律，或换件乐器听同一组音。',
     instruments: instrumentLabels['zh-CN'],
     sounds: { acoustic: '钢弦木吉他', electric: '电吉他清音', ukulele: 'Tenor 尤克里里', bass: '四弦电贝斯', violin: '弓弦录音', glockenspiel: '金属音条', xylophone: '木制音条' },
     tunings: { standard: '标准调弦', dropD: 'Drop D', highG: '高 G', lowG: '低 G', bassStandard: '标准调弦' },
-    selector: '选择乐器', fretboard: '演奏指板', strings: '琴弦演奏区', strike: '弹奏', mute: '闷弦',
+    selector: '选择乐器', fretboard: '演奏指板', strings: '琴弦演奏区', strike: '弹奏',
     strumHint: '滑过几根弦可以扫弦，也可以单点拨弦。',
     noteHint: '点按音垫演奏。音名上方是相应的电脑按键。',
     bowHint: '先选一根弦，再拉空弦或更高的位置。',
-    down: '下扫', up: '上扫', arpeggio: '分解', shape: '和弦指法', open: '空弦', custom: '自定义',
-    fretHelp: '点弦品会发声，并保留这个位置供下一次拨弦。',
+    down: '下扫', up: '上扫', arpeggio: '分解', shape: '和弦指法', open: '空弦',
     tuning: '调弦', capo: '变调夹', noCapo: '不夹', range: '品位', flip: '左手指板',
     played: '刚弹的音', none: '—', wake: '点一下开始弹', demo: '试听示范', stop: '止音', volume: '音量',
     keyboard: '键盘快捷键', numberKeys: '数字 1–6 拨对应弦，Q 到 O 选对应指法，J／K 扫弦，L 分解，Esc 止音。',
     noteKeys: 'A W S E D F T G Y H U J K 依次弹半音，Esc 止音。',
     register: '八度', violinString: '选弦', pads: '音符演奏区', error: '音频未能加载，可重试播放。',
-    credits: '图片与录音来源', fretUnit: '品',
+    credits: '图片和录音来源', fretUnit: '品',
+    modes: { chord: '和弦', solo: '独奏' }, view: { whole: '整琴', neck: '放大琴颈', strings: '放大琴弦' },
+    models: { steel: '钢弦', nylon: '尼龙弦', 'single-coil': '单线圈', humbucker: '双线圈', electric: 'Ibanez RG', bass: '四弦', ukulele: 'Tenor' },
+    model: '琴型', views: '琴面视图', mode: '演奏模式', auto: '切换和弦即扫弦', grid: '键盘／大触点指板',
+    chordInstruction: '先选和弦，再滑过琴弦。', soloInstruction: '直接点琴面上的弦品弹奏。',
+    prev: '上一把位', next: '下一把位', reset: '清除指法',
   },
 };
 
@@ -93,54 +104,82 @@ function FrettedInstrument({ instrument, locale, siteRoot, session }: {
   instrument: Instrument; locale: Locale; siteRoot: string; session: Session;
 }) {
   const copy = text[locale];
-  const maxFret = virtualFrets[instrument];
+  const scenes = guitarScenes[instrument];
+  const [sceneIndex, setSceneIndex] = useState(0);
+  const [mode, setMode] = useState<'chord' | 'solo'>(instrument === 'bass' ? 'solo' : 'chord');
+  const [view, setView] = useState<GuitarView>('whole');
+  const [portrait, setPortrait] = useState(() => matchMedia('(max-width: 640px)').matches);
+  const [autoStrum, setAutoStrum] = useState(false);
   const [tuningId, setTuningId] = useState(defaultTuning(instrument));
   const [capo, setCapo] = useState(0);
   const [firstFret, setFirstFret] = useState(0);
   const [leftHanded, setLeftHanded] = useState(false);
   const [chosen, setChosen] = useState('open');
   const [frets, setFrets] = useState(() => instrumentShape(instrument, 'open', tuningId, 0));
-  const pointers = useRef(new Map<number, number>());
+  const scene = scenes[sceneIndex];
+  const maxFret = scene.frets.length;
+  const playback = scene.id === 'nylon' ? 'nylon' : instrument;
   const tuning = tuningsFor(instrument)[tuningId]!;
   const strings = tuning.map((_, index) => tuning.length - index);
   const pitches = useMemo(() => new Map(fretboardNotes(tuning, maxFret, capo).map(note => [positionKey(note), note.pitch])), [tuning, maxFret, capo]);
-  const values = new Map(stringVoices(tuning, frets, strings, capo).map(note => [note.string, note]));
-  const marks = new Set([...values.values()].map(positionKey));
-  const pages = maxFret > 20 ? [0, 6, 12, 16] : [0, 6, 12];
+  const held = new Map(stringVoices(tuning, frets, strings, capo).map(note => [note.string, note]));
+  const marks = new Set([...held.values()].map(positionKey));
+  const step = portrait ? 4 : 6;
+  const first = Math.min(Math.max(capo, firstFret), maxFret);
+  const last = Math.min(maxFret, first + step - 1);
   const shapes = shapeNames(instrument);
   const shapeKeys = 'qwertyuio';
-  const radioShape = (name: string) => name === 'open' ? copy.open : name;
-  const lastFret = Math.min(maxFret, firstFret + 8);
 
-  function selectShape(next: string, nextTuning = tuningId, nextCapo = capo) {
-    const shape = instrumentShape(instrument, next, nextTuning, nextCapo);
-    session.stop();
-    setChosen(next);
-    setFrets(shape);
-    setFirstFret(nextCapo >= 10 ? 12 : nextCapo > 5 ? 6 : 0);
+  useEffect(() => {
+    const query = matchMedia('(max-width: 640px)');
+    const change = () => setPortrait(query.matches);
+    query.addEventListener('change', change);
+    return () => query.removeEventListener('change', change);
+  }, []);
+
+  function playStrings(order: readonly number[], gap = .016, shape = frets) {
+    const notes = stringVoices(tuning, shape, order, capo);
+    const level = notes.length > 1 && gap < .04 ? .47 : .67;
+    session.strike(notes.map((note, index) => ({ pitch: note.pitch, position: note, key: String(note.string), offset: index * gap, level })), playback);
   }
 
-  function playStrings(order: readonly number[], gap = .016) {
-    const notes = stringVoices(tuning, frets, order, capo);
-    const level = notes.length > 1 && gap < .04 ? .47 : .67;
-    session.strike(notes.map((note, index) => ({ pitch: note.pitch, position: note, key: String(note.string), offset: index * gap, level })));
+  function selectShape(next: string, nextTuning = tuningId, nextCapo = capo, sound = false) {
+    const shape = instrumentShape(instrument, next, nextTuning, nextCapo);
+    if (sound) {
+      session.stop();
+      session.prepare(playback, stringVoices(tuning, shape, strings, nextCapo).map(note => note.pitch));
+    }
+    setChosen(next);
+    setFrets(shape);
+    setFirstFret(nextCapo);
+    if (sound && autoStrum) playStrings(strings, .016, shape);
+  }
+
+  function changeMode(next: 'chord' | 'solo') {
+    if (next === mode) return;
+    session.stop();
+    selectShape('open');
+    setMode(next);
+    if (next === 'solo' && (view === 'strings' || portrait)) setView('neck');
   }
 
   function press(position: StringPosition, pitch: SpelledPitch) {
-    setChosen('custom');
-    setFrets(current => current.map((fret, index) => index === tuning.length - position.string ? position.fret : fret));
-    session.strike([{ key: String(position.string), position, pitch }]);
+    if (mode === 'chord') {
+      setChosen('custom');
+      setFrets(current => current.map((fret, index) => index === tuning.length - position.string ? position.fret : fret));
+    }
+    session.strike([{ key: String(position.string), position, pitch }], playback);
   }
 
   function playDemo() {
     session.stop();
-    const sequence = instrument === 'bass' || instrument === 'ukulele'
+    const sequence = tuning.length === 4
       ? [[4, 0], [4, 2], [3, 0], [3, 2], [2, 0], [3, 2], [4, 0]] : [[6, 0], [5, 2], [4, 2], [3, 0], [2, 0], [3, 0], [6, 0]];
     session.strike(sequence.flatMap(([string, fret], index) => {
       const position = { string, fret: fret + capo };
       const pitch = pitches.get(positionKey(position));
       return pitch ? [{ key: String(string), pitch, position, offset: index * .235 }] : [];
-    }));
+    }), playback);
   }
 
   usePlayerKeys(key => {
@@ -148,94 +187,100 @@ function FrettedInstrument({ instrument, locale, siteRoot, session }: {
     if (key === 'j') { playStrings(strings); return true; }
     if (key === 'k') { playStrings([...strings].reverse()); return true; }
     if (key === 'l') { playStrings(strings, .115); return true; }
-    const shape = instrument === 'bass' ? undefined : shapes[shapeKeys.indexOf(key)];
-    if (shape) { selectShape(shape); return true; }
+    const shape = mode === 'chord' && instrument !== 'bass' ? shapes[shapeKeys.indexOf(key)] : undefined;
+    if (shape) { selectShape(shape, tuningId, capo, true); return true; }
     if (/^[1-6]$/.test(key) && Number(key) <= tuning.length) { playStrings([Number(key)]); return true; }
     return false;
   });
 
-  function crossStrings(event: PointerEvent<HTMLDivElement>, start: boolean) {
-    const track = event.currentTarget;
-    if (start) {
-      if (event.button !== 0) return;
-      track.setPointerCapture(event.pointerId);
-    } else if (!pointers.current.has(event.pointerId)) return;
-    const bounds = track.getBoundingClientRect();
-    const index = Math.min(strings.length - 1, Math.max(0, Math.floor((event.clientY - bounds.top) / bounds.height * strings.length)));
-    const string = strings[index];
-    const crossed = sweptStrings(start ? null : pointers.current.get(event.pointerId)!, string);
-    pointers.current.set(event.pointerId, string);
-    if (crossed.length) playStrings(crossed, .011);
-  }
+  const model = copy.models[scene.id];
+  const title = copy.instruments[instrument];
+  const selection = session.last?.position ?? null;
 
-  const shownSelection = session.last?.position ?? null;
   return <>
-    <div className="virtual-deck">
-      <InstrumentStage instrument={instrument} locale={locale} siteRoot={siteRoot} session={session}
-        detail={`${copy.tunings[tuningId]} · ${maxFret} ${copy.fretUnit}`} onStart={() => {
-          session.stop();
-          const first = values.keys().next().value;
-          if (first !== undefined) playStrings([first]);
-        }}>
-        <div className="virtual-strings" role="group" aria-label={copy.strings}
-          onPointerDown={event => crossStrings(event, true)} onPointerMove={event => crossStrings(event, false)}
-          onLostPointerCapture={event => pointers.current.delete(event.pointerId)}
-          onPointerUp={event => { pointers.current.delete(event.pointerId); session.resume(); }}
-          onClick={session.resume}
-          onPointerCancel={event => pointers.current.delete(event.pointerId)}>
-          {strings.map(string => {
-            const note = values.get(string);
-            return <button type="button" key={string} className="virtual-string" data-sounding={session.active.has(String(string))}
-              data-muted={!note} aria-label={`${copy.strike} · ${stringName(string, locale)} · ${note ? formatPitch(note.pitch) : copy.mute}`}
-              title={note ? fretName(note.fret, capo, locale) : copy.mute}
-              onClick={event => { if (event.detail === 0) playStrings([string]); }}>
-              <span className="virtual-string-number">{string}</span><b>{note ? formatPitch(note.pitch) : '×'}</b><i aria-hidden="true" />
-            </button>;
-          })}
+    <section className="guitar-stage" data-instrument={instrument} data-model={scene.id} aria-label={title}>
+      <header className="guitar-stage-header">
+        <div>
+          <h2>{title}</h2>
+          <p>{model} <span>·</span> {maxFret} {copy.fretUnit} <span>·</span> {copy.tunings[tuningId]}</p>
         </div>
-      </InstrumentStage>
-      <section className="virtual-controls" aria-label={copy.strings}>
-        <header><h2>{copy.strings}</h2><p>{copy.strumHint}</p></header>
-        {instrument !== 'bass' && <div className="virtual-shapes" aria-label={copy.shape} role="group">
-          {shapes.map((name, index) => <button key={name} type="button" aria-pressed={chosen === name} aria-keyshortcuts={shapeKeys[index].toUpperCase()} onClick={() => selectShape(name)}>{radioShape(name)}<kbd aria-hidden="true">{shapeKeys[index].toUpperCase()}</kbd></button>)}
-          {chosen === 'custom' && <span className="virtual-custom">{copy.custom}</span>}
-        </div>}
-        <div className="virtual-strokes">
-          <button type="button" onClick={() => playStrings(strings)}><Icon path={mdiArrowDown} size={.8} />{copy.down}<kbd>J</kbd></button>
-          <button type="button" onClick={() => playStrings([...strings].reverse())}><Icon path={mdiArrowUp} size={.8} />{copy.up}<kbd>K</kbd></button>
-          <button type="button" onClick={() => playStrings(strings, .115)}><Icon path={mdiMusicNote} size={.8} />{copy.arpeggio}<kbd>L</kbd></button>
+        <div className="guitar-stage-note"><span>{copy.played}</span><output aria-live="off">{session.last ? formatPitch(session.last.pitch) : copy.none}</output></div>
+      </header>
+      <div className="guitar-stage-view">
+        <div className="guitar-segments" role="group" aria-label={copy.views}>
+          {(['whole', 'neck', 'strings'] as const).map(item => <button key={item} type="button" aria-pressed={view === item} onClick={() => setView(item)}>{copy.view[item]}</button>)}
         </div>
-        <div className="virtual-transport">
-          <button type="button" className="virtual-primary" onClick={playDemo}><Icon path={mdiPlay} size={.85} />{copy.demo}</button>
-          <button type="button" onClick={session.stop}><Icon path={mdiStop} size={.8} />{copy.stop}</button>
+        {!session.ready && <button className="virtual-first-touch guitar-unlock" type="button" onClick={() => {
+          session.prepare(playback, [...held.values()].map(note => note.pitch));
+          const firstString = held.keys().next().value;
+          if (firstString !== undefined) playStrings([firstString]);
+        }}>{copy.wake}</button>}
+      </div>
+      {view === 'neck' && <div className="guitar-position" aria-label={copy.range}>
+        <button type="button" aria-label={copy.prev} disabled={first <= capo} onClick={() => setFirstFret(Math.max(capo, first - step))}>‹</button>
+        <span>{first}–{last} {copy.fretUnit}</span>
+        <button type="button" aria-label={copy.next} disabled={last >= maxFret} onClick={() => setFirstFret(first + step)}>›</button>
+      </div>}
+      <GuitarStage scene={scene} view={view} portrait={portrait} mirror={leftHanded} count={tuning.length} capo={capo}
+        first={first} last={last} locale={locale} title={title} siteRoot={siteRoot} pitches={pitches}
+        held={held} current={selection} showShape={mode === 'chord'} active={session.active} onFret={press} onSweep={order => playStrings(order, .011)} onResume={session.resume} />
+      <div className="guitar-stage-foot">
+        <p>{view === 'strings' ? copy.strumHint : mode === 'solo' ? copy.soloInstruction : copy.chordInstruction}</p>
+        <div className="guitar-segments" role="group" aria-label={copy.mode}>
+          {(['chord', 'solo'] as const).map(item => <button key={item} type="button" aria-pressed={mode === item} onClick={() => changeMode(item)}>{copy.modes[item]}</button>)}
         </div>
-      </section>
-    </div>
-    <section className="virtual-neck" aria-label={copy.fretboard}>
-      <header>
-        <div><h2>{copy.fretboard}</h2><p>{copy.fretHelp}</p></div>
+      </div>
+      {mode === 'chord' && instrument !== 'bass' && <div className="guitar-console-row guitar-chord-row">
+        <div className="virtual-shapes" aria-label={copy.shape} role="group">
+          {shapes.map((name, index) => <button key={name} type="button" aria-pressed={chosen === name}
+            aria-keyshortcuts={shapeKeys[index].toUpperCase()} onClick={() => selectShape(name, tuningId, capo, true)}>
+            {name === 'open' ? copy.open : name}<kbd aria-hidden="true">{shapeKeys[index].toUpperCase()}</kbd>
+          </button>)}
+          {chosen === 'custom' && <button type="button" onClick={() => selectShape('open')}>{copy.reset}</button>}
+        </div>
+        <label className="guitar-check"><input type="checkbox" checked={autoStrum} onChange={event => setAutoStrum(event.target.checked)} />{copy.auto}</label>
+      </div>}
+    </section>
+    <section className="guitar-console" aria-label={copy.strings}>
+      <div className="guitar-console-row">
         <div className="virtual-settings">
-          <label>{copy.tuning}<select value={tuningId} onChange={event => {
+          {scenes.length > 1 && <label>{copy.model}<select aria-label={copy.model} value={sceneIndex} onChange={event => {
+            session.stop();
+            setSceneIndex(Number(event.target.value));
+            selectShape(chosen === 'custom' ? 'open' : chosen);
+          }}>
+            {scenes.map((item, index) => <option key={item.id} value={index}>{copy.models[item.id]}{item.id === 'electric' ? '' : ` · ${item.frets.length}`}</option>)}
+          </select></label>}
+          <label>{copy.tuning}<select aria-label={copy.tuning} value={tuningId} onChange={event => {
             const next = event.target.value as TuningId;
+            session.stop();
             setTuningId(next);
             selectShape(chosen === 'custom' ? 'open' : chosen, next);
           }}>
             {(Object.keys(tuningsFor(instrument)) as TuningId[]).map(option => <option key={option} value={option}>{copy.tunings[option]}</option>)}
           </select></label>
-          {instruments[instrument].supportsCapo && <label>{copy.capo}<select value={capo} onChange={event => {
+          {instruments[instrument].supportsCapo && <label>{copy.capo}<select aria-label={copy.capo} value={capo} onChange={event => {
             const next = Number(event.target.value);
+            session.stop();
             setCapo(next);
             selectShape(chosen === 'custom' ? 'open' : chosen, tuningId, next);
           }}><option value={0}>{copy.noCapo}</option>{Array.from({ length: 12 }, (_, index) => index + 1).map(fret => <option key={fret} value={fret}>{fret}</option>)}</select></label>}
-          <label>{copy.range}<select value={firstFret} onChange={event => setFirstFret(Number(event.target.value))}>
-            {pages.map(first => <option key={first} value={first} disabled={first + 8 < capo}>{first}–{Math.min(maxFret, first + 8)}</option>)}
-          </select></label>
-          <label className="virtual-check"><input type="checkbox" checked={leftHanded} onChange={event => setLeftHanded(event.target.checked)} />{copy.flip}</label>
+          <label className="guitar-check"><input type="checkbox" checked={leftHanded} onChange={event => setLeftHanded(event.target.checked)} />{copy.flip}</label>
         </div>
-      </header>
-      <FretboardGrid locale={locale} title={copy.fretboard} instrument={instrument} fretCount={maxFret}
-        stringCount={tuning.length} firstFret={firstFret} lastFret={lastFret} capo={capo} pitches={pitches} leftHanded={leftHanded}
-        selection={shownSelection} matchKeys={marks} onSelect={press} />
+        <div className="virtual-transport guitar-transport">
+          <button type="button" onClick={() => playStrings(strings)}><Icon path={mdiArrowDown} size={.72} />{copy.down}<kbd>J</kbd></button>
+          <button type="button" onClick={() => playStrings([...strings].reverse())}><Icon path={mdiArrowUp} size={.72} />{copy.up}<kbd>K</kbd></button>
+          <button type="button" onClick={() => playStrings(strings, .115)}><Icon path={mdiMusicNote} size={.72} />{copy.arpeggio}<kbd>L</kbd></button>
+          <button type="button" onClick={playDemo}><Icon path={mdiPlay} size={.75} />{copy.demo}</button>
+          <button type="button" onClick={session.stop}><Icon path={mdiStop} size={.72} />{copy.stop}</button>
+        </div>
+      </div>
+      <details className="guitar-grid">
+        <summary>{copy.grid}</summary>
+        <FretboardGrid locale={locale} title={copy.fretboard} instrument={instrument} fretCount={maxFret}
+          stringCount={tuning.length} firstFret={capo} lastFret={maxFret} capo={capo} pitches={pitches} leftHanded={leftHanded}
+          selection={selection} matchKeys={marks} onSelect={press} />
+      </details>
     </section>
   </>;
 }
@@ -342,10 +387,10 @@ export default function VirtualInstruments({ locale, title, siteRoot }: { locale
     };
   }, [player]);
 
-  function strike(voices: readonly Played[]) {
+  function strike(voices: readonly Played[], playback: PlaybackInstrument = instrument) {
     const token = epoch.current;
     setError(false);
-    void player.play(instrument, voices, note => {
+    void player.play(playback, voices, note => {
       setLast(note);
       setReady(true);
       setActive(current => new Set([...current, note.key]));
@@ -357,7 +402,7 @@ export default function VirtualInstruments({ locale, title, siteRoot }: { locale
     }).catch(() => { if (token === epoch.current) setError(true); });
   }
 
-  const session = { strike, stop, resume: player.resume, last, active, ready };
+  const session = { strike, prepare: player.prepare, stop, resume: player.resume, last, active, ready };
   return <main className="site-width virtual-tools" id="main-content" tabIndex={-1}>
     <header className="virtual-heading">
       <div><h1>{title}</h1><p>{copy.lead}</p></div>
