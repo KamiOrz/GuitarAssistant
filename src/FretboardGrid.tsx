@@ -41,6 +41,7 @@ interface FretboardGridProps {
   selection: StringPosition | null;
   matchKeys?: ReadonlySet<string>;
   leftHanded?: boolean;
+  showInlays?: boolean;
   showNotes?: boolean;
   hidePitch?: boolean;
   marks?: ReadonlyMap<string, FretboardMark>;
@@ -50,7 +51,7 @@ interface FretboardGridProps {
 
 export function FretboardGrid({
   locale, title, instrument, fretCount, firstFret = 0, lastFret, stringCount, capo, pitches,
-  selection, matchKeys, leftHanded = false, showNotes = false, hidePitch = false, marks, boardRef, onSelect,
+  selection, matchKeys, leftHanded = false, showInlays = true, showNotes = false, hidePitch = false, marks, boardRef, onSelect,
 }: FretboardGridProps) {
   const copy = labels[locale];
   const fallbackRef = useRef<HTMLDivElement>(null);
@@ -58,7 +59,7 @@ export function FretboardGrid({
   const [focusPosition, setFocusPosition] = useState<StringPosition | null>(null);
   const strings = Array.from({ length: stringCount }, (_, index) => index + 1);
   const frets = Array.from({ length: lastFret - firstFret + 1 }, (_, index) => leftHanded ? lastFret - index : firstFret + index);
-  const fretInlays = new Map(frets.map((fret) => [fret, fretInlayCount(instrument, fretCount, fret)]));
+  const fretInlays = new Map(frets.map((fret) => [fret, showInlays ? fretInlayCount(instrument, fretCount, fret) : 0]));
   const centerGap = stringCount / 2;
   const selectedKey = selection ? positionKey(selection) : null;
   const isPlayable = (position: StringPosition) => {

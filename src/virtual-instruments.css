@@ -1,6 +1,5 @@
 .virtual-tools {
   --virtual-line: #3a342c;
-  --virtual-panel: #181716;
   --virtual-raised: #22201d;
   padding-block: clamp(27px, 4vw, 48px) 43px;
   display: grid;
@@ -8,7 +7,7 @@
 }
 .virtual-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px 22px; flex-wrap: wrap; }
 .virtual-heading h1 { font-size: clamp(2.25rem, 5vw, 4rem); }
-.virtual-heading p, .virtual-controls p, .virtual-neck header p { margin: 8px 0 0; color: var(--muted); font-size: .92rem; }
+.virtual-heading p { margin: 8px 0 0; color: var(--muted); font-size: .92rem; }
 .virtual-volume { display: inline-flex; align-items: center; gap: 9px; border: 1px solid var(--virtual-line); border-radius: 7px; padding: 8px 11px; color: var(--gold); }
 .virtual-volume input { margin: 0; width: clamp(72px, 13vw, 118px); accent-color: var(--gold); cursor: pointer; }
 .virtual-tabs, .virtual-shapes, .virtual-settings, .virtual-transport { display: flex; flex-wrap: wrap; align-items: end; gap: 7px; }
@@ -25,63 +24,12 @@
 }
 .virtual-tools button { cursor: pointer; }
 .virtual-tools button:not(:disabled):hover, .virtual-settings select:hover { border-color: var(--gold); }
-.virtual-tabs button[aria-pressed='true'], .virtual-shapes button[aria-pressed='true'], .virtual-tools .virtual-primary {
+.virtual-tabs button[aria-pressed='true'], .virtual-shapes button[aria-pressed='true'] {
   background: var(--gold);
   color: var(--gold-ink);
   border-color: var(--gold);
   font-weight: var(--weight-action);
 }
-.virtual-deck { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(240px, 1fr); gap: 12px; }
-.virtual-stage {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  align-items: center;
-  grid-template-columns: minmax(132px, .76fr) minmax(0, 1.42fr);
-  padding: 21px;
-  overflow: hidden;
-  min-width: 0;
-  min-height: 318px;
-  border: 1px solid var(--virtual-line);
-  border-radius: 10px;
-  background: #191612;
-}
-.virtual-stage::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: linear-gradient(90deg, #151411 0%, #151411f5 24%, #15141194 46%, #19151018 74%, #1a130e35 100%);
-  pointer-events: none;
-}
-.virtual-photo-frame {
-  position: absolute;
-  z-index: -2;
-  inset: 0 0 0 auto;
-  width: 80%;
-  height: 100%;
-  overflow: hidden;
-  container-type: size;
-}
-.virtual-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  user-select: none;
-  pointer-events: none;
-}
-.virtual-stage[data-instrument='violin'] .virtual-photo-frame { width: 64%; }
-.virtual-stage[data-instrument='violin'] .virtual-photo { object-position: 52% 75%; }
-.virtual-stage[data-instrument='glockenspiel'] .virtual-photo { object-position: 62% 55%; }
-.virtual-stage[data-instrument='xylophone'] .virtual-photo { object-position: 69% 50%; }
-.virtual-stage-info { align-self: center; min-width: 0; padding-right: 10px; }
-.virtual-timbre { color: var(--gold); margin: 0 0 8px; font-size: .79rem; font-weight: var(--weight-action); }
-.virtual-stage-info h2 { margin: 0; font-size: clamp(1.45rem, 3vw, 2.5rem); font-weight: var(--weight-title); line-height: 1.04; overflow-wrap: anywhere; }
-.virtual-stage-detail { margin: 10px 0 0; color: #e1d8c9; font-size: .84rem; }
-.virtual-note-display { display: grid; gap: 6px; margin-top: 32px; color: #e7d8be; }
-.virtual-note-display span { font-size: .73rem; }
-.virtual-note-display strong { font-size: clamp(1.85rem, 3.5vw, 2.5rem); line-height: 1; letter-spacing: -.06em; font-weight: var(--weight-title); font-variant-numeric: tabular-nums; }
 .virtual-tools button.virtual-first-touch { display: none; }
 @media (pointer: coarse) {
   .virtual-tools button.virtual-first-touch {
@@ -96,72 +44,25 @@
     font-size: .76rem;
   }
 }
-.virtual-controls, .virtual-neck {
-  display: grid;
-  gap: 14px;
-  min-width: 0;
-  background: var(--virtual-panel);
-  border: 1px solid var(--virtual-line);
-  border-radius: 10px;
-  padding: 16px;
-}
-.virtual-controls { align-content: start; }
-.virtual-controls h2, .virtual-neck h2 { margin: 0; font-size: 1.04rem; font-weight: var(--weight-action); }
-.virtual-controls header p { margin-top: 4px; line-height: 1.45; }
 .virtual-shapes button { display: inline-flex; align-items: center; gap: 6px; min-width: 42px; min-height: 38px; padding-inline: 9px; }
 .virtual-shapes button[aria-pressed="true"] kbd { border-color: #7b684d; color: var(--gold-ink); }
 .virtual-tools kbd { padding: 2px 5px; border: 1px solid #6b5e4d; border-radius: 3px; color: #d3bea1; font: inherit; font-size: .7rem; }
 .virtual-transport button { display: inline-flex; align-items: center; gap: 5px; }
-.virtual-neck > header { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 12px; }
 .virtual-settings label { color: var(--muted); display: grid; gap: 5px; font-size: .78rem; }
 .virtual-settings select { width: 100%; padding-inline: 7px; min-width: 70px; }
 .guitar-grid .interactive-neck td { background-color: #31241b; }
 .guitar-grid .interactive-neck button[data-position] { padding: 0; width: 100%; border: 0; background: transparent; min-height: 44px; }
 .guitar-grid .interactive-neck button[data-position]:focus-visible { outline-offset: -4px; }
-.virtual-pads { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 5px; padding-top: 6px; }
-.virtual-tools .virtual-pads button {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  align-content: end;
-  padding: 12px 3px 11px;
-  min-height: 88px;
-  gap: 9px;
-  background: #293035;
-  border-color: #465057;
-  border-bottom-width: 3px;
-  border-radius: 5px;
-  touch-action: manipulation;
-}
-.virtual-pads button span { font-variant-numeric: tabular-nums; font-size: .8rem; }
-.virtual-pads button kbd { border-color: #ffffff40; color: #ddd7cb; }
-.virtual-pad-section[data-instrument='xylophone'] .virtual-pads button { background: #3d261a; border-color: #674d37; }
-.virtual-pad-section[data-instrument='violin'] .virtual-pads button { background: #30271d; border-color: #574836; }
-.virtual-pads button[data-accidental='true'] { filter: brightness(.73); }
-.virtual-tools .virtual-pads button[data-sounding='true'] { filter: none; background: var(--gold); color: var(--gold-ink); border-color: #f4d59a; }
-.virtual-tools .virtual-pads button[data-sounding='true'] kbd { color: var(--gold-ink); border-color: #7b684d; }
-.virtual-pads button:disabled { opacity: .28; cursor: default; }
 .virtual-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: start; color: var(--muted); font-size: .85rem; }
 .virtual-footer summary { cursor: pointer; }
 .virtual-footer a { color: var(--gold); }
 .virtual-footer p, .virtual-error { margin: 8px 0 0; }
 .virtual-error { color: #ffa88c; }
 @media (max-width: 765px) {
-  .virtual-deck { grid-template-columns: minmax(0, 1fr); }
   .guitar-transport kbd, .virtual-shapes kbd { display: none; }
-  .virtual-stage { grid-template-columns: minmax(109px, .72fr) minmax(0, 1fr); }
-  .virtual-pads { grid-template-columns: repeat(7, minmax(0, 1fr)); }
-  .virtual-tools .virtual-pads button { min-height: 67px; }
 }
 @media (max-width: 420px) {
-  .virtual-stage { padding: 11px; }
-  .virtual-tools .virtual-pads { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .virtual-stage-info h2 { font-size: 1.35rem; }
-  .virtual-note-display { margin-top: 19px; }
   .virtual-settings { gap: 5px; }
-}
-@media (max-width: 360px) {
-  .virtual-tools .virtual-pads { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
 .guitar-stage, .guitar-console {

@@ -40,7 +40,7 @@ const aliases: Record<Page, string> = {
   'tab-editor': 'guitar tab tablature ascii tab write tab 六线谱 吉他谱 制谱 写谱 文本谱',
   arrangement: 'midi wav drums accompaniment arranger 节奏编排 鼓点 伴奏分轨 伴奏导出',
   'slow-loop': 'slow down looper A/B repeat tempo mp3 pitch shift audio loop 降速 减速 变速 循环播放 变调 音频循环',
-  instruments: 'virtual guitar virtual instruments virtual ukulele bass violin glockenspiel xylophone strumming 虚拟乐器 虚拟吉他 扫弦 拨弦 小提琴 钟琴 木琴',
+  instruments: 'virtual guitar virtual instruments steel string classical guitar nylon electric guitar bass strumming 虚拟乐器 虚拟吉他 钢弦 古典吉他 尼龙弦 扫弦 拨弦',
   offline: 'offline PWA download cache install 断网 无网 缓存 离线包 安装',
   recording: 'record mic wav input compare audio microphone 录音器 录琴 录一遍 对齐音频 两段对照 麦克风录音',
 };
@@ -70,7 +70,8 @@ const sections = new Map((Object.entries(moreSections) as [MoreSection, readonly
 const instrumentMatches = Object.entries(instrumentLabels.en).flatMap(([id, name]) => {
   const key = id as keyof typeof instrumentLabels.en;
   const chinese = instrumentLabels['zh-CN'][key];
-  const exact = id === 'violin' || id === 'glockenspiel' || id === 'xylophone' ? [name, chinese] : [];
+  const exact = id === 'classical' ? [name, chinese, 'nylon guitar', 'nylon-string guitar', '尼龙弦吉他']
+    : id === 'acoustic' ? ['virtual acoustic guitar', '虚拟木吉他'] : [];
   return [...exact, `virtual ${name}`, `虚拟${chinese}`].map(alias => ({ key, alias: words(alias) }));
 });
 

@@ -1,18 +1,8 @@
 import { createSampleLoader } from './note-player.ts';
 import { formatPitch, parsePitch, pitchFrequency, semitoneIndex, type SpelledPitch } from './pitch.ts';
-import { isFretted, type ExtraInstrument, type VirtualInstrument } from './virtual-instruments.ts';
+import type { VirtualInstrument } from './virtual-instruments.ts';
 
-export type PlaybackInstrument = VirtualInstrument | 'nylon';
-type RecordedInstrument = ExtraInstrument | 'nylon';
-
-const recordings: Record<RecordedInstrument, readonly string[]> = {
-  nylon: ['D2', 'E2', 'A2', 'D3', 'G3', 'B3', 'E4', 'A4', 'D5', 'G5', 'A5'],
-  violin: ['G3', 'C4', 'E4', 'A4', 'C5', 'E5', 'A5', 'C6', 'E6'],
-  glockenspiel: ['G5', 'C6', 'G6', 'C7', 'G7', 'C8'],
-  xylophone: ['G4', 'C5', 'G5', 'C6', 'G6', 'C7', 'G7', 'C8'],
-};
-const banks = Object.fromEntries(Object.entries(recordings).map(([instrument, notes]) =>
-  [instrument, notes.map(note => parsePitch(note)!)])) as Record<RecordedInstrument, SpelledPitch[]>;
+const nylonBank = ['D2', 'E2', 'A2', 'D3', 'G3', 'B3', 'E4', 'A4', 'D5', 'G5', 'A5'].map(note => parsePitch(note)!);
 
 export type InstrumentVoice = { pitch: SpelledPitch; key: string; offset?: number; level?: number; };
 type VoiceNode = { source: AudioBufferSourceNode; gain: GainNode; at: number; ends: number; key: string };
@@ -39,12 +29,12 @@ export function createInstrumentPlayer(siteRoot: string) {
     return context;
   }
 
-  async function sample(audio: AudioContext, instrument: PlaybackInstrument, pitch: SpelledPitch) {
-    if (instrument !== 'nylon' && isFretted(instrument)) return strings.prepare(audio, pitch, instrument);
+  async function sample(audio: AudioContext, instrument: VirtualInstrument, pitch: SpelledPitch) {
+    if (instrument !== 'classical') return strings.prepare(audio, pitch, instrument);
     const midi = semitoneIndex(pitch);
-    const original = banks[instrument].reduce((closest, candidate) =>
+    const original = nylonBank.reduce((closest, candidate) =>
       Math.abs(semitoneIndex(candidate) - midi) < Math.abs(semitoneIndex(closest) - midi) ? candidate : closest);
-    const key = `${instrument}-${formatPitch(original)}`;
+    const key = `nylon-${formatPitch(original)}`;
     let cached = buffers.get(key);
     if (!cached) {
       cached = fetch(`${siteRoot}instrument-audio/${key}.mp3`).then(async response => {
@@ -65,7 +55,7 @@ export function createInstrumentPlayer(siteRoot: string) {
     voice.source.stop(voice.ends);
   }
 
-  async function play<T extends InstrumentVoice>(instrument: PlaybackInstrument, voices: readonly T[], onNote: (voice: T) => void) {
+  async function play<T extends InstrumentVoice>(instrument: VirtualInstrument, voices: readonly T[], onNote: (voice: T) => void) {
     if (!voices.length) return;
     const token = generation;
     const audio = audioContext();
@@ -84,8 +74,7 @@ export function createInstrumentPlayer(siteRoot: string) {
         fade(oldest, audio.currentTime);
         active.delete(oldest);
       }
-      const maxDuration = instrument === 'xylophone' ? .95 : instrument === 'violin' ? 1.55 : 1.7;
-      const ends = at + Math.min(maxDuration, buffer.duration / rate);
+      const ends = at + Math.min(1.7, buffer.duration / rate);
       const source = audio.createBufferSource();
       const gain = audio.createGain();
       source.buffer = buffer;
@@ -110,7 +99,7 @@ export function createInstrumentPlayer(siteRoot: string) {
     }
   }
 
-  function prepare(instrument: PlaybackInstrument, pitches: readonly SpelledPitch[]) {
+  function prepare(instrument: VirtualInstrument, pitches: readonly SpelledPitch[]) {
     const audio = audioContext();
     void Promise.allSettled(pitches.map(pitch => sample(audio, instrument, pitch)));
   }

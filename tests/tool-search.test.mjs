@@ -28,8 +28,13 @@ test('terms link to actual glossary entries and an unknown query has no results'
   assert.deepEqual(searchTools('zzyyxx', 'zh-CN'), []);
 });
 
-test('instrument aliases open the selected playable photograph and instrument', () => {
-  assert.equal(searchTools('小提琴', 'en')[0].route, 'instruments/?instrument=violin');
-  assert.equal(searchTools('glockenspiel', 'zh-CN')[0].route, 'instruments/?instrument=glockenspiel');
+test('instrument search links to the classical guitar and the other current stage entries', () => {
+  for (const term of ['古典吉他', 'classical guitar', 'nylon guitar', '尼龙弦吉他']) {
+    assert.equal(searchTools(term, 'zh-CN')[0].route, 'instruments/?instrument=classical');
+  }
+  assert.equal(searchTools('virtual acoustic guitar', 'en')[0].route, 'instruments/?instrument=acoustic');
   assert.equal(searchTools('virtual bass', 'en')[0].route, 'instruments/?instrument=bass');
+  for (const term of ['小提琴', 'glockenspiel', 'virtual ukulele', 'virtual xylophone']) {
+    assert.ok(!searchTools(term, 'en').some(result => result.route.startsWith('instruments/')));
+  }
 });

@@ -24,7 +24,7 @@
 
 Kala KA-15S 为 12 品、KA-15T 为 18 品。Fender Player II Precision Bass 为 20 品、Ibanez SR300E 为 24 品。[Kala KA-15S](https://kalabrand.com/products/ka-15s) · [Kala KA-15T](https://kalabrand.com/products/satin-mahogany-tenor) · [Fender Precision Bass](https://www.fender.com/products/player-ii-precision-bass) · [Ibanez SR300E](https://www.ibanez.com/usa/products/detail/sr300e_1p_05.html)
 
-虚拟乐器复用表中的调弦、实响和夹位计算，整琴图的实际品数按素材核对。钢弦 20 品、尼龙弦 19 品、单／双线圈电吉他各 22 品，另保留 24 品电吉他。Tenor 演奏台对应 19 品照片，四弦贝斯为 20 品。尼龙弦用独立的古典吉他实录。小提琴按 G3–D4–A4–E5 选弦，钟琴和木琴按实响定音。[虚拟乐器交互及扩展音域](VIRTUAL_INSTRUMENTS_SPEC.md)
+虚拟乐器复用表中的调弦、实响和夹位计算。钢弦木吉他 20 品，古典吉他 19 品，标准空弦从六弦到一弦同为 E2、A2、D3、G3、B3、E4，各用钢弦和尼龙弦实录。单／双线圈电吉他各 22 品，另有 24 品电吉他。四弦贝斯为 20 品。[虚拟乐器演奏台](VIRTUAL_INSTRUMENTS_SPEC.md)
 
 ## 弦、品与音高
 

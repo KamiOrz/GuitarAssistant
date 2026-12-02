@@ -47,7 +47,7 @@ for (const [index, route] of routes.entries()) {
     assert.ok(entries.has(url.pathname.slice(root.pathname.length)), `Missing build reference: ${route} → ${ref}`);
   }
 }
-for (const name of ['steel', 'nylon', 'single-coil', 'humbucker', 'electric', 'ukulele', 'bass', 'violin', 'glockenspiel', 'xylophone']) {
+for (const name of ['steel', 'nylon', 'single-coil', 'humbucker', 'electric', 'bass']) {
   assert.ok(entries.has(`instrument-photos/${name}.webp`), `Missing instrument image: ${name}`);
 }
 for (const name of ['steel', 'steel-2400', 'nylon', 'single-coil', 'humbucker', 'bass']) {
@@ -57,7 +57,7 @@ const iconManifest = JSON.parse(await readFile(join(artifact, 'guitar-assistant.
 for (const icon of iconManifest.icons) assert.ok(entries.has(icon.src.replace(/^\.\//, '')));
 for (const required of [
   'fretboard-audio/acoustic-E2.mp3', 'fretboard-audio/electric-A2.mp3', 'fretboard-audio/ukulele-G4.mp3', 'fretboard-audio/bass-B1.mp3',
-  'instrument-audio/nylon-E2.mp3', 'instrument-audio/violin-E6.mp3', 'instrument-audio/glockenspiel-C6.mp3', 'instrument-audio/xylophone-C6.mp3',
+  'instrument-audio/nylon-E2.mp3', 'instrument-audio/nylon-E4.mp3',
   'licenses/virtual-instruments.html', 'score-engine/soundfont/sonivox.sf3', 'score-engine/font/Bravura.woff2', 'licenses/GuitarAssistant-MIT.txt',
   'licenses/CC0-1.0.txt', 'licenses/alphaTab-MPL-2.0.txt', 'licenses/SignalsmithStretch-MIT.txt', 'licenses/README.md',
 ]) assert.ok(entries.has(required), `Missing release asset: ${required}`);

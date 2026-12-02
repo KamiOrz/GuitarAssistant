@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-dev.56 · 2026-12-02
+
+- Give classical guitar its own virtual stage with a 19-fret neck and recorded nylon strings. The stage now offers steel-string guitar, classical guitar, electric guitar and bass. / 古典吉他成为独立入口，使用 19 品琴面和尼龙弦实录。演奏台现有钢弦木吉他、古典吉他、电吉他和贝斯。
+
 ## 0.1.0-dev.55 · 2026-12-02
 
 - Rebuild the virtual guitar as a full-instrument playing surface. Play frets or sweep the strings on the artwork, switch between chord and solo modes, and zoom into the fretboard or picking area. / 重做整琴演奏台，琴面可直接按品和扫弦，支持和弦、独奏及琴颈、琴弦近景。
