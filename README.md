@@ -1,10 +1,20 @@
 # Guitar Assistant
 
-[Open the app](https://kamiorz.github.io/GuitarAssistant/) · [简体中文](#中文介绍) · [Contributing](CONTRIBUTING.md) · [Douyin](#douyin)
+[Open the app](https://kamiorz.github.io/GuitarAssistant/) · [Screenshots](#screenshots) · [简体中文](#中文介绍) · [Contributing](CONTRIBUTING.md) · [Douyin](#douyin)
 
 Guitar Assistant is an open-source browser toolkit for guitar players. Tune up, set a practice tempo, find capo positions and chord voicings, and explore scales across the fretboard. The site opens in English and can switch to Simplified Chinese. The tuner processes microphone input in the browser. You can use the tools without an account.
 
 Open the **Tools**, **Fretboard**, **Theory**, **Practice**, or **More** menu to launch the published tools. Upcoming features are marked **In development**.
+
+## Screenshots
+
+[![Virtual instruments with a C chord marked on the steel-string guitar / 选中 C 和弦的钢弦吉他演奏台](docs/screenshots/virtual-instruments.webp)](https://kamiorz.github.io/GuitarAssistant/instruments/)
+
+| Interactive fretboard · 互动指板 | Circle of fifths · 五度圈 |
+| --- | --- |
+| [![Interactive fretboard showing A4 and matching positions](docs/screenshots/interactive-fretboard.webp)](https://kamiorz.github.io/GuitarAssistant/fretboard/) | [![Circle of fifths with C major selected](docs/screenshots/circle-of-fifths.webp)](https://kamiorz.github.io/GuitarAssistant/circle-of-fifths/) |
+| **Three-note sequences · 三音模进** | **Tuner · 调音器** |
+| [![Three-note sequence exercise with fretboard and numbered notation](docs/screenshots/three-note-sequences.webp)](https://kamiorz.github.io/GuitarAssistant/sequence/) | [![Guitar tuner set to the low E string](docs/screenshots/tuner.webp)](https://kamiorz.github.io/GuitarAssistant/tuner/) |
 
 ## Available tools
 
@@ -110,7 +120,7 @@ Project code and original documentation use the [MIT License](LICENSE). Instrume
 
 ## 中文介绍
 
-[打开中文版](https://kamiorz.github.io/GuitarAssistant/?lang=zh-CN) · [贡献指南](CONTRIBUTING.md#中文贡献指南)
+[打开中文版](https://kamiorz.github.io/GuitarAssistant/?lang=zh-CN) · [网页截图](#screenshots) · [贡献指南](CONTRIBUTING.md#中文贡献指南)
 
 Guitar Assistant 是给吉他爱好者用的开源网页工具集。可以调弦、打节拍、找变调夹位置，也能查和弦指法、试听音阶和练换把。界面默认英文，支持简体中文。调音分析在浏览器内完成，打开网页即可使用。
 
