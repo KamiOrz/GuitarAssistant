@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-dev.54 · 2026-12-02
+
+- Publish playable acoustic guitar, electric guitar, ukulele, bass, violin, glockenspiel and xylophone. Use the keyboard, tap fret positions or swipe across the strings, and compare recordings. / 七种实拍虚拟乐器上线，支持键盘、按品、滑动扫弦及音色对照。
+- Add photo credits, include instruments in tool search and the offline pack, and replace the former menu placeholder. / 上线菜单入口，补齐素材许可、双语搜索和离线资源。
+
 ## 0.1.0-dev.53 · 2026-12-02
 
 - Organize drills, scores, audio and site tools in the More menu. Available entries open directly and the planned virtual instrument expansion shows **In development**.

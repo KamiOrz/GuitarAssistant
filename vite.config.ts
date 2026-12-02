@@ -38,6 +38,7 @@ const pages = [
   'slow-loop/index.html',
   'recording/index.html',
   'offline/index.html',
+  'instruments/index.html',
   'fretboard/index.html',
   'capo/index.html',
 ];

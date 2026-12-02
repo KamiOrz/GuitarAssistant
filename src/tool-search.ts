@@ -1,5 +1,5 @@
 import type { Locale } from './locale.ts';
-import { moreSections, navPages, siteCopy, type MoreSection, type NavGroup, type ToolPage } from './siteCopy.ts';
+import { instrumentLabels, moreSections, navPages, siteCopy, type MoreSection, type NavGroup, type ToolPage } from './siteCopy.ts';
 import { glossary } from './music/glossary.ts';
 import { parseChordSymbol } from './music/chord-symbol.ts';
 
@@ -40,6 +40,7 @@ const aliases: Record<Page, string> = {
   'tab-editor': 'guitar tab tablature ascii tab write tab 六线谱 吉他谱 制谱 写谱 文本谱',
   arrangement: 'midi wav drums accompaniment arranger 节奏编排 鼓点 伴奏分轨 伴奏导出',
   'slow-loop': 'slow down looper A/B repeat tempo mp3 pitch shift audio loop 降速 减速 变速 循环播放 变调 音频循环',
+  instruments: 'virtual guitar virtual instruments virtual ukulele bass violin glockenspiel xylophone strumming 虚拟乐器 虚拟吉他 扫弦 拨弦 小提琴 钟琴 木琴',
   offline: 'offline PWA download cache install 断网 无网 缓存 离线包 安装',
   recording: 'record mic wav input compare audio microphone 录音器 录琴 录一遍 对齐音频 两段对照 麦克风录音',
 };
@@ -66,6 +67,13 @@ function detail(page: Page, locale: Locale) {
 const sections = new Map((Object.entries(moreSections) as [MoreSection, readonly ToolPage[]][])
   .flatMap(([section, pages]) => pages.map(page => [page, section] as const)));
 
+const instrumentMatches = Object.entries(instrumentLabels.en).flatMap(([id, name]) => {
+  const key = id as keyof typeof instrumentLabels.en;
+  const chinese = instrumentLabels['zh-CN'][key];
+  const exact = id === 'violin' || id === 'glockenspiel' || id === 'xylophone' ? [name, chinese] : [];
+  return [...exact, `virtual ${name}`, `虚拟${chinese}`].map(alias => ({ key, alias: words(alias) }));
+});
+
 const indexed = entries.map(({group, page}) => ({
   group, page, section: page === 'capo' || page === 'fretboard' ? undefined : sections.get(page),
   names: [...languages.map(locale => words(label(page, locale))), words(page)],
@@ -85,6 +93,7 @@ export function searchTools(value: string, locale: Locale): Result[] {
   const query = words(value.slice(0, 120));
   if (!query) return [];
   const tokens = query.split(' ');
+  const instrument = instrumentMatches.find(match => match.alias === query)?.key;
   const input = value.slice(0, 120).normalize('NFKC').trim();
   const chord = dominantNames.has(query) ? parseChordSymbol('G7') : parseChordSymbol(input);
   const results: { score: number; item: Result }[] = [];
@@ -101,6 +110,11 @@ export function searchTools(value: string, locale: Locale): Result[] {
       route += `?${new URLSearchParams({ chord: chord.name })}`;
       name += ` · ${chord.name}`;
       score = page === 'chords' ? 125 : 95;
+    }
+    if (page === 'instruments' && instrument) {
+      route += `?instrument=${instrument}`;
+      name += ` · ${instrumentLabels[locale][instrument]}`;
+      score = 115;
     }
     if (dominantNames.has(query) && page === 'chord-drill') score = 90;
     if (score) results.push({ score, item: { route, label: name, detail: detail(page, locale), group: section ? siteCopy[locale].nav.moreSections[section] : siteCopy[locale].nav.groups[group].name } });

@@ -65,6 +65,8 @@ Open the **Tools**, **Fretboard**, **Theory**, **Practice**, or **More** menu to
 
 - [x] [Backing-track arranger](https://kamiorz.github.io/GuitarAssistant/arrangement/) edits sections, chord lengths, drum steps and voicings. Loop or mix tracks, open a MIDI reference, or export MIDI and WAV mixes or stems.
 
+- [x] [Virtual instruments](https://kamiorz.github.io/GuitarAssistant/instruments/) · Play acoustic and electric guitar, ukulele, bass, violin, glockenspiel, and xylophone with real photos and recorded sounds. Tap frets, swipe to strum, or play from the keyboard.
+
 - [x] [Slowdown and looping](https://kamiorz.github.io/GuitarAssistant/slow-loop/) · Open local audio, drag A/B points, slow down without changing pitch, and tune the beat grid.
 
 - [x] [Recording comparison](https://kamiorz.github.io/GuitarAssistant/recording/) · Align a reference and a recording, switch or layer the two tracks, and export the take to WAV.
@@ -104,7 +106,7 @@ Players, designers, translators, and developers are welcome. A tuner report with
 
 ## License
 
-Project code and original documentation use the [MIT License](LICENSE). Instrument samples use CC0 1.0. See the [audio credits](docs/FRETBOARD_AUDIO.md) and [third-party notices](public/licenses/README.md) for sources and license texts.
+Project code and original documentation use the [MIT License](LICENSE). Instrument samples use CC0 1.0. Photos retain their individual licenses in the [virtual instrument credits](public/licenses/virtual-instruments.html). See the [audio credits](docs/FRETBOARD_AUDIO.md) and [third-party notices](public/licenses/README.md) for sources and license texts.
 
 ## 中文介绍
 
@@ -173,6 +175,8 @@ Guitar Assistant 是给吉他爱好者用的开源网页工具集。可以调弦
 
 - [x] [伴奏编排](https://kamiorz.github.io/GuitarAssistant/arrangement/?lang=zh-CN) · 编辑段落、和弦、鼓点和指法，支持循环、分轨混音、MIDI 参考和 MIDI／WAV 导出。
 
+- [x] [虚拟乐器](https://kamiorz.github.io/GuitarAssistant/instruments/?lang=zh-CN) · 木吉他、电吉他、尤克里里、贝斯、小提琴、钟琴和木琴均有实拍照片和实录音色。可触屏、拖拽扫弦或用键盘直接演奏。
+
 - [x] [慢放循环](https://kamiorz.github.io/GuitarAssistant/slow-loop/?lang=zh-CN) · 打开本地音频，拖动 A/B，分别调整速度和音高，修正拍点并对齐循环。
 
 - [x] [录音对照](https://kamiorz.github.io/GuitarAssistant/recording/?lang=zh-CN) · 录制或导入后按时间对齐示范，切换或叠听，检查输入并下载 WAV。
@@ -191,7 +195,7 @@ Guitar Assistant 是给吉他爱好者用的开源网页工具集。可以调弦
 
 欢迎一起做。会弹琴、愿意试用、擅长设计或翻译，都可以从一条真实使用反馈开始。可以[提 Issue](https://github.com/KamiOrz/GuitarAssistant/issues/new)或发 Pull Request，也可以先看[功能清单](docs/SITE_FEATURES.md)、[开发验收计划](docs/DEVELOPMENT_PLAN.md)和[开发标准](CONTRIBUTING.md#中文贡献指南)。
 
-本地使用 Node.js 24，依次运行 `npm ci` 和 `npm run dev`。提交前运行 `npm test` 和 `npm run build`。项目代码及原创文档使用 [MIT 许可](LICENSE)，乐器录音的来源见[音色说明](docs/FRETBOARD_AUDIO.md)。
+本地使用 Node.js 24，依次运行 `npm ci` 和 `npm run dev`。提交前运行 `npm test` 和 `npm run build`。项目代码及原创文档使用 [MIT 许可](LICENSE)，乐器录音的来源见[音色说明](docs/FRETBOARD_AUDIO.md)，照片各自的许可见[虚拟乐器素材](public/licenses/virtual-instruments.html)。
 
 ## Douyin
 

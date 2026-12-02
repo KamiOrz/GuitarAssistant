@@ -27,3 +27,9 @@ test('terms link to actual glossary entries and an unknown query has no results'
   assert.deepEqual(searchTools('  ', 'en'), []);
   assert.deepEqual(searchTools('zzyyxx', 'zh-CN'), []);
 });
+
+test('instrument aliases open the selected playable photograph and instrument', () => {
+  assert.equal(searchTools('小提琴', 'en')[0].route, 'instruments/?instrument=violin');
+  assert.equal(searchTools('glockenspiel', 'zh-CN')[0].route, 'instruments/?instrument=glockenspiel');
+  assert.equal(searchTools('virtual bass', 'en')[0].route, 'instruments/?instrument=bass');
+});

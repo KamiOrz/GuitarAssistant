@@ -24,6 +24,8 @@
 
 Kala KA-15S 为 12 品、KA-15T 为 18 品。Fender Player II Precision Bass 为 20 品、Ibanez SR300E 为 24 品。[Kala KA-15S](https://kalabrand.com/products/ka-15s) · [Kala KA-15T](https://kalabrand.com/products/satin-mahogany-tenor) · [Fender Precision Bass](https://www.fender.com/products/player-ii-precision-bass) · [Ibanez SR300E](https://www.ibanez.com/usa/products/detail/sr300e_1p_05.html)
 
+虚拟乐器复用表中的默认琴型规格。小提琴按 G3–D4–A4–E5 选弦，钟琴和木琴按实响定音。[虚拟乐器交互及扩展音域](VIRTUAL_INSTRUMENTS_SPEC.md)
+
 ## 弦、品与音高
 
 品记位置、单点双点、局部把位、镜像和各工具接入的详细约定见[共用指板规范](FRETBOARD_SPEC.md)。

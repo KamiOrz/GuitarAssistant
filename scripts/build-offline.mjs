@@ -17,7 +17,7 @@ async function list(dir, prefix = '') {
 
 const entries = (await list(root)).filter(path =>
   path.endsWith('/index.html') || path === 'index.html' || path === manifest ||
-  /^(?:assets|score-engine|fretboard-audio|icons|community|licenses)\//.test(path) ||
+  /^(?:assets|score-engine|fretboard-audio|instrument-audio|instrument-photos|icons|community|licenses)\//.test(path) ||
   path === 'accessibility-cue.wav' || path === 'fretboard-preview.webp',
 ).sort();
 const hash = createHash('sha256').update(version).update(template);
